@@ -1,0 +1,36 @@
+---
+name: hubcraft
+description: Work on HubCraft, an open USB hub for the test bench with a power switch and a current meter in each of its seven ports and a controller inside - the plan, the parts, the schematic and board, the Rust firmware, the host library and test keywords. Use when the user has this repository, wants to cut the power of a USB port from a script, measure what a board draws from USB while it starts, or build a hub that does these.
+---
+
+# HubCraft
+
+A seven-port USB 2.0 hub in which every port has a real power switch, a current limit and a meter, and a controller on
+an internal port that measures, switches and reports over the Hardcraft line protocol.
+
+**Status: plan only.** Read the table in [README.md](../../README.md#what-exists) before you promise the user
+anything: there is no schematic, no board and no firmware yet. Do not describe a missing part as working, and do not
+give the user commands to type at a hub that does not exist.
+
+## Rules
+
+- **Original work only.** Do not copy text, tables, schematics or code from datasheets, application notes, reference
+  designs or other projects into this repository. Learn the fact, write it in your own words, name the source.
+  [CONTRIBUTING.md](../../CONTRIBUTING.md) has the details.
+- **Say what was tested.** Mark every statement you could not try on hardware. A figure taken from a datasheet is a
+  datasheet figure, not a measurement: say which it is.
+- **Off means measured off.** Report a port as off from its measured voltage, never from the command that was sent.
+- **Do not cut power the user did not name.** A port may be feeding a board in the middle of an update, or a device
+  that is not part of the test. Switch only the port the user or the test names, and find it by the device's serial
+  number when one is given.
+
+## What is here
+
+- [docs/plan.md](../../docs/plan.md): what the hub is for, its structure, the parts considered, what the controller
+  does, the intended commands, the steps, and the choices still open.
+- `hw/`: the KiCad project will live here. Nothing yet.
+
+## What to do next
+
+The first step of the plan: look up each part (datasheet, package, footprint, where it is stocked), settle the open
+choices with the user, then draw the schematic and the controller's pin table.

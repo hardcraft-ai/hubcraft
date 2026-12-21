@@ -1,0 +1,68 @@
+# HubCraft
+
+An open USB hub for the test bench: seven ports, each with a real power switch and its own current meter, and a
+controller inside the hub that a test script or an AI assistant can talk to.
+
+> **Status:** plan only (December 2026). No schematic, no board, no firmware yet. Nothing in this repository has been
+> built or measured. The table below says exactly what exists.
+
+## Why
+
+Testing a board that hangs on USB needs three things that hubs from the shop do not give together:
+
+- **cut the power of one port on command**, for a set time, without the other ports noticing: a hundred cold starts in
+  a night, or a stuck board brought back without hands
+- **see the current of every start**: loading a radio's firmware, joining a network and advertising all show in the
+  supply current, and a start that looks different is a finding
+- **name the device, not the port**: the script says which board by its USB serial number, and the hub's software finds
+  the port
+
+## The plan in short
+
+```
+USB-C upstream ──► 7-port hub controller ──► ports 1–6
+                        │ port 7
+                        └──► 4-port hub controller ──► port 7, the controller, two spare
+Each port:   power switch with current limit and fault flag ─► shunt and 20-bit power monitor ─► USB-A
+Controller:  microcontroller with full-speed USB; reads the monitors, switches the ports, configures the hub chips
+Supply:      barrel jack 7–36 V, either polarity ─► buck 5 V / 5 A; the upstream cable's 5 V as a fallback
+```
+
+- **A normal hub first.** The hub chips switch port power the way the USB hub class defines it, so tools that already
+  switch hub ports work with it. The controller switches the same switches, and if the controller stops the hub goes
+  on being a hub.
+- **Measurement in every port.** Current, voltage, charge and energy per port; a current profile at about 1 kHz on
+  request; statistics per port; overcurrent events counted and reported.
+- **The supply watches itself.** Input voltage, total current, ripple, and how far the rail dips at each load step, so
+  a tired power supply shows before it spoils a measurement.
+- **One line protocol** on the controller's USB serial port, the same as every Hardcraft adapter
+  ([craftcore](https://github.com/hardcraft-ai/craftcore)), and a library for
+  [TestCraft](https://github.com/hardcraft-ai/testcraft) so a test suite can cut power and record the start-up profile
+  as a measurement.
+- **Firmware in Rust** (`no_std`, Embassy).
+
+The whole plan, with the parts considered and the choices still open: [docs/plan.md](docs/plan.md).
+
+## What exists
+
+| Part | State |
+|---|---|
+| Plan ([docs/plan.md](docs/plan.md)) | Written. Several choices are still open and marked so. |
+| Part choices | Proposed from the makers' datasheets. No part has been bought or measured. |
+| Schematic and board (`hw/`) | Not started. |
+| Firmware | Not started. |
+| Host library and TestCraft keywords | Not started. |
+| AI skill ([skill/hubcraft/SKILL.md](skill/hubcraft/SKILL.md)) | A first page: what is here, what is not, and the rules. |
+
+## Principles
+
+- **Original work only.** No vendor code, no copied documents, facts in our own words:
+  [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Say what was tested.** Every claim in this repository is either tested, and says on what, or marked as not tested.
+- **A port that is off is off.** Switching a port cuts its supply with a switch in the supply line. A port is never
+  reported as off because the hub was asked to switch it; it is reported as off when the measured voltage says so.
+
+## Licences
+
+Code: Apache-2.0 ([LICENSE](LICENSE)). Documentation and drawings: CC BY 4.0 ([docs/LICENSE](docs/LICENSE)). Hardware
+design files: CERN-OHL-S-2.0 ([hw/LICENSE](hw/LICENSE)).
