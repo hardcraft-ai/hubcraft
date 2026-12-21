@@ -45,10 +45,11 @@ Supply:          USB-C (power only) ─► power delivery sink, 15 or 20 V ─�
   pin for each port, and both can take their configuration over SMBus at start-up. No single-chip 8-port USB 2.0
   controller with per-port power pins was found; the cascade is accepted for the first revision. USB 3 is not planned
   for it.
-- **Hub configuration from the controller**: the controller holds the hub chips in reset, writes their configuration
-  (individual port power switching, individual overcurrent sensing, the strings, and **the controller's unique ID as
-  the hub's serial number**) and releases them. The host then sees the hub and its controller as one device in the
-  USB tree, without a configuration memory on the board.
+- **Hub configuration from the controller**: the controller releases a hub chip from reset, writes its configuration
+  over SMBus (individual port power switching, individual overcurrent sensing, which ports are permanently attached,
+  the strings, and **the controller's unique ID as the hub's serial number**) and only then tells it to attach to the
+  host. The host sees the hub and its controller as one device in the USB tree, without a configuration memory on the
+  board. Both hub chips answer at the same fixed SMBus address, so each gets a bus of its own.
 - **Power switch**: a current-limited USB power switch with a fault output in each port (TI TPS2553 class; limit set
   by a resistor, about 1.1 A proposed). It is driven by the hub's port power pin or by the controller, either one can
   turn the port off, and the controller reads back what the hub chip asked for.
