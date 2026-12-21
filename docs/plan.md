@@ -31,8 +31,8 @@ What the first user, a test bench for small microcontroller modules, needs from 
 USB-C upstream ──► USB2517 (7 ports) ──► ports 1–6 out
                         │ port 7
                         └──► USB2514B (4 ports) ──► port 7 out, controller, 2 spare
-Each port out:   hub's port power pin ─► power switch (current limit, fault flag) ─► shunt + INA228 ─► USB-A
-Controller:      STM32G0B1: I²C to the monitors and the hub chips, UARTs to debug headers, full-speed USB
+Each port out:   hub's port power pin ─► power switch (current limit, fault flag) ─► shunt + INA229 ─► USB-A
+Controller:      STM32G0B1: SPI to the monitors, SMBus to the hub chips, UARTs to debug headers, full-speed USB
 Supply:          USB-C (power only) ─► power delivery sink, 15 or 20 V ─► buck 5 V / 5 A ─┐
                  upstream 5 V (fallback) ─────────────────────────────────────────────────┴─► priority switch ─► monitor ─► 5 V rail
                  controller and hub chips from their own 3.3 V regulator
@@ -52,20 +52,24 @@ Supply:          USB-C (power only) ─► power delivery sink, 15 or 20 V ─�
 - **Power switch**: a current-limited USB power switch with a fault output in each port (TI TPS2553 class; limit set
   by a resistor, about 1.1 A proposed). It is driven by the hub's port power pin or by the controller, either one can
   turn the port off, and the controller reads back what the hub chip asked for.
-- **Current and voltage**: TI INA228 in each port and one in the 5 V rail: a 20-bit converter with charge and energy
-  accumulators in the chip, so the sums do not depend on how often the controller reads them. Sixteen I²C addresses.
+- **Current and voltage**: TI INA229 in each port and one in the 5 V rail: a 20-bit converter with charge and energy
+  accumulators in the chip, so the sums do not depend on how often the controller reads them. It is the SPI version
+  of the INA228 first planned: in December 2026 the INA228 was not to be had (a few pieces at one seller, half a year
+  of lead time) and the INA229 was. One SPI bus and eight chip selects; reading eight monitors a thousand times a
+  second is then easy, where one I²C bus would have been tight.
   Shunt **0.05 Ω** on the monitor's wide input range: by the datasheet figures a full scale of about 3.3 A and a step
   of about 6 µA, and a drop of 55 mV in the port's supply at 1.1 A. The noise floor is a result of revision A, not a
   figure of this plan.
-- **Controller**: STM32G0B1: full-speed USB without a crystal, enough UARTs for a debug header on every port, three
-  I²C buses, a 12-bit converter fast enough to look at supply ripple, and a bootloader in ROM for updates over USB.
+- **Controller**: STM32G0B1: full-speed USB without a crystal, enough UARTs for a debug header on every port, SPI
+  for the monitors, a 12-bit converter fast enough to look at supply ripple, and a bootloader in ROM for updates over
+  USB.
   The 100-pin package, so that every port gets its debug header.
 - **Debug header per port**: three pins (TX, RX, ground, 3.3 V levels) from one of the controller's UARTs, so the
   serial console of the board in port *n* is reached through the hub without a separate adapter. In revision A.
 - **Lights**: one addressable RGB light per port (off, on, overcurrent, reserved by a test), chained on one pin.
 - **Upstream**: USB-C as a device port (pull-downs on the configuration channel pins), data only in normal use.
-- **Supply**: a second USB-C socket, for power only, with a power delivery sink that asks the charger for 15 or 20 V,
-  then a buck converter to 5 V / 5 A. Seven ports at their 1.1 A limit are about 39 W before losses, so a 12 V / 3 A
+- **Supply**: a second USB-C socket, for power only, with a stand-alone power delivery sink (WCH CH224A proposed)
+  that asks the charger for 15 or 20 V, then a synchronous buck converter to 5 V / 5 A (TI TPS56637 proposed). Seven ports at their 1.1 A limit are about 39 W before losses, so a 12 V / 3 A
   contract does not carry the full load. The controller reads what was negotiated and sets the budget from it: how
   many ports may be on, and at what current limit. A charger that only gives 5 V feeds the rail directly, past the
   buck, with a small budget.
@@ -88,9 +92,6 @@ Supply:          USB-C (power only) ─► power delivery sink, 15 or 20 V ─�
   it takes to recover for each step, and from that the supply's effective series resistance and its trend. A poor
   supply is reported before it fails a test.
 - **Hub**: reset, configuration, port status. If the controller's own USB link drops, the hub chips carry on.
-
-Timing to check in the design: eight monitors read at 1 kHz do not fit comfortably on one I²C bus at 400 kHz. The plan
-is two buses for the monitors at a faster bus speed and a third for the hub chips.
 
 ## Protocol
 
