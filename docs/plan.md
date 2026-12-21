@@ -2,7 +2,10 @@
 
 December 2026. This is a plan. Nothing here has been built or measured, and the figures about parts come from the
 makers' datasheets as we read them; each is checked again when the part is looked up for the schematic. Choices that
-are still open are listed at the end and marked **open** where they appear.
+are still open are listed at the end.
+
+Revision A is decided as: **one board**, seven ports, supply from a **USB-C power delivery charger**, a **debug
+header on every port**, and a **0.05 Ω shunt** in every port.
 
 ## What it is for
 
@@ -30,8 +33,8 @@ USB-C upstream ──► USB2517 (7 ports) ──► ports 1–6 out
                         └──► USB2514B (4 ports) ──► port 7 out, controller, 2 spare
 Each port out:   hub's port power pin ─► power switch (current limit, fault flag) ─► shunt + INA228 ─► USB-A
 Controller:      STM32G0B1: I²C to the monitors and the hub chips, UARTs to debug headers, full-speed USB
-Supply:          barrel 7–36 V, either polarity ─► bridge ─► buck 5 V / 5 A ─┐
-                 upstream 5 V (fallback) ─────────────────────────────────────┴─► priority switch ─► monitor ─► 5 V rail
+Supply:          USB-C (power only) ─► power delivery sink, 15 or 20 V ─► buck 5 V / 5 A ─┐
+                 upstream 5 V (fallback) ─────────────────────────────────────────────────┴─► priority switch ─► monitor ─► 5 V rail
                  controller and hub chips from their own 3.3 V regulator
 ```
 
@@ -51,21 +54,24 @@ Supply:          barrel 7–36 V, either polarity ─► bridge ─► buck 5 V 
   turn the port off, and the controller reads back what the hub chip asked for.
 - **Current and voltage**: TI INA228 in each port and one in the 5 V rail: a 20-bit converter with charge and energy
   accumulators in the chip, so the sums do not depend on how often the controller reads them. Sixteen I²C addresses.
-  Shunt value: **open**, see below.
+  Shunt **0.05 Ω** on the monitor's wide input range: by the datasheet figures a full scale of about 3.3 A and a step
+  of about 6 µA, and a drop of 55 mV in the port's supply at 1.1 A. The noise floor is a result of revision A, not a
+  figure of this plan.
 - **Controller**: STM32G0B1: full-speed USB without a crystal, enough UARTs for a debug header on every port, three
   I²C buses, a 12-bit converter fast enough to look at supply ripple, and a bootloader in ROM for updates over USB.
-  The package (64 or 100 pins) follows from the pin count once the schematic is drawn.
+  The 100-pin package, so that every port gets its debug header.
 - **Debug header per port**: three pins (TX, RX, ground, 3.3 V levels) from one of the controller's UARTs, so the
-  serial console of the board in port *n* is reached through the hub without a separate adapter. In the first
-  revision if pins and board area allow.
+  serial console of the board in port *n* is reached through the hub without a separate adapter. In revision A.
 - **Lights**: one addressable RGB light per port (off, on, overcurrent, reserved by a test), chained on one pin.
 - **Upstream**: USB-C as a device port (pull-downs on the configuration channel pins), data only in normal use.
-- **Supply**: a 5.5/2.1 mm barrel jack that takes **either polarity and a wide voltage range**, so whatever power
-  brick is at hand can be used: bridge, fuse, transient suppressor, then a buck converter to 5 V / 5 A (seven ports at
-  500 mA and a margin). A Schottky bridge in the first revision, ideal-diode control later.
-- **Upstream 5 V as a fallback**: with nothing in the barrel jack the 5 V rail comes from the upstream cable through a
-  priority switch. The budget is then small (0.5 or 0.9 A), the controller knows it, and it limits how many ports are
-  on and at what current limit. All seven ports only from the barrel jack.
+- **Supply**: a second USB-C socket, for power only, with a power delivery sink that asks the charger for 15 or 20 V,
+  then a buck converter to 5 V / 5 A. Seven ports at their 1.1 A limit are about 39 W before losses, so a 12 V / 3 A
+  contract does not carry the full load. The controller reads what was negotiated and sets the budget from it: how
+  many ports may be on, and at what current limit. A charger that only gives 5 V feeds the rail directly, past the
+  buck, with a small budget.
+- **Upstream 5 V as a fallback**: with no charger the 5 V rail comes from the upstream cable through a priority
+  switch. The budget is then small (0.5 or 0.9 A) and the controller limits the ports to it. All seven ports only
+  from a charger.
 
 ## What the controller does
 
@@ -76,7 +82,7 @@ Supply:          barrel 7–36 V, either polarity ─► bridge ─► buck 5 V 
   deviation, height and length of the highest peak, a coarse histogram; overcurrent events counted and time-stamped.
 - **Ports**: off, on, cycle with a set off-time, current limit selection where the hardware allows, reaction to the
   switch's fault flag (off, and a report).
-- **Supply**: which source is in use, input voltage before and after the bridge, rail voltage, total current, power,
+- **Supply**: which source is in use, the negotiated input voltage, rail voltage, total current, power,
   ripple (a fast burst of conversions: peak-to-peak and RMS), the present budget and how many ports it allows.
 - **Supply health**: every port switched on is a load step. The controller records how deep the rail dips and how long
   it takes to recover for each step, and from that the supply's effective series resistance and its trend. A poor
@@ -115,7 +121,8 @@ Rust, `no_std`, on Embassy. Updates through the microcontroller's ROM bootloader
 
 ## Mechanics and manufacture
 
-- Seven USB-A sockets on the front, upstream and supply at the back, a light per port, debug headers by the ports.
+- One board. Seven USB-A sockets on the front, the two USB-C sockets (upstream, power) at the back, a light per port,
+  debug headers by the ports.
 - Four-layer board, parts chosen from what a board assembly service stocks, fabrication files (Gerbers, drill files,
   bill of materials, placement) generated from the KiCad project.
 - The schematic is checked by script before layout: electrical rules, netlist, controller pins against the datasheet.
@@ -144,13 +151,12 @@ switch and light. Seven boards flashed and tested at the same time.
 
 ## Open choices
 
-- **Shunt value.** A larger shunt gives finer resolution and a larger voltage drop in the port's supply. The monitor
-  has a wide and a narrow input range; about 0.03 Ω on the narrow range resolves the same current step as 0.05 Ω on
-  the wide one, with a third of the drop at full current. To be settled from the datasheet and then from the noise
-  measured on revision A.
-- **Supply range.** A buck converter from 7–36 V in the first revision; a converter that also works from a 5 V brick,
-  or a USB-C power delivery sink, later.
-- **One board or a main board with port modules** in revision A. Modules ease the step to the larger model and
-  repairs; one board is the shorter way to a working hub.
+- **The voltage asked from the charger** (15 or 20 V) and the buck converter: settled when the parts are looked up,
+  by what is stocked and by efficiency.
 - **The small controllers of the larger model**: which microcontroller, and the level shifter for the low end of the
   I/O voltage range.
+
+Decided for revision A, and why: one board, because the shortest way to a working hub comes first and port modules
+belong to the larger model; a charger instead of a barrel jack, because one common charger covers the whole load and
+the bridge and the wide-range converter fall away; 0.05 Ω, because it leaves room above the 1.1 A limit at a small
+voltage drop.

@@ -25,7 +25,7 @@ USB-C upstream ──► 7-port hub controller ──► ports 1–6
                         └──► 4-port hub controller ──► port 7, the controller, two spare
 Each port:   power switch with current limit and fault flag ─► shunt and 20-bit power monitor ─► USB-A
 Controller:  microcontroller with full-speed USB; reads the monitors, switches the ports, configures the hub chips
-Supply:      barrel jack 7–36 V, either polarity ─► buck 5 V / 5 A; the upstream cable's 5 V as a fallback
+Supply:      a USB-C charger (power delivery, 15 or 20 V) ─► buck 5 V / 5 A; the upstream cable's 5 V as a fallback
 ```
 
 - **A normal hub first.** The hub chips switch port power the way the USB hub class defines it, so tools that already
@@ -47,7 +47,7 @@ The whole plan, with the parts considered and the choices still open: [docs/plan
 
 | Part | State |
 |---|---|
-| Plan ([docs/plan.md](docs/plan.md)) | Written. Several choices are still open and marked so. |
+| Plan ([docs/plan.md](docs/plan.md)) | Written. Revision A is decided in outline: one board, seven ports, supply from a USB-C charger, a debug header and a 0.05 Ω shunt in every port. |
 | Part choices | Proposed from the makers' datasheets. No part has been bought or measured. |
 | Schematic and board (`hw/`) | Not started. |
 | Firmware | Not started. |
