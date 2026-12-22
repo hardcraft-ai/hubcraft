@@ -47,7 +47,8 @@ Supply:          USB-C (power only) ─► power delivery sink, 15 V ─► buck
   for it.
 - **Hub configuration from the controller**: the controller releases a hub chip from reset, writes its configuration
   over SMBus (individual port power switching, individual overcurrent sensing, which ports are permanently attached,
-  the strings, and **the controller's unique ID as the hub's serial number**) and only then tells it to attach to the
+  the strings, which ports have their D+ and D- swapped (one has, so that its pair runs without crossing on the
+  board), and **the controller's unique ID as the hub's serial number**) and only then tells it to attach to the
   host. The host sees the hub and its controller as one device in the USB tree, without a configuration memory on the
   board. Both hub chips answer at the same fixed SMBus address, so each gets a bus of its own.
 - **Power switch**: a current-limited USB power switch with a fault output in each port (TI TPS2553; limit set
@@ -88,6 +89,30 @@ Supply:          USB-C (power only) ─► power delivery sink, 15 V ─► buck
   current-limited switch, which a transistor turns off whenever the charger socket has voltage; the controller can
   turn it off as well and reads its fault flag. The budget is then small (0.5 or 0.9 A) and the controller limits
   the ports to it. All seven ports only from a charger.
+
+## Parts chosen for revision A
+
+The numbers are in the schematic's fields (maker's number, the assembly service's number, datasheet), said once in
+`tools/schematic/parts.py`. What the datasheets say was read in the makers' own documents; nothing here was measured.
+
+| What | Part | Why, and what to look at on revision A |
+|---|---|---|
+| Port shunt | Vishay WSL1206R0400FEA, 0.04 Ω 1 %, 0.25 W | Metal strip, 75 ppm/°C. 1.1 A is 48 mW. Sense lines leave the inner edges of its lands. |
+| Rail shunt | Vishay WSL2512R0100FEA, 0.01 Ω 1 %, 1 W | 5 A is 0.25 W and 50 mV. |
+| Bulk capacitor at each port | 100 µF 16 V aluminium electrolytic, 6.3 x 5.4 mm | The 120 µF a downstream port asks for is this with the ceramics beside it. Its maker gives no figure at 100 kHz. |
+| Port protection | ST USBLC6-2SC6 | In the data pair of every socket, and of the upstream socket. |
+| Small transistors | 2N7002 | Discharge of a port that is off (33 mA) and the signal that the charger is there. Its datasheet guarantees the on resistance at 5 V on the gate and above; at 3.3 V only a typical curve (2 to 2.5 Ω). To be checked on the board. |
+| Diode at the charger input | Littelfuse SMAJ24A | Stands off 24 V; the converter behind it is rated 32 V absolute. |
+| Bead for the hub chips' analog supply | Murata BLM18KG601SN1D, 600 Ω, 1.3 A | A 200 mA bead was the first choice; the larger hub chip's analog supply may draw about 0.4 A. |
+| Inductor of the 3.3 V converter | Sunlord MWSA0402S-2R2MT, 2.2 µH | |
+| Lights | 0603, green and red at each port through 1 kΩ, blue for status through 330 Ω | About 1 mA each. The red one's brightness is given at 20 mA only: how it looks at 1 mA is seen on the board. The blue one needs up to 3.1 V of the 3.3 V, hence its smaller resistor. |
+| Crystals' load capacitors | 20 pF | The crystal is made for a 12 pF load; about 3.5 pF of stray capacitance assumed. |
+| Debug connector | Samtec FTSH-105-01-L-DV-K | The usual 10-pin connector of Arm debug probes, with a keying shroud. |
+| Debug headers at the ports, console header | 1 x 3 pins at 2.54 mm | Not fitted by the assembly service: soldered by hand where wanted. |
+| Reset button | XKB TS-1187A-B-A-B | |
+
+Four resistor values are of the E96 series (the converters' dividers and the switches' current limit): they are parts
+the assembly service fetches at a surcharge.
 
 ## What the controller does
 

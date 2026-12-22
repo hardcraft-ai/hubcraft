@@ -6,7 +6,7 @@
         tools/board/usb_pairs.py BOARD.kicad_pcb
 
 Each pair is a centre line: from the middle of its two pins at the hub chip, round a few corners, to the
-protection array of its socket (or to the other hub chip). The two tracks run 0.209 mm either side of it
+protection array of its socket (or to the other hub chip). The two tracks run 0.212 mm either side of it
 (0.268 mm wide, 0.15 mm apart: 90 ohm on the front over the ground plane of the 1.6 mm four-layer build-up).
 Corners of 90 degrees are cut by two of 45. The tracks are locked, so that routing the rest leaves them.
 
@@ -23,7 +23,7 @@ import sys
 import pcbnew
 
 X0, Y0 = 70.0, 60.0
-WIDTH, GAP = 0.268, 0.15
+WIDTH, GAP = 0.268, 0.156            # 0.15 asked: a hair more, so that rounding never reads as a clearance fault
 HALF = (WIDTH + GAP) / 2
 CUT = 0.5                    # how far before a right-angle corner its cut begins
 PITCH = 20.0

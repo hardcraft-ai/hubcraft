@@ -100,6 +100,6 @@ s.add('Connector:Conn_01x03_Pin', 'J2', 96.52, 187.96, 'CONSOLE', 'Connector_Pin
 r1 = Rn(); s.add('Device:R', r1, 55.88, 185.42, '330R', R, rot=90); r2 = Rn(); s.add('Device:R', r2, 83.82, 187.96, '330R', R, rot=90)
 s.K(r1 + '.1', net='CONSOLE_TX', how='labels'); s.K(r1 + '.2', 'J2.1', how='wires')
 s.K(r2 + '.1', net='CONSOLE_RX', how='labels'); s.K(r2 + '.2', 'J2.2', how='wires'); s.K('J2.3', net='GND')
-r = Rn(); s.add('Device:R', r, 55.88, 215.9, '1k', R, rot=90); s.add('Device:LED', 'D1', 71.12, 215.9, 'blue', 'LED_SMD:LED_0603_1608Metric', rot=180)
+r = Rn(); s.add('Device:R', r, 55.88, 215.9, '330R', R, rot=90); s.add('Device:LED', 'D1', 71.12, 215.9, 'blue', 'LED_SMD:LED_0603_1608Metric', rot=180)
 s.K(r + '.1', net='STATUS_LED', how='labels'); s.K(r + '.2', 'D1.2', how='wires'); s.K('D1.1', net='GND')
 s.finish()

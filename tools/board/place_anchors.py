@@ -70,7 +70,8 @@ FIXED = {
     'U3': (112.0, 11.6, 270),     # upstream protection, right behind its socket
     'U5': (122.0, 9.0, 0),        # the switch that feeds the rail from the upstream cable, by that socket
     'U2': (28.0, 24.0, 0),        # 5 V converter: its group gathers round it, rear left
-    'RS1': (48.0, 33.0, 0),       # rail shunt, after the converter
+    'RS1': (48.0, 33.0, 180),     # rail shunt, after the converter
+    'U4': (48.3, 37.0, 90),       # its amplifier, the two inputs facing the gap between the shunt's lands
     'U6': (58.0, 33.0, 0),        # 3.3 V converter
     'Y2': (133.8, 15.7, 0),       # the four-port hub's crystal, left of where its pair from the other hub comes in
 }
@@ -78,7 +79,7 @@ FIXED = {
 # Strips of the front kept free of parts, for the USB pairs. Tracks may run there; the placer keeps footprints out.
 KEEP = {
     'usb-bus':     (21.0, 39.5, 107.5, 47.3),    # ports 1 to 5 side by side, along the heads of the port columns
-    'usb-funnel':  (103.5, 17.0, 107.9, 39.5),   # from the seven-port hub's left side down to the bus
+    'usb-funnel':  (101.4, 17.0, 107.9, 39.5),   # from the seven-port hub's left side down to the bus
     'usb-up':      (111.2, 14.0, 112.8, 17.0),   # upstream: straight back from the hub chip to its socket
     'usb-top':     (111.2, 14.7, 131.0, 17.0),   # to the four-port hub and to port 6, to the right
     'usb-hub4':    (130.0, 12.2, 138.2, 13.5),   # over the four-port hub's crystal
