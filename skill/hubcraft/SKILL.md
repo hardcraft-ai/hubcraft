@@ -8,8 +8,8 @@ description: Work on HubCraft, an open USB hub for the test bench with a power s
 A seven-port USB 2.0 hub in which every port has a real power switch, a current limit and a meter, and a controller on
 an internal port that measures, switches and reports over the Hardcraft line protocol.
 
-**Status: plan only.** Read the table in [README.md](../../README.md#what-exists) before you promise the user
-anything: there is no schematic, no board and no firmware yet. Do not describe a missing part as working, and do not
+**Status: plan and a first schematic.** Read the table in [README.md](../../README.md#what-exists) before you promise
+the user anything: the schematic of revision A is in the branch `wip/schematic`, and there is no board and no firmware yet. Do not describe a missing part as working, and do not
 give the user commands to type at a hub that does not exist.
 
 ## Rules

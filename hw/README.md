@@ -18,4 +18,5 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 
 `sym-lib-table` and `fp-lib-table` make both known to the KiCad project in this directory under the name `hubcraft`.
 
-Status: no schematic yet. The library loads in KiCad; no board has been made with it.
+Status: the schematic of revision A is being drawn in the branch `wip/schematic`. The library loads in KiCad; no
+board has been made with it.
