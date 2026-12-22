@@ -46,6 +46,14 @@ BUY = {
     ('SWD', 'hubcraft:PinHeader_2x05_P1.27mm_Samtec_FTSH-105-01-DV-K'): ['MPN=FTSH-105-01-L-DV-K', 'LCSC=C5155080', 'Datasheet=https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf'],
     ('UART', HDR3): ['dnp'],
     ('CONSOLE', HDR3): ['dnp'],
+    # for the boards that are measured: logic analyser headers and test loops, soldered in by hand
+    ('Logic A', 'hubcraft:Logic_2x04_P2.54mm_Vertical'): ['dnp'],
+    ('Logic B', 'hubcraft:Logic_2x04_P2.54mm_Vertical'): ['dnp'],
+    ('GND', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5001', 'Manufacturer=Keystone', 'dnp'],    # black loop
+    ('VBUS_PD', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5002', 'Manufacturer=Keystone', 'dnp'],    # white loop
+    ('5V_RAW', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5002', 'Manufacturer=Keystone', 'dnp'],    # white loop
+    ('+5V', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5003', 'Manufacturer=Keystone', 'dnp'],    # orange loop
+    ('+3V3', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5004', 'Manufacturer=Keystone', 'dnp'],    # yellow loop
 }
 
 def buy(value, footprint, fields):

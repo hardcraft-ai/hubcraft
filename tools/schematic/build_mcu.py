@@ -102,4 +102,16 @@ s.K(r1 + '.1', net='CONSOLE_TX', how='labels'); s.K(r1 + '.2', 'J2.1', how='wire
 s.K(r2 + '.1', net='CONSOLE_RX', how='labels'); s.K(r2 + '.2', 'J2.2', how='wires'); s.K('J2.3', net='GND')
 r = Rn(); s.add('Device:R', r, 55.88, 215.9, '330R', R, rot=90); s.add('Device:LED', 'D1', 71.12, 215.9, 'blue', 'LED_SMD:LED_0603_1608Metric', rot=180)
 s.K(r + '.1', net='STATUS_LED', how='labels'); s.K(r + '.2', 'D1.2', how='wires'); s.K('D1.1', net='GND')
+
+# --- logic analyser headers, not fitted: two ports of four channels, a ground pin beside each signal.
+# The first port carries the two buses to the hub chips, the second the bus to the charger's controller,
+# the converter's power-good line and the seven-port hub's reset: what start-up looks like, in order.
+s.cmd('text', 'Logic analyser headers (2x4, 2.54 mm), not fitted', '--at', '40.64,238.76', '--size', '2', show=False)
+LOGIC = [('J21', 'Logic A', 55.88, ['HUB7_SCL', 'HUB7_SDA', 'HUB4_SCL', 'HUB4_SDA'], 0),
+         ('J22', 'Logic B', 127.0, ['PD_SCL', 'PD_SDA', 'BUCK_PG', 'HUB7_RESET_N'], 4)]
+for ref, val, x, nets, first in LOGIC:
+    s.add('Connector_Generic:Conn_02x04_Odd_Even', ref, x, 259.08, val, 'hubcraft:Logic_2x04_P2.54mm_Vertical',
+          fields=[f'CH{7 - 2 * i}={first + i}' for i in range(4)] + [f'SALEAE=SALEAE D{first}-D{first + 3}'])
+    for i, net in enumerate(nets): s.K(f'{ref}.{7 - 2 * i}', net=net, how='labels')
+    s.K(*[f'{ref}.{p}' for p in (2, 4, 6, 8)], net='GND')
 s.finish()

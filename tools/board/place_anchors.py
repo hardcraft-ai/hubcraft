@@ -99,6 +99,16 @@ FIXED = {
     'L2': (52.9, 36.9, 180),      # its coil
     'C13': (48.4, 36.9, 180),     # and output capacitor
     'Y2': (133.8, 15.7, 0),       # the four-port hub's crystal, left of where its pair from the other hub comes in
+    # Places to measure, none of them fitted. A header with its print is 19 x 14 mm and its eight holes go through
+    # every layer, so the two stand at the ends of the board, where the holes meet no copper.
+    'J21': (146.14, 30.67, 90),   # logic header A (the hubs' two configuration buses), right end, by the hub chips
+    'J22': (5.92, 43.86, 180),    # logic header B (PD controller's bus, converter's power good, hub reset), left end
+    'TP1': (28.0, 13.75, 0),      # loop on the PD input, above the converter's input capacitors
+    'TP2': (36.0, 36.75, 0),      # loop on the converter's output before the rail shunt, below its capacitors
+    'TP3': (55.75, 28.5, 0),      # loop on the 5 V rail after the shunt
+    'TP4': (45.25, 37.0, 0),      # loop on 3.3 V, at the regulator's output capacitor
+    'TP5': (9.25, 6.0, 0), 'TP6': (150.75, 9.25, 0),      # ground loops, one near each corner, so that a scope's
+    'TP7': (6.0, 78.75, 0), 'TP8': (151.0, 78.75, 0),     # ground lead is short wherever the probe is
 }
 
 # Strips of the front kept free of parts, for the USB pairs. Tracks may run there; the placer keeps footprints out.

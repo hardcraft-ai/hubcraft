@@ -118,6 +118,16 @@ s.K('U6.5', net='FB3', how='labels')
 s.K('U6.4', 'U6.1', net='+5V'); s.K('U6.2', net='GND')
 cap('10u', 198.12, 173.99, '+5V', C6)
 n['f'] += 1; s.add('power:PWR_FLAG', '#FLG09', 160.02, 233.68); s.K('#FLG09.1', net='GND')
+# --- test loops, not fitted: a place for a probe on every rail, and ground for its clip near each corner
+s.cmd('text', 'Test loops, not fitted: one on each rail, four on ground', '--at', '40.64,231.14', '--size', '2', show=False)
+LOOP = 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'
+# The value is the net, so that a list of the points reads as what they measure; the loop's colour is its part
+# number in parts.py: white on the 15 V input and on 5 V before the shunt, orange on 5 V, yellow on 3.3 V, black on ground.
+LOOPS = ['VBUS_PD', '5V_RAW', '+5V', '+3V3'] + ['GND'] * 4
+for i, net in enumerate(LOOPS):
+    s.add('Connector:TestPoint', f'TP{i + 1}', 50.8 + 30.48 * i, 251.46, net, LOOP)
+    s.K(f'TP{i + 1}.1', net=net, how=lab(net))
+
 # The board's four mounting holes: drawn here, since they belong to no circuit.
 s.cmd('text', 'Mounting holes, M3', '--at', '330.2,236.22', '--size', '2', show=False)
 for i in range(4):

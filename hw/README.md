@@ -23,6 +23,9 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 - Where KiCad's footprint was kept although the maker's pattern is not identical: the protection diode (inside the
   maker's limits), the small transistors, the lights, the push button (KiCad's footprint is the maker's earlier
   drawing and covers the present one) and the electrolytic capacitors (their maker gives no pattern).
+- `Logic_2x04_P2.54mm_Vertical` is the one footprint `tools/library.py` does not write: KiCad's 2x4 pin header with
+  texts that print each pin's net and logic analyser channel beside it, taken from the board's own data. It was
+  made once with PCBCraft's logic header tool.
 
 `sym-lib-table` and `fp-lib-table` make the library known to the KiCad project in this directory under the name `hubcraft`.
 
@@ -31,7 +34,7 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 ![The board of revision A, front copper and parts](../docs/img/board-rev-a.png)
 
 `hubcraft.kicad_pcb` is a first layout of revision A: 158 x 88 mm, six copper layers (the fab's 1.6 mm build-up
-JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 321 parts, all on the front. How it is
+JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 331 parts, all on the front. How it is
 arranged and which parts of it were decided by hand is in [../tools/board/README.md](../tools/board/README.md); the
 decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
 
@@ -42,8 +45,30 @@ What was checked, on the layout as committed (22 December 2026):
   - 8 hole clearance errors inside the footprint of the two USB-C sockets (a ground pad 0.203 mm from a locating
     hole, where the board's rules ask 0.25 mm). The footprint is KiCad's for this socket and was left as it is.
   - warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching node,
-    3 track pieces of 0.1 mm that start part-way along another track of their own net, the names of two mounting
-    holes over the board edge, one silkscreen overlap.
+    3 track pieces of 0.1 mm that start part-way along another track of their own net, one silkscreen overlap.
+- A trial run of the manufacturing files went through: 59 lines in the bill of materials, 306 parts in the
+  placement list. The files are not in the repository.
+
+### Places to measure
+
+Ten of the parts are places for a probe and are not fitted by the assembly house; whoever measures a board solders
+in the ones they need.
+
+| Part | What it is | On |
+|---|---|---|
+| J21 | 2x4 pin header, 2.54 mm, for a logic analyser's port D0-D3 | the two hub chips' configuration buses: `HUB7_SCL`, `HUB7_SDA`, `HUB4_SCL`, `HUB4_SDA` |
+| J22 | the same, port D4-D7 | `PD_SCL`, `PD_SDA` (the bus to the power delivery controller), `BUCK_PG` (the converter's power good), `HUB7_RESET_N` |
+| TP1 | loop, white (Keystone 5002) | the input from the power socket, 15 V when the charger agrees to it |
+| TP2 | loop, white | 5 V at the converter's output, before the rail shunt |
+| TP3 | loop, orange (5003) | 5 V after the shunt |
+| TP4 | loop, yellow (5004) | 3.3 V |
+| TP5 to TP8 | loops, black (5001) | ground, one near each corner |
+
+On the headers the odd pins carry the signals and each has ground beside it on the even pin; pin 1 (the square
+pad) is the top channel of its port. The silkscreen prints the net and the channel at every pin. `saleae.json`
+holds the same as data (header, channel, net, which pairs decode as I2C, 3.3 V levels), written from the board.
+The pinout is the one Saleae publishes for a header on one's own board; it has not been tried with an analyser,
+since no board has been made. Saleae and Logic are trademarks of Saleae, Inc.; HubCraft is not connected with them.
 
 The two tracks of a port's USB pair differ in length by 2.3 mm (1.4 mm between the hub chips): the inner track of
 each corner is shorter and the corners do not cancel. The net class allows 2.5 mm, which is 15 ps on this build-up
@@ -52,7 +77,7 @@ not been measured.
 
 What is not done and not known:
 
-- Nobody else has reviewed the layout. No fabrication files have been made and no board has been ordered.
+- Nobody else has reviewed the layout. No board has been ordered, and no price has been asked.
 - The layout of the 5 V converter follows the general rules for such converters (short switching loop, input
   capacitors at the chip, output capacitors after the coil); it has not been compared line by line with the
   maker's layout example, and nothing has been simulated or measured.
