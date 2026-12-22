@@ -1,0 +1,35 @@
+# What is bought for each part the build scripts add without an order number of their own.
+# Keyed by (value, footprint): the fields that go on the symbol. lib.add and Sheet.add look every part up here,
+# so a part's number is said once, for every sheet. "dnp" marks a part the assembly house does not fit.
+R4 = 'Resistor_SMD:R_0402_1005Metric'; C4 = 'Capacitor_SMD:C_0402_1005Metric'
+C6 = 'Capacitor_SMD:C_0603_1608Metric'; C12 = 'Capacitor_SMD:C_1206_3216Metric'
+LED = 'LED_SMD:LED_0603_1608Metric'; HDR3 = 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical'
+WSL = 'Datasheet=https://www.vishay.com/docs/30100/wsl.pdf'
+
+BUY = {
+    # chosen one by one (docs/plan.md says why)
+    ('0R04', 'Resistor_SMD:R_1206_3216Metric'): ['MPN=WSL1206R0400FEA', 'LCSC=C499497', WSL],
+    ('0R01', 'Resistor_SMD:R_2512_6332Metric'): ['MPN=WSL2512R0100FEA', 'LCSC=C844901', WSL],
+    ('100u', 'Capacitor_SMD:CP_Elec_6.3x5.4'): ['MPN=RVT1C101M0605', 'LCSC=C72475'],
+    ('2N7002', 'Package_TO_SOT_SMD:SOT-23'): ['MPN=2N7002', 'LCSC=C8545'],
+    ('SMAJ24A', 'Diode_SMD:D_SMA'): ['MPN=SMAJ24A', 'LCSC=C148222'],
+    ('USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6'): ['MPN=USBLC6-2SC6', 'LCSC=C7519',
+                                                    'Datasheet=https://www.st.com/resource/en/datasheet/usblc6-2.pdf'],
+    ('600R 1.3A', 'Inductor_SMD:L_0603_1608Metric'): ['MPN=BLM18KG601SN1D', 'LCSC=C85833'],
+    ('2u2', 'Inductor_SMD:L_Sunlord_MWSA0402S'): ['MPN=MWSA0402S-2R2MT', 'LCSC=C408335'],
+    ('RESET', 'Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A'): ['MPN=TS-1187A-B-A-B', 'LCSC=C318884'],
+    ('green', LED): ['MPN=KT-0603G', 'LCSC=C12624'],
+    ('red', LED): ['MPN=KT-0603R', 'LCSC=C2286'],
+    ('blue', LED): ['MPN=KT-0603B', 'LCSC=C2288'],
+    # fitted by hand where they are wanted: plain 2.54 mm pin headers
+    ('UART', HDR3): ['dnp'],
+    ('CONSOLE', HDR3): ['dnp'],
+}
+
+def buy(value, footprint, fields):
+    """The fields to put on a part, and whether it is left unfitted: what the script gave, then what BUY adds."""
+    out = list(fields); have = {f.split('=', 1)[0] for f in out}; dnp = False
+    for f in BUY.get((value, footprint), ()):
+        if f == 'dnp': dnp = True
+        elif f.split('=', 1)[0] not in have: out.append(f)
+    return out, dnp

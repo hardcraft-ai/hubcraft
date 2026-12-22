@@ -1,5 +1,6 @@
 # Shared by the build_*.py scripts: thin wrappers round the pcbcraft schematic commands.
 import os, subprocess, json, shlex, sys
+import parts
 HW = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'hw'))
 S = HW + '/hubcraft.kicad_sch'
 def run(args, quiet=False):
@@ -13,7 +14,9 @@ def add(sym, ref, at, value=None, fp=None, rot=None, mirror=None, fields=(), f=S
     if fp: a += ['--footprint', fp]
     if rot: a += ['--rot', str(rot)]
     if mirror: a += ['--mirror', mirror]
+    fields, dnp = parts.buy(value, fp, fields)
     for k in fields: a += ['--field', k]
+    if dnp: a += ['--dnp']
     rc, out = run(a, quiet=True)
     print(ref, rc, ' | '.join(l for l in out if not l.startswith('check'))[:200])
 def pins(ref, f=S):

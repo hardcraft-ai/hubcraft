@@ -1,6 +1,6 @@
 # Helpers for building a block sheet with pcbcraft, one command at a time.
 import os, json, uuid, shutil, subprocess
-import lib
+import lib, parts
 from lib import run
 R = lib.R; C = lib.C
 B = lib.HW + '/blocks'
@@ -23,7 +23,9 @@ class Sheet:
         if fp: a += ['--footprint', fp]
         if rot: a += ['--rot', str(rot)]
         if mirror: a += ['--mirror', mirror]
+        fields, dnp = parts.buy(value, fp, fields)
         for k in fields: a += ['--field', k]
+        if dnp: a += ['--dnp']
         rc, out = run(a, quiet=True)
         if rc: self.bad += 1; print('ADD', ref, rc, out[:2])
         self.pc.pop(ref, None)

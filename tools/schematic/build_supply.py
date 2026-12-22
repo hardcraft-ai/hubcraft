@@ -107,7 +107,7 @@ r = Rn(); s.add('Device:R', r, 60.96, 226.06, '1k', R, rot=90); s.K(r + '.1', ne
 # ---------------- 3.3 V converter
 s.add('Regulator_Switching:TLV62569DBV', 'U6', 220.98, 170.18, 'TLV62569', 'hubcraft:SOT-23-5_TI_DBV',
       fields=['MPN=TLV62569DBVR', 'LCSC=C141836', 'Datasheet=https://www.ti.com/lit/ds/symlink/tlv62569.pdf'])
-s.add('Device:L', 'L2', 241.3, 167.64, '2u2', None, rot=90)
+s.add('Device:L', 'L2', 241.3, 167.64, '2u2', 'Inductor_SMD:L_Sunlord_MWSA0402S', rot=90)
 s.K('U6.3', 'L2.1', how='wires')
 pwr('+3V3', 289.56, 162.56, 'L2.2', (289.56, 167.64)); flag(281.94, 162.56, 'L2.2', (281.94, 167.64))
 hangcaps([(254, '10u', C6)], 167.64)
@@ -117,4 +117,8 @@ s.K('U6.5', net='FB3', how='labels')
 s.K('U6.4', 'U6.1', net='+5V'); s.K('U6.2', net='GND')
 cap('10u', 198.12, 173.99, '+5V', C6)
 n['f'] += 1; s.add('power:PWR_FLAG', '#FLG09', 160.02, 233.68); s.K('#FLG09.1', net='GND')
+# The board's four mounting holes: drawn here, since they belong to no circuit.
+s.cmd('text', 'Mounting holes, M3', '--at', '330.2,236.22', '--size', '2', show=False)
+for i in range(4):
+    s.add('Mechanical:MountingHole', f'H{i + 1}', 335.28 + 12.7 * i, 248.92, 'M3', 'MountingHole:MountingHole_3.2mm_M3')
 s.finish()
