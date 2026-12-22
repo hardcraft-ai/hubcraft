@@ -15,8 +15,12 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 
 - `USB2517` and its footprint: the land pattern the maker draws (lands 0.28 x 0.69 mm, centre land with 0.3 mm vias).
 - `TPS56637` and its footprint: ten terminals of unequal shape, three of them bars across the package, no thermal pad.
+- Footprints drawn to the makers' own land patterns, where KiCad's generic footprint of the package differs from
+  them: SC70-6, SOT-23, SOT-23-5 and TSSOP-16 as TI draws them, the 36-pin QFN of USB2514B, and HRO's USB-C receptacle
+  TYPE-C-31-M-12. Each says in its description which drawing it follows. Their origins are those of KiCad's own
+  footprints, so KiCad's 3D models fit.
 
-`sym-lib-table` and `fp-lib-table` make both known to the KiCad project in this directory under the name `hubcraft`.
+`sym-lib-table` and `fp-lib-table` make the library known to the KiCad project in this directory under the name `hubcraft`.
 
 Status: the schematic of revision A is being drawn in the branch `wip/schematic`. The library loads in KiCad; no
 board has been made with it.
