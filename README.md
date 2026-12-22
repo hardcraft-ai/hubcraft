@@ -47,7 +47,7 @@ The whole plan, with the parts considered and the choices still open: [docs/plan
 
 | Part | State |
 |---|---|
-| Plan ([docs/plan.md](docs/plan.md)) | Written. Revision A is decided in outline: one board, seven ports, supply from a USB-C charger, a debug header and a 0.05 Ω shunt in every port. |
+| Plan ([docs/plan.md](docs/plan.md)) | Written. Revision A is decided in outline: one board, seven ports, supply from a USB-C charger, a debug header and a 0.04 Ω shunt in every port. |
 | Part choices | Proposed from the makers' datasheets. No part has been bought or measured. |
 | Schematic and board (`hw/`) | The schematic of revision A is drawn in the branch `wip/schematic` (317 parts on eleven sheets; KiCad's electrical check finds no errors). It has not been reviewed by a second person, and no board has been laid out. The project's own KiCad symbols and footprints for the two parts KiCad's libraries lack (the 7-port hub controller and the buck converter) are drawn by `tools/library.py` from the makers' pin tables and land patterns. They load in KiCad and their pins were compared with the pin tables; no board has been made with them. |
 | Firmware | Not started. |

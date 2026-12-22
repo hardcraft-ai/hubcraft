@@ -5,7 +5,7 @@ makers' datasheets as we read them. The schematic of revision A is being drawn i
 passes KiCad's electrical check, and no board has been made from it. Choices that are still open are listed at the end.
 
 Revision A is decided as: **one board**, seven ports, supply from a **USB-C power delivery charger**, a **debug
-header on every port**, and a **0.05 Ω shunt** in every port.
+header on every port**, and a **0.04 Ω shunt** in every port.
 
 ## What it is for
 
@@ -59,10 +59,13 @@ Supply:          USB-C (power only) ─► power delivery sink, 15 V ─► buck
   voltages go through dividers and an 8-channel multiplexer to one more input. The first plan had a 20-bit power
   monitor chip in every port; in December 2026 those cost more than ten times as much and were scarce, and the
   amplifier and the converter the controller already has do what the bench needs: by the datasheet figures a step of
-  about 0.3 mA, finer with oversampling, at tens of thousands of samples a second. What is given up is accuracy
+  about 0.4 mA, finer with oversampling, at tens of thousands of samples a second. What is given up is accuracy
   below a milliampere and the sums kept in a chip: charge and energy are summed in the controller.
-  Shunt **0.05 Ω**: 1.2 A gives 3.0 V at the converter, and a drop of 55 mV in the port's supply at 1.1 A. That is
-  the top of the converter's range with no room above it, see the open choices.
+  Shunt **0.04 Ω**: the converter's range ends at about 1.45 A, above where the power switch limits, and the drop
+  in the port's supply is 44 mV at 1.1 A. (0.05 Ω was planned first; its range would have ended at about 1.16 A,
+  right where the switch limits.)
+  The amplifier is the B version of the part: the datasheet warns that the first version's inputs can latch on very
+  fast edges, which a port that boards are plugged into may see, and says the later versions do not.
   The amplifier's output cannot reach ground (typically some millivolts above it, by the datasheet), so the
   amplifiers' reference pins stand on a common level of about 0.1 V, which the controller measures too. Each port's
   zero is read while the port is off. Noise and accuracy are results of revision A, not figures of this plan.
@@ -161,12 +164,6 @@ switch and light. Seven boards flashed and tested at the same time.
 
 ## Open choices
 
-- **The shunt's value**: with 0.05 Ω the converter's range ends at about 1.16 A (1.2 A less the zero level), close
-  to where the power switch limits. 0.04 Ω would end at about 1.45 A, at a step a quarter larger.
-- **Which version of the amplifier**: the datasheet warns that the first version's inputs can latch on very fast
-  edges, which a port that boards are plugged into may see; the later versions are free of it.
-- **Land patterns**: KiCad's generic footprints for some of the small packages differ a little from what the makers
-  draw. Which to use is decided before the board is laid out.
 - **The small controllers of the larger model**: which microcontroller, and the level shifter for the low end of the
   I/O voltage range.
 
@@ -174,4 +171,5 @@ Decided for revision A, and why: one board, because the shortest way to a workin
 belong to the larger model; a charger instead of a barrel jack, because one common charger covers the whole load and
 the bridge and the wide-range converter fall away; 15 V from the charger, because more chargers offer it than 20 V
 and the parts at the input stay well inside their ratings; an amplifier and the controller's converter instead of a
-monitor chip in every port, because of price and stock.
+monitor chip in every port, because of price and stock; footprints drawn to the makers' own land patterns where
+KiCad's generic footprint of a package differs from them, so that each pattern can be traced to the maker's drawing.
