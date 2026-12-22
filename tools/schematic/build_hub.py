@@ -30,18 +30,13 @@ s.add('Power_Protection:USBLC6-2SC6', 'U3', 83.82, 83.82, 'USBLC6-2SC6', 'Packag
 
 pp = []
 tab = {1: (2, 1, 29, 28), 2: (4, 3, 26, 27), 3: (7, 6, 23, 22), 4: (9, 8, 20, 21), 5: (12, 11, 30, 35), 6: (54, 53, 39, 38)}
-# Which socket each hub port feeds follows the board: the seven-port chip's ports 1 to 5 leave one side of the package
-# and feed sockets 3 to 7, its port 6 leaves the next side and feeds socket 2, and the four-port chip behind its
-# port 7 feeds socket 1 and the controller. The pairs then reach the sockets without crossing one another.
-socket = {1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 2}
-for hp, (dp, dm, pw, oc) in tab.items():
-    p = socket[hp]
+for p, (dp, dm, pw, oc) in tab.items():
     pp += [s.pin_port('U1', dp, f'P{p}_DP', 'bidirectional'), s.pin_port('U1', dm, f'P{p}_DM', 'bidirectional'),
            s.pin_port('U1', pw, f'P{p}_PRTPWR', 'output'), s.pin_port('U1', oc, f'P{p}_OCS_N', 'input')]
 pp += [s.pin_port('U1', 44, 'VBUS_DET', 'output'), s.pin_port('U1', 43, 'HUB7_RESET_N', 'input'), s.pin_port('U1', 40, 'HUB7_SDA', 'bidirectional'),
        s.pin_port('U1', 41, 'HUB7_SCL', 'input'), s.pin_port('U1', 42, 'HUB7_HS_IND', 'output'), s.pin_port('U1', 45, 'HUB7_SUSP_IND', 'output')]
-pp += [s.pin_port('U2', 1, 'P1_DM', 'bidirectional'), s.pin_port('U2', 2, 'P1_DP', 'bidirectional'), s.pin_port('U2', 12, 'P1_PRTPWR', 'output'),
-       s.pin_port('U2', 13, 'P1_OCS_N', 'input'), s.pin_port('U2', 3, 'MCU_USB_DM', 'bidirectional'), s.pin_port('U2', 4, 'MCU_USB_DP', 'bidirectional'),
+pp += [s.pin_port('U2', 1, 'P7_DM', 'bidirectional'), s.pin_port('U2', 2, 'P7_DP', 'bidirectional'), s.pin_port('U2', 12, 'P7_PRTPWR', 'output'),
+       s.pin_port('U2', 13, 'P7_OCS_N', 'input'), s.pin_port('U2', 3, 'MCU_USB_DM', 'bidirectional'), s.pin_port('U2', 4, 'MCU_USB_DP', 'bidirectional'),
        s.pin_port('U2', 26, 'HUB4_RESET_N', 'input'), s.pin_port('U2', 22, 'HUB4_SDA', 'bidirectional'), s.pin_port('U2', 24, 'HUB4_SCL', 'input')]
 pp += [s.pin_port('J1', 'A5', 'UP_CC1', 'passive', 2.54), s.pin_port('J1', 'B5', 'UP_CC2', 'passive', 2.54)]
 s.hier('VBUS_UP', 'passive', 139.7, 68.58, 0)
