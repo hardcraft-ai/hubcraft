@@ -310,7 +310,7 @@ def sot23_3_dbz():
     nominal."""
     pads = [_pad(1, -1.05, -0.95, 1.3, 0.6), _pad(2, -1.05, 0.95, 1.3, 0.6), _pad(3, 1.05, 0, 1.3, 0.6)]
     return _leaded(
-        "SOT-23-3_TI_DBZ",
+        "SOT-23_TI_DBZ",
         "SOT-23, 3 leads, pitch 0.95 mm, body 1.3 x 2.92 mm; the land pattern of TI's drawing DBZ0003A: lands "
         "1.3 x 0.6 mm, columns 2.1 mm apart",
         "SOT-23 TO-236 DBZ REF3030", 1.3, 2.92, pads, 1.7, "Package_TO_SOT_SMD.3dshapes/SOT-23")
@@ -369,8 +369,8 @@ def qfn36_usb2514b():
         for y, wy in cells:
             pads.append(_pad("", x, y, wx, wy, layers='"F.Paste"', ratio=0.1))
     return _footprint(
-        "QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B",
-        "QFN, 36 pins, 6 x 6 mm, pitch 0.5 mm, centre land 3.7 x 3.7 mm with thermal vias; the land pattern "
+        "SQFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B",
+        "SQFN (QFN), 36 pins, 6 x 6 mm, pitch 0.5 mm, centre land 3.7 x 3.7 mm with thermal vias; the land pattern "
         "Microchip draws for USB2514B (DS00001692E): lands 0.28 x 0.90 mm, vias 0.3 mm",
         "QFN SQFN NoLead USB2514B", 3.0, centre + length / 2 + 0.25, pads,
         model="Package_DFN_QFN.3dshapes/QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm")

@@ -79,7 +79,7 @@ for i, y in ((1, 195.58), (2, 215.9)):
     c = Cn(); s.add('Device:C', c, 332.74, y + 3.81, '100n', C); s.hang([c]); s.K(c + '.2', net='GND')
 
 # --- reference, and the amplifiers' zero level
-s.add('Reference_Voltage:REF3030', 'U2', 60.96, 50.8, 'REF3030', 'hubcraft:SOT-23-3_TI_DBZ',
+s.add('Reference_Voltage:REF3030', 'U2', 60.96, 50.8, 'REF3030', 'hubcraft:SOT-23_TI_DBZ',
       fields=['MPN=REF3030AIDBZR', 'LCSC=C38423', 'Datasheet=https://www.ti.com/lit/ds/symlink/ref30.pdf'])
 s.K('U2.2', net='VREF', via=[(101.6, 50.8)])
 ca, cb = Cn(), Cn(); s.add('Device:C', ca, 78.74, 54.61, '100n', C); s.add('Device:C', cb, 88.9, 54.61, '1u', C); s.hang([ca, cb])

@@ -1,11 +1,11 @@
-(footprint "QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B"
+(footprint "SQFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B"
 	(version 20241229)
 	(generator "hubcraft")
 	(layer "F.Cu")
-	(descr "QFN, 36 pins, 6 x 6 mm, pitch 0.5 mm, centre land 3.7 x 3.7 mm with thermal vias; the land pattern Microchip draws for USB2514B (DS00001692E): lands 0.28 x 0.90 mm, vias 0.3 mm")
+	(descr "SQFN (QFN), 36 pins, 6 x 6 mm, pitch 0.5 mm, centre land 3.7 x 3.7 mm with thermal vias; the land pattern Microchip draws for USB2514B (DS00001692E): lands 0.28 x 0.90 mm, vias 0.3 mm")
 	(tags "QFN SQFN NoLead USB2514B")
 	(property "Reference" "REF**" (at 0 -4.475 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-	(property "Value" "QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B" (at 0 4.475 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "SQFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B" (at 0 4.475 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
 	(attr smd)
 	(fp_line (start -2 -3) (end 3 -3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
 	(fp_line (start 3 -3) (end 3 3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
