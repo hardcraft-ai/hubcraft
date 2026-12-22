@@ -18,7 +18,7 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 - Footprints drawn to the makers' own land patterns, where KiCad's generic footprint of the package differs from
   them: SC70-6, SOT-23, SOT-23-5 and TSSOP-16 as TI draws them, the 36-pin QFN of USB2514B, and HRO's USB-C receptacle
   TYPE-C-31-M-12. Each says in its description which drawing it follows. Their origins are those of KiCad's own
-  footprints, so KiCad's 3D models fit.
+  footprints, so that KiCad's 3D models can be used with them; that has not been looked at in the 3D view yet.
 
 `sym-lib-table` and `fp-lib-table` make the library known to the KiCad project in this directory under the name `hubcraft`.
 
