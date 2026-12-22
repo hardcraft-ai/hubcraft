@@ -28,9 +28,12 @@ give the user commands to type at a hub that does not exist.
 
 - [docs/plan.md](../../docs/plan.md): what the hub is for, its structure, the parts considered, what the controller
   does, the intended commands, the steps, and the choices still open.
-- `hw/`: the KiCad project will live here. Nothing yet.
+- `hw/` (branch `wip/schematic`): the KiCad project of revision A, schematic and a first board layout;
+  [hw/README.md](../../hw/README.md) says what was checked and what a review found.
+- `docs/datasheet/` (same branch): a preliminary datasheet. Its figures are design values, not measurements; when you
+  quote one, say so.
 
 ## What to do next
 
-The first step of the plan: look up each part (datasheet, package, footprint, where it is stocked), settle the open
-choices with the user, then draw the schematic and the controller's pin table.
+Correct what the layout review found (listed in `hw/README.md`), then have boards made. Firmware comes after that:
+the plan's steps are in [docs/plan.md](../../docs/plan.md).

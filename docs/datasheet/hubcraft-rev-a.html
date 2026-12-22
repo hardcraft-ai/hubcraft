@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HubCraft revision A: datasheet, preliminary design data</title>
+<meta name="description" content="HubCraft revision A: a seven-port USB 2.0 hub for the test bench with a power switch and a current meter in every port. Preliminary design data: nothing has been built or measured.">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink: #2a241b; --dim: #6a6050; --line: #d2c7ae; --panel: #f4eddc; --paper: #fff; --green: #176f41; --green-l: #e3f1e8;
+          --rust: #a5451b; --rust-l: #f6e7df; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html { background: #cfc6b2; }
+  body { margin: 0; color: var(--ink); font: 8.8pt/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 210mm; height: 297mm; margin: 6mm auto; padding: 13mm 15mm 17mm; background: var(--paper); overflow: hidden; break-after: page; }
+  @media print { html { background: none; } .page { margin: 0; } }
+  .top { display: flex; justify-content: space-between; align-items: center; font: 600 7.4pt/1 var(--mono); letter-spacing: .06em; color: var(--dim);
+         padding-bottom: 3mm; border-bottom: 0.4mm solid var(--ink); margin-bottom: 5mm; }
+  .top .mark { color: var(--ink); display: flex; align-items: center; gap: 2mm; }
+  .top .mark i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #1f9d5c; display: inline-block; }
+  .badge { background: var(--rust); color: #fff; padding: 1.2mm 2.4mm; border-radius: 1mm; letter-spacing: .08em; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; font: 6.8pt/1 var(--mono); color: var(--dim);
+          border-top: 0.2mm solid var(--line); padding-top: 2.4mm; }
+  h1 { font-size: 40pt; line-height: 1; letter-spacing: -.03em; margin: 0 0 2.5mm; font-weight: 700; }
+  .sub { font-size: 14.5pt; line-height: 1.22; letter-spacing: -.01em; margin: 0 0 3mm; max-width: 150mm; font-weight: 500; }
+  .meta { font: 7.6pt/1.5 var(--mono); color: var(--dim); margin: 0 0 4.5mm; }
+  h2 { font-size: 13pt; letter-spacing: -.01em; margin: 0 0 2.2mm; font-weight: 700; }
+  h2 small { font: 600 7pt/1 var(--mono); color: var(--green); letter-spacing: .08em; display: block; margin-bottom: 1.4mm; }
+  h3 { font-size: 9.6pt; margin: 3.4mm 0 1.3mm; font-weight: 700; }
+  p { margin: 0 0 2mm; }
+  .notice { background: var(--rust-l); border-left: 1.2mm solid var(--rust); padding: 2.6mm 3.4mm; margin: 0 0 5mm; font-size: 9pt; }
+  .notice b { color: var(--rust); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  ul { margin: 0 0 2mm; padding-left: 4mm; }
+  li { margin: 0 0 1.1mm; }
+  li::marker { color: var(--green); }
+  .hero { display: grid; grid-template-columns: 1fr 40mm; gap: 4mm; margin: 0 0 5mm; align-items: stretch; }
+  .hero figure { margin: 0; }
+  .keys { display: grid; grid-template-rows: repeat(6, 1fr); gap: 1.6mm; }
+  .keys div { background: var(--panel); border-radius: 1.4mm; padding: 1.6mm 2.6mm 1.4mm; display: flex; flex-direction: column; justify-content: center; }
+  .keys b { display: block; font-size: 13.5pt; line-height: 1.05; letter-spacing: -.02em; }
+  .keys span { display: block; font: 6.4pt/1.25 var(--mono); color: var(--dim); margin-top: .6mm; }
+  figure { margin: 0 0 4mm; }
+  figure img, figure svg { display: block; width: 100%; height: auto; }
+  figure.photo img { border: 0.2mm solid var(--line); border-radius: 1.4mm; }
+  figcaption { font-size: 7.6pt; color: var(--dim); margin-top: 1.4mm; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 3.2mm; font-size: 8.1pt; line-height: 1.3; }
+  th { text-align: left; font: 600 6.8pt/1.2 var(--mono); letter-spacing: .05em; color: var(--dim); text-transform: uppercase; padding: 0 2mm 1.2mm 0; border-bottom: 0.3mm solid var(--ink); }
+  td { padding: 1.05mm 2mm 1.05mm 0; border-bottom: 0.2mm solid var(--line); vertical-align: top; }
+  td:first-child { width: 36%; }
+  td.v { font-weight: 600; }
+  .t3 td:first-child { width: 25%; } .t3 td:nth-child(2) { width: 33%; }
+  .src { font: 6.6pt/1 var(--mono); padding: .5mm 1.2mm; border-radius: .7mm; white-space: nowrap; }
+  .calc { background: var(--panel); color: var(--ink); } .maker { background: var(--green-l); color: var(--green); }
+  .layout { background: #e6ecf3; color: #2f4f73; } .plan { background: var(--rust-l); color: var(--rust); }
+  .legend { font-size: 7.8pt; color: var(--dim); margin: 0 0 3.5mm; line-height: 1.9; }
+  code, .m { font: 8pt/1.3 var(--mono); }
+  pre { font: 7.8pt/1.5 var(--mono); background: var(--panel); border-radius: 1.4mm; padding: 2.6mm 3.2mm; margin: 0 0 3mm; white-space: pre; }
+  pre i { color: var(--dim); font-style: normal; }
+  .pin { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  .small { font-size: 8pt; color: var(--dim); }
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ───────────────────────────── 1 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT</span><span>DATASHEET · ISSUE 0.1 · 23 DECEMBER 2026</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+  <h1>HubCraft</h1>
+  <p class="sub">A seven-port USB 2.0 hub for the test bench, with a power switch and a current meter in every port.</p>
+  <p class="meta">Revision A · open hardware · design files: github.com/hardcraft-ai/hubcraft</p>
+
+  <div class="notice"><b>Revision A is designed, not built.</b> No board has been made, nothing has been measured and there is no
+    firmware yet. Every electrical figure in this document is a design value: worked out from the schematic, or taken from
+    what the part makers' datasheets say. Measured figures will replace them when the first boards are on the bench.</div>
+
+  <div class="hero">
+    <figure class="photo">
+      <img src="../img/board-rev-a.png" alt="The board of revision A: seven USB-A sockets along the front edge, two USB-C sockets at the rear, the controller and the two hub chips between them">
+      <figcaption>The board of revision A as it is laid out: a drawing made from the design files, not a photograph.</figcaption>
+    </figure>
+    <div class="keys">
+      <div><b>7 ports</b><span>each switched and measured</span></div>
+      <div><b>1.1 A</b><span>current limit in each port</span></div>
+      <div><b>0.4 mA</b><span>step of the port current meter</span></div>
+      <div><b>1 kHz</b><span>current profile, planned</span></div>
+      <div><b>5 A</b><span>5 V rail from a USB-C charger</span></div>
+      <div><b>158 × 88 mm</b><span>one six-layer board</span></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2><small>WHAT IT DOES</small>A hub you can script, port by port</h2>
+      <ul>
+        <li><b>Cuts the power of one port</b> with a switch in its supply line, on command and for a set time, while the
+          other ports carry on.</li>
+        <li><b>Measures every port</b>: current through a 0.04 Ω shunt, voltage at the socket, and from them charge
+          and energy.</li>
+        <li><b>Limits every port</b> to about 1.1 A and reports the fault.</li>
+        <li><b>Watches its own supply</b>: input voltage, rail voltage and total current.</li>
+        <li><b>Works as a plain hub</b>: the hub chips switch port power the way the USB hub class defines it, and go on
+          doing so if the controller stops.</li>
+        <li><b>A serial console header beside every port</b>, so the board in port 3 is reached without a separate
+          adapter.</li>
+      </ul>
+    </div>
+    <div>
+      <h2><small>WHAT IT IS FOR</small>Boards that are developed and tested over USB</h2>
+      <ul>
+        <li><b>Cold starts without hands.</b> A hundred power cycles in a night, or a stuck board brought back from a
+          script.</li>
+        <li><b>The current of every start as a measurement.</b> Loading firmware, joining a network and going to sleep
+          all show in the supply current; a start that looks different is a finding.</li>
+        <li><b>Name the device, not the port.</b> The hub's serial number is its controller's unique ID, so software
+          on the host can find which port a board hangs on.</li>
+        <li><b>One line protocol</b> on a USB serial port, the same as the other Hardcraft adapters, and keywords for
+          TestCraft test suites.</li>
+      </ul>
+      <p class="small">The measuring, the commands and the test keywords are the firmware's and the host library's work.
+        Neither has been started: the last page says what exists.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 1 / 6</span></div>
+</section>
+
+<!-- ───────────────────────────── 2 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>HOW IT IS BUILT</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+  <h2><small>STRUCTURE</small>Two hub chips, seven measured ports, one controller</h2>
+  <figure>
+    <svg viewBox="0 0 760 318" role="img" aria-label="Block diagram: the upstream socket feeds a seven-port hub chip, whose seventh port feeds a four-port hub chip; the controller sits on the second hub chip; a charger socket feeds a power delivery sink, a 5 volt converter and a rail meter, and the rail feeds every port through a switch and a shunt">
+      <defs>
+        <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#176f41"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a5451b"/></marker>
+        <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6050"/></marker>
+      </defs>
+      <g font-size="11" fill="#2a241b">
+        <!-- ports block -->
+        <rect x="556" y="14" width="196" height="214" rx="6" fill="#f4eddc" stroke="#d2c7ae"/>
+        <text x="654" y="33" text-anchor="middle" font-weight="700">Each of the 7 ports</text>
+        <rect x="574" y="44" width="160" height="40" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="654" y="61" text-anchor="middle" font-weight="600">Power switch</text><text x="654" y="75" text-anchor="middle" font-size="9.5" fill="#6a6050">limit 1.1 A · fault flag</text>
+        <rect x="574" y="104" width="160" height="40" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="654" y="121" text-anchor="middle" font-weight="600">Shunt 0.04 Ω + amplifier</text><text x="654" y="135" text-anchor="middle" font-size="9.5" fill="#6a6050">current · voltage divider</text>
+        <rect x="574" y="164" width="160" height="50" rx="4" fill="#e3f1e8" stroke="#176f41" stroke-width="1.3"/>
+        <text x="654" y="184" text-anchor="middle" font-weight="700" fill="#176f41">USB-A socket</text><text x="654" y="199" text-anchor="middle" font-size="9.5" fill="#6a6050">lights · console header</text>
+        <path d="M654 84V102" stroke="#a5451b" stroke-width="1.6" marker-end="url(#ar)"/><path d="M654 144V162" stroke="#a5451b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+        <!-- data lane -->
+        <text x="8" y="16" font-size="9.5" fill="#6a6050">host computer</text>
+        <rect x="8" y="24" width="118" height="46" rx="4" fill="#e3f1e8" stroke="#176f41" stroke-width="1.3"/>
+        <text x="67" y="44" text-anchor="middle" font-weight="700" fill="#176f41">USB-C upstream</text><text x="67" y="59" text-anchor="middle" font-size="9.5" fill="#6a6050">J2 · data, 5 V fallback</text>
+        <rect x="176" y="24" width="130" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="241" y="44" text-anchor="middle" font-weight="600">7-port hub chip</text><text x="241" y="59" text-anchor="middle" font-size="9.5" fill="#6a6050">USB2517</text>
+        <rect x="356" y="96" width="130" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="421" y="116" text-anchor="middle" font-weight="600">4-port hub chip</text><text x="421" y="131" text-anchor="middle" font-size="9.5" fill="#6a6050">USB2514B · 2 ports spare</text>
+        <rect x="356" y="178" width="130" height="50" rx="4" fill="#2a241b"/>
+        <text x="421" y="199" text-anchor="middle" font-weight="700" fill="#fff">Controller</text><text x="421" y="214" text-anchor="middle" font-size="9.5" fill="#d2c7ae">STM32G0B1 · 12-bit ADC</text>
+        <g stroke="#176f41" stroke-width="1.8" fill="none">
+          <path d="M126 47H174" marker-end="url(#ag)" marker-start="url(#ag)"/>
+          <path d="M306 40H554" marker-end="url(#ag)" marker-start="url(#ag)"/>
+          <path d="M306 58H330V119H354" marker-end="url(#ag)" marker-start="url(#ag)"/>
+          <path d="M486 119H554" marker-end="url(#ag)" marker-start="url(#ag)"/>
+          <path d="M421 142V176" marker-end="url(#ag)" marker-start="url(#ag)"/>
+        </g>
+        <text x="430" y="35" text-anchor="middle" font-size="9.5" fill="#176f41">ports 1 to 6</text>
+        <text x="520" y="114" text-anchor="middle" font-size="9.5" fill="#176f41">port 7</text>
+        <text x="427" y="163" font-size="9.5" fill="#176f41">full-speed USB</text>
+
+        <!-- control -->
+        <g stroke="#6a6050" stroke-width="1.1" fill="none" stroke-dasharray="4 3">
+          <path d="M356 195H241V72" marker-end="url(#ak)"/>
+          <path d="M396 178V144" marker-end="url(#ak)"/>
+          <path d="M486 195H554" marker-end="url(#ak)"/>
+          <path d="M554 213H488" marker-end="url(#ak)"/>
+        </g>
+        <text x="248" y="190" font-size="9" fill="#6a6050">configuration bus, reset</text>
+        <text x="520" y="189" text-anchor="middle" font-size="9" fill="#6a6050">on · off</text>
+        <text x="520" y="225" text-anchor="middle" font-size="9" fill="#6a6050">measured</text>
+
+        <!-- power lane -->
+        <text x="8" y="314" font-size="9.5" fill="#6a6050">USB-C charger</text>
+        <rect x="8" y="254" width="118" height="46" rx="4" fill="#e3f1e8" stroke="#176f41" stroke-width="1.3"/>
+        <text x="67" y="274" text-anchor="middle" font-weight="700" fill="#176f41">USB-C power</text><text x="67" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">J1 · power only</text>
+        <rect x="176" y="254" width="130" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="241" y="274" text-anchor="middle" font-weight="600">PD sink + converter</text><text x="241" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">asks 15 V · gives 5 V, 5 A</text>
+        <rect x="356" y="254" width="130" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="421" y="274" text-anchor="middle" font-weight="600">Rail shunt + amplifier</text><text x="421" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">0.01 Ω · total current</text>
+        <rect x="8" y="150" width="118" height="42" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="67" y="168" text-anchor="middle" font-weight="600">Fallback switch</text><text x="67" y="182" text-anchor="middle" font-size="9.5" fill="#6a6050">off while charger is in</text>
+        <g stroke="#a5451b" stroke-width="1.8" fill="none">
+          <path d="M126 277H174" marker-end="url(#ar)"/>
+          <path d="M306 277H354" marker-end="url(#ar)"/>
+          <path d="M486 277H654V230" marker-end="url(#ar)"/>
+          <path d="M67 70V148" marker-end="url(#ar)"/>
+          <path d="M67 192V236H331V277"/>
+        </g>
+        <circle cx="331" cy="277" r="2.6" fill="#a5451b"/>
+        <text x="570" y="271" text-anchor="middle" font-size="9.5" fill="#a5451b">5 V rail</text>
+        <path d="M421 254V230" stroke="#6a6050" stroke-width="1.1" fill="none" stroke-dasharray="4 3" marker-end="url(#ak)"/>
+        <!-- legend -->
+        <g font-size="9" fill="#6a6050">
+          <path d="M560 300H584" stroke="#176f41" stroke-width="1.8"/><text x="589" y="303">USB data</text>
+          <path d="M640 300H664" stroke="#a5451b" stroke-width="1.8"/><text x="669" y="303">supply</text>
+          <path d="M708 300H726" stroke="#6a6050" stroke-width="1.1" stroke-dasharray="4 3"/><text x="730" y="303">control</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Ports 1 to 6 hang on the first hub chip. Port 7 and the controller hang on the second, one hub further from the host.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <h3>The hub</h3>
+      <p>Two USB 2.0 hub controllers in cascade give ten downstream ports: seven come out, one carries the controller and
+        two are spare. Neither chip has a configuration memory. At start-up the controller releases each from reset,
+        writes its configuration over a bus of its own (port power switching and overcurrent sensing port by port, the
+        strings, the serial number) and only then lets it attach to the host.</p>
+      <h3>One switch, two masters</h3>
+      <p>The hub chip's port power pin drives the switch's enable through a resistor, and a pin of the controller sits on
+        the same node. Left floating, the hub chip decides, as in any hub. Driven low, the port is off; driven high, it is
+        on whatever the hub chip says.</p>
+    </div>
+    <div>
+      <h3>The meter</h3>
+      <p>A current-sense amplifier with a gain of 50 stands over the shunt of every port and over a shunt in the 5 V rail.
+        The controller's own 12-bit converter reads all eight against a 3.0 V reference. The amplifiers' zero stands at
+        about 0.1 V so that a current of zero is inside the converter's range; the controller measures that level too,
+        and reads each port's zero while the port is off.</p>
+      <h3>The supply</h3>
+      <p>A charger on the power socket is asked for 15 V, and a converter makes the 5 V rail from it. Without a charger
+        the rail comes from the upstream cable through a current-limited switch, and the budget is small. The controller
+        and the hub chips run from a 3.3 V converter of their own.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:3mm"><small>ONE PORT</small>From the rail to the socket</h2>
+  <figure>
+    <svg viewBox="0 0 760 206" role="img" aria-label="One port: the 5 volt rail passes a power switch and a 0.04 ohm shunt to the socket's supply pin; an amplifier over the shunt and a divider at the socket go to the controller's converter; a resistor discharges the port when it is off; the data pair passes a protection array">
+      <defs>
+        <marker id="br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5451b"/></marker>
+        <marker id="bk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a6050"/></marker>
+        <marker id="bg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#176f41"/></marker>
+      </defs>
+      <g font-size="11" fill="#2a241b">
+        <text x="8" y="40" font-weight="700" fill="#a5451b">5 V rail</text>
+        <rect x="96" y="16" width="150" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="171" y="36" text-anchor="middle" font-weight="600">Power switch</text><text x="171" y="51" text-anchor="middle" font-size="9.5" fill="#6a6050">limit about 1.1 A</text>
+        <rect x="326" y="16" width="110" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
+        <text x="381" y="36" text-anchor="middle" font-weight="600">Shunt</text><text x="381" y="51" text-anchor="middle" font-size="9.5" fill="#6a6050">0.04 Ω · 1 %</text>
+        <rect x="636" y="10" width="116" height="188" rx="6" fill="#e3f1e8" stroke="#176f41" stroke-width="1.3"/>
+        <text x="694" y="92" text-anchor="middle" font-weight="700" fill="#176f41">USB-A</text><text x="694" y="107" text-anchor="middle" font-size="9.5" fill="#6a6050">socket</text>
+        <text x="646" y="43" font-size="9.5" fill="#a5451b">5 V</text>
+        <g stroke="#a5451b" stroke-width="1.8" fill="none">
+          <path d="M60 39H94" marker-end="url(#br)"/><path d="M246 39H324" marker-end="url(#br)"/><path d="M436 39H634" marker-end="url(#br)"/>
+        </g>
+        <circle cx="286" cy="39" r="2.6" fill="#a5451b"/><circle cx="476" cy="39" r="2.6" fill="#a5451b"/><circle cx="556" cy="39" r="2.6" fill="#a5451b"/>
+        <!-- bulk cap -->
+        <path d="M286 39V70" stroke="#a5451b" stroke-width="1.2"/><text x="286" y="83" text-anchor="middle" font-size="9.5" fill="#6a6050">100 µF</text>
+        <!-- amplifier -->
+        <rect x="326" y="92" width="110" height="38" rx="4" fill="#f4eddc" stroke="#6a6050"/>
+        <text x="381" y="109" text-anchor="middle" font-weight="600">Amplifier × 50</text><text x="381" y="123" text-anchor="middle" font-size="9.5" fill="#6a6050">2 V per ampere</text>
+        <path d="M356 62V90M406 62V90" stroke="#6a6050" stroke-width="1.1"/>
+        <!-- divider -->
+        <rect x="446" y="92" width="76" height="38" rx="4" fill="#f4eddc" stroke="#6a6050"/>
+        <text x="484" y="109" text-anchor="middle" font-weight="600">Divider</text><text x="484" y="123" text-anchor="middle" font-size="9.5" fill="#6a6050">half</text>
+        <path d="M476 39V90" stroke="#6a6050" stroke-width="1.1"/>
+        <!-- discharge -->
+        <rect x="532" y="92" width="92" height="38" rx="4" fill="#f4eddc" stroke="#6a6050"/>
+        <text x="578" y="109" text-anchor="middle" font-weight="600">Discharge</text><text x="578" y="123" text-anchor="middle" font-size="9.5" fill="#6a6050">150 Ω when off</text>
+        <path d="M556 39V90" stroke="#6a6050" stroke-width="1.1"/>
+        <!-- to and from the controller -->
+        <g stroke="#6a6050" stroke-width="1.1" fill="none" stroke-dasharray="4 3">
+          <path d="M96 140H150V64" marker-end="url(#bk)"/>
+          <path d="M200 62V152H98" marker-end="url(#bk)"/>
+          <path d="M381 130V164H98" marker-end="url(#bk)"/>
+          <path d="M484 130V176H98" marker-end="url(#bk)"/>
+          <path d="M96 190H578V132" marker-end="url(#bk)"/>
+        </g>
+        <rect x="8" y="128" width="88" height="70" rx="4" fill="#2a241b"/>
+        <text x="52" y="159" text-anchor="middle" font-weight="700" fill="#fff">Controller</text><text x="52" y="174" text-anchor="middle" font-size="9.5" fill="#d2c7ae">and hub chip</text>
+        <text x="104" y="135" font-size="9" fill="#6a6050">enable</text>
+        <text x="206" y="147" font-size="9" fill="#6a6050">fault flag</text>
+        <text x="300" y="160" font-size="9" fill="#6a6050">current</text>
+        <text x="410" y="172" font-size="9" fill="#6a6050">voltage</text>
+        <text x="500" y="186" font-size="9" fill="#6a6050">discharge</text>
+        <path d="M596 162H634" stroke="#176f41" stroke-width="1.8" fill="none" marker-end="url(#bg)" marker-start="url(#bg)"/>
+        <text x="612" y="154" text-anchor="middle" font-size="9" fill="#176f41">data pair</text>
+      </g>
+    </svg>
+    <figcaption>The supply side of one port. The data pair runs from the hub chip to the socket through a protection array at the socket.</figcaption>
+  </figure>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 2 / 6</span></div>
+</section>
+
+<!-- ───────────────────────────── 3 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>DESIGN VALUES</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+  <h2><small>DESIGN VALUES</small>What the design is meant to do</h2>
+  <p class="legend">None of these is a measurement. Each line says where its figure comes from:
+    <span class="src calc">CALC</span> worked out from the part values in the schematic ·
+    <span class="src maker">MAKER</span> the part maker's datasheet ·
+    <span class="src layout">LAYOUT</span> read from the board file ·
+    <span class="src plan">PLAN</span> to be done by firmware that is not written yet.</p>
+
+  <h3>USB</h3>
+  <table class="t3">
+    <tr><th>Property</th><th>Design value</th><th>Note</th></tr>
+    <tr><td>Standard</td><td class="v">USB 2.0, high speed (480 Mbit/s)</td><td><span class="src maker">MAKER</span> No USB 3 lines.</td></tr>
+    <tr><td>Upstream</td><td class="v">USB-C socket, device port</td><td><span class="src calc">CALC</span> 5.1 kΩ pull-downs on both CC pins.</td></tr>
+    <tr><td>Downstream</td><td class="v">7 × USB-A, numbered 1 to 7</td><td><span class="src layout">LAYOUT</span> Left to right, seen from the front edge.</td></tr>
+    <tr><td>Hubs between host and device</td><td class="v">1 for ports 1 to 6, 2 for port 7</td><td><span class="src calc">CALC</span> The controller is also behind 2.</td></tr>
+    <tr><td>Data pairs on the board</td><td class="v">Sized for 90 Ω, front layer, no vias</td><td><span class="src layout">LAYOUT</span> A pair's two tracks differ by up to 2.3 mm.</td></tr>
+    <tr><td>Hub's serial number</td><td class="v">The controller's unique ID</td><td><span class="src plan">PLAN</span> Written to the hub chip at start-up.</td></tr>
+  </table>
+
+  <h3>Each port</h3>
+  <table class="t3">
+    <tr><th>Property</th><th>Design value</th><th>Note</th></tr>
+    <tr><td>Power switch</td><td class="v">In the 5 V line; current limit, fault flag</td><td><span class="src maker">MAKER</span> TPS2553.</td></tr>
+    <tr><td>Current limit</td><td class="v">1.1 A typical (1.0 to 1.2 A)</td><td><span class="src calc">CALC</span> 23.2 kΩ, 1 %, by the maker's formula.</td></tr>
+    <tr><td>Fault flag</td><td class="v">To the hub chip and to the controller</td><td><span class="src calc">CALC</span> The hub chip reports overcurrent to the host.</td></tr>
+    <tr><td>Shunt</td><td class="v">0.04 Ω, 1 %, 75 ppm/°C</td><td><span class="src maker">MAKER</span> 44 mV dropped at 1.1 A.</td></tr>
+    <tr><td>Capacitance at the port</td><td class="v">100 µF + 0.1 µF</td><td><span class="src calc">CALC</span> Nominal values.</td></tr>
+    <tr><td>Discharge when off</td><td class="v">150 Ω to ground, 33 mA at 5 V</td><td><span class="src calc">CALC</span> Switched by the controller.</td></tr>
+    <tr><td>Protection</td><td class="v">Diode array on the data pair</td><td><span class="src maker">MAKER</span> USBLC6-2, at the socket.</td></tr>
+  </table>
+
+  <h3>Measurement</h3>
+  <table class="t3">
+    <tr><th>Property</th><th>Design value</th><th>Note</th></tr>
+    <tr><td>Port current, scale</td><td class="v">2.0 V per ampere</td><td><span class="src calc">CALC</span> 0.04 Ω × 50.</td></tr>
+    <tr><td>Port current, range</td><td class="v">about −0.05 to +1.45 A</td><td><span class="src calc">CALC</span> 3.0 V reference, zero at about 0.1 V.</td></tr>
+    <tr><td>Port current, one step</td><td class="v">about 0.4 mA</td><td><span class="src calc">CALC</span> 12 bits; finer with oversampling.</td></tr>
+    <tr><td>Port voltage</td><td class="v">0 to 6 V, step about 1.5 mV</td><td><span class="src calc">CALC</span> Divider by two; one input shared by the ports.</td></tr>
+    <tr><td>Rail current</td><td class="v">to about 5.8 A, step about 1.5 mA</td><td><span class="src calc">CALC</span> 0.01 Ω × 50.</td></tr>
+    <tr><td>Current profile</td><td class="v">1 kHz means, kept in a ring buffer</td><td><span class="src plan">PLAN</span></td></tr>
+    <tr><td>Sums and statistics</td><td class="v">Charge, energy, statistics per port</td><td><span class="src plan">PLAN</span> mAh, mWh; minimum, maximum, mean, peaks.</td></tr>
+    <tr><td>Accuracy and noise</td><td class="v">Not known</td><td>To be measured on the first boards.</td></tr>
+  </table>
+
+  <h3>Supply</h3>
+  <table class="t3">
+    <tr><th>Property</th><th>Design value</th><th>Note</th></tr>
+    <tr><td>Power input</td><td class="v">USB-C, power delivery, asks for 15 V</td><td><span class="src maker">MAKER</span> The controller can ask for another voltage.</td></tr>
+    <tr><td>Charger for the full rail</td><td class="v">15 V at 3 A (45 W)</td><td><span class="src calc">CALC</span> 25.5 W at the rail, before losses.</td></tr>
+    <tr><td>5 V rail</td><td class="v">5.1 V, 5 A</td><td><span class="src maker">MAKER</span> <span class="src calc">CALC</span> Shared by the ports and the hub itself.</td></tr>
+    <tr><td>All ports at once</td><td class="v">Not all at their limit: 7 × 1.1 A &gt; 5 A</td><td><span class="src plan">PLAN</span> The controller is to hold the ports to the budget.</td></tr>
+    <tr><td>Fallback from the upstream cable</td><td class="v">5 V, budget 0.5 or 0.9 A</td><td><span class="src plan">PLAN</span> Off while the power socket has voltage.</td></tr>
+    <tr><td>Charger that gives only 5 V</td><td class="v">Not supported</td><td><span class="src calc">CALC</span> The converter needs about 8.3 V in.</td></tr>
+    <tr><td>Logic supply</td><td class="v">3.3 V from its own converter</td><td><span class="src maker">MAKER</span> About 0.6 A for the two hub chips at most.</td></tr>
+  </table>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 3 / 6</span></div>
+</section>
+
+<!-- ───────────────────────────── 4 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>THE BOARD AND ITS CONNECTORS</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+  <h2><small>THE BOARD</small>158 × 88 mm, everything on the front</h2>
+  <figure>
+    <img src="board-outline.svg" alt="Drawing of the board from above: USB-A sockets J5 to J17 along the front edge at 20 mm pitch, USB-C sockets J1 and J2 at the rear edge, console headers J6 to J18 behind the ports, mounting holes in the corners">
+    <figcaption>Seen from above, drawn from the board file. Solid: fitted. Dashed: places for a header or a test loop, not fitted
+      by the assembly house. Dots: lights. Four holes for M3 screws (3.2 mm), 4 mm from the edges: a 150 × 80 mm pattern.</figcaption>
+  </figure>
+
+  <table class="t3">
+    <tr><th>Connector</th><th>What it is</th><th>Note</th></tr>
+    <tr><td><b>J5, J7, J9, J11, J13, J15, J17</b></td><td>Ports 1 to 7, USB-A sockets</td><td>20 mm apart; the first 14.5 mm from the left edge.</td></tr>
+    <tr><td><b>J2</b></td><td>Upstream, USB-C</td><td>To the host. Its 5 V is the fallback supply.</td></tr>
+    <tr><td><b>J1</b></td><td>Power, USB-C</td><td>To a charger. Its data pins go to the power delivery sink only.</td></tr>
+    <tr><td><b>J6, J8, J10, J12, J14, J16, J18</b></td><td>Console headers of ports 1 to 7</td><td>1 × 3 pins, 2.54 mm. Not fitted. Behind each port.</td></tr>
+    <tr><td><b>J4</b></td><td>The controller's own console</td><td>1 × 3 pins, 2.54 mm. Not fitted.</td></tr>
+    <tr><td><b>J3</b></td><td>Debug connector</td><td>2 × 5 pins, 1.27 mm, keyed: the usual Arm serial wire debug pinout.</td></tr>
+    <tr><td><b>J21, J22</b></td><td>Logic analyser headers</td><td>2 × 4 pins, 2.54 mm. Not fitted. Ground beside every signal.</td></tr>
+    <tr><td><b>TP1 to TP8</b></td><td>Test loops</td><td>Not fitted. Four supplies, four grounds.</td></tr>
+    <tr><td><b>SW1</b></td><td>Reset button</td><td>Resets the controller.</td></tr>
+  </table>
+
+  <div class="pin">
+    <div>
+      <h3>Test loops</h3>
+      <table>
+        <tr><th>Loop</th><th>On</th></tr>
+        <tr><td>TP1</td><td>Input from the power socket (15 V with a charger)</td></tr>
+        <tr><td>TP2, TP3</td><td>5 V before and after the rail shunt</td></tr>
+        <tr><td>TP4</td><td>3.3 V</td></tr>
+        <tr><td>TP5 to TP8</td><td>Ground, one near each corner</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Lights</h3>
+      <table>
+        <tr><th>Light</th><th>Meaning</th></tr>
+        <tr><td>Green, by each port</td><td rowspan="2">Off, on, overcurrent, reserved by a test: set by the controller (planned)</td></tr>
+        <tr><td>Red, by each port</td></tr>
+        <tr><td>Blue, by the controller</td><td>Status</td></tr>
+      </table>
+      <p class="small">About 1 mA through each.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 4 / 6</span></div>
+</section>
+
+<!-- ───────────────────────────── 5 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>PINOUTS AND CONTROL</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+  <h2><small>PINOUTS</small>Headers for a console, a probe and an analyser</h2>
+  <div class="pin">
+    <div>
+      <h3>Console headers (J6 to J18, and J4)</h3>
+      <table>
+        <tr><th>Pin</th><th>Signal</th></tr>
+        <tr><td>1</td><td>TX: from the hub's controller to the board under test</td></tr>
+        <tr><td>2</td><td>RX: from the board under test to the controller</td></tr>
+        <tr><td>3</td><td>Ground</td></tr>
+      </table>
+      <p class="small">3.3 V levels, 330 Ω in series with each line. One of the controller's UARTs for each port; J4 is the
+        controller's own console.</p>
+
+      <h3>Debug connector J3</h3>
+      <table>
+        <tr><th>Pin</th><th>Signal</th></tr>
+        <tr><td>1</td><td>3.3 V, as the probe's reference</td></tr>
+        <tr><td>2</td><td>SWDIO</td></tr>
+        <tr><td>4</td><td>SWCLK</td></tr>
+        <tr><td>10</td><td>Reset</td></tr>
+        <tr><td>3, 5, 9</td><td>Ground</td></tr>
+        <tr><td>6, 7, 8</td><td>Not connected</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Logic analyser headers J21 and J22</h3>
+      <table>
+        <tr><th>Pin</th><th>J21, channels 0 to 3</th><th>J22, channels 4 to 7</th></tr>
+        <tr><td>7</td><td>Bus to the 7-port hub chip, clock</td><td>Bus to the power delivery sink, clock</td></tr>
+        <tr><td>5</td><td>The same bus, data</td><td>The same bus, data</td></tr>
+        <tr><td>3</td><td>Bus to the 4-port hub chip, clock</td><td>The 5 V converter's power good</td></tr>
+        <tr><td>1</td><td>The same bus, data</td><td>Reset of the 7-port hub chip</td></tr>
+        <tr><td>2, 4, 6, 8</td><td>Ground</td><td>Ground</td></tr>
+      </table>
+      <p class="small">3.3 V levels. Pin 1 has the square pad and carries the top channel of its group; the board prints the
+        net and the channel beside every pin. This is the pinout Saleae publishes for a header on one's own board. It
+        has not been tried with an analyser.</p>
+      <p class="small">The lines were chosen to show a start-up in order: the charger agrees to a voltage, the converter
+        reports power good, the hub chips come out of reset and get their configuration.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:5mm"><small>CONTROL</small>The commands as intended</h2>
+  <div class="cols">
+    <div>
+      <p>The controller is to be a USB serial device that speaks the Hardcraft line protocol: text lines, commands
+        beginning with <code>++</code>, the same on every adapter of the family. <b>None of this exists yet</b>, and the
+        commands are not fixed.</p>
+<pre>++id                  <i>name, version, unique ID</i>
+++port 3              <i>state, volts, amps, mAh, mWh</i>
+++port 3 off | on     <i>switch</i>
+++port 3 cycle 500    <i>off for 500 ms, then on</i>
+++port 3 profile 2000 <i>2 s of current at 1 kHz</i>
+++port 3 clear        <i>clear sums and statistics</i>
+++supply              <i>source, volts, amps, budget</i></pre>
+      <p class="small">A port is to be reported as off when its measured voltage says so, not because it was asked to
+        switch.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Controller</h3>
+      <table>
+        <tr><td>Microcontroller</td><td class="v">STM32G0B1VET6, 100 pins</td></tr>
+        <tr><td>USB</td><td class="v">Full speed, through the hub itself, no crystal</td></tr>
+        <tr><td>First programming</td><td class="v">Debug connector J3</td></tr>
+        <tr><td>Updates</td><td class="v">Over USB, by the chip's built-in loader (planned)</td></tr>
+        <tr><td>Firmware</td><td class="v">Rust, <span class="m">no_std</span>, Embassy (planned)</td></tr>
+        <tr><td>Finding a device's port</td><td class="v">By the host library, from the USB tree (planned)</td></tr>
+      </table>
+      <p class="small">If the controller stops, the hub chips carry on as a hub with the configuration they were given.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 5 / 6</span></div>
+</section>
+
+<!-- ───────────────────────────── 6 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>MANUFACTURE AND STATE</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+  <h2><small>STATE, 23 DECEMBER 2026</small>What exists and what does not</h2>
+  <table class="t3">
+    <tr><th>Part</th><th>State</th><th>What was checked</th></tr>
+    <tr><td>Schematic</td><td class="v">Drawn: 331 parts on eleven sheets</td><td>KiCad's electrical check finds no errors.</td></tr>
+    <tr><td>Board layout</td><td class="v">A first layout, every connection routed</td><td>The design rule checks find nothing unconnected, and the board agrees with the schematic.</td></tr>
+    <tr><td>Layout review</td><td class="v">Done once, by an AI reviewer that took no part in the design: faults found</td><td>Among them: on four ports the supply current shares a piece of the meter's sense line, which would make those meters read high. To be corrected before a board is ordered.</td></tr>
+    <tr><td>Boards</td><td class="v">None made, none ordered</td><td>A price was asked from one fab. Nothing was ordered.</td></tr>
+    <tr><td>Firmware, host library, test keywords</td><td class="v">Not started</td><td></td></tr>
+  </table>
+
+  <div class="cols" style="margin-top:3mm">
+    <div>
+      <h2><small>MANUFACTURE</small>The board as designed</h2>
+      <table>
+        <tr><td>Size</td><td class="v">158 × 88 mm</td></tr>
+        <tr><td>Layers</td><td class="v">6: signals, ground, two signal layers, 5 V, signals</td></tr>
+        <tr><td>Thickness</td><td class="v">1.6 mm nominal</td></tr>
+        <tr><td>Parts</td><td class="v">306 fitted, 59 kinds, all on the front</td></tr>
+        <tr><td>Not fitted</td><td class="v">21: headers, test loops, three option resistors</td></tr>
+        <tr><td>Smallest pitch</td><td class="v">0.5 mm</td></tr>
+        <tr><td>Mounting</td><td class="v">4 × M3, 150 × 80 mm pattern</td></tr>
+        <tr><td>Sockets past the edge</td><td class="v">USB-A about 1.5 mm, USB-C about 0.5 mm</td></tr>
+        <tr><td>Height, enclosure</td><td class="v">Not determined; no enclosure designed</td></tr>
+        <tr><td>Design files</td><td class="v">KiCad 10; the schematic is drawn by scripts in the repository</td></tr>
+      </table>
+      <p class="small">Parts were chosen from what a board assembly service stocks. Gerbers, drill files, bill of materials
+        and placement list are generated from the KiCad project; a trial run of them went through.</p>
+    </div>
+    <div>
+      <h2><small>LIMITS</small>Known limits of revision A</h2>
+      <ul>
+        <li>USB 2.0 only.</li>
+        <li>A device in port 7 is one hub deeper than in ports 1 to 6.</li>
+        <li>The seven ports share a 5 A rail: not all of them can draw their limit at once.</li>
+        <li>A charger that gives only 5 V is not supported.</li>
+        <li>Changing between the charger and the upstream cable's supply while the hub runs is not designed to be
+          seamless and has not been tried: expect the hub to restart.</li>
+        <li>The meter reads to about a milliampere, not below.</li>
+      </ul>
+      <h3>Not known until measured</h3>
+      <ul>
+        <li>Accuracy, noise and drift of the meters.</li>
+        <li>Switching times, and how the rail takes a load step.</li>
+        <li>Signal quality of the USB pairs. No compliance test has been run.</li>
+        <li>Heating at full load, and the temperature range.</li>
+        <li>Emissions and immunity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:4mm"><small>THE SMALL PRINT</small>Licences and names</h2>
+  <p>HubCraft is an open design, not a product on sale: build it from the files at
+    <span class="m">github.com/hardcraft-ai/hubcraft</span>. Hardware design files: CERN-OHL-S-2.0. Code: Apache-2.0. This
+    document and the other documentation: CC BY 4.0.</p>
+  <p class="small">Part numbers are named to say which parts the design uses; their figures are their makers'. USB-C is a
+    trademark of the USB Implementers Forum; Saleae and Logic are trademarks of Saleae, Inc. HubCraft is not connected
+    with them or with the makers of the parts, and has not been through any USB compliance or certification programme.</p>
+  <table style="margin-top:3mm">
+    <tr><th>Issue</th><th>Date and what changed</th></tr>
+    <tr><td style="width:14%">0.1</td><td>23 December 2026. First issue, from the design files of revision A in the branch <span class="m">wip/schematic</span>.
+      Made by <span class="m">tools/datasheet/</span> from <span class="m">docs/datasheet/hubcraft-rev-a.html</span>.</td></tr>
+  </table>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 6 / 6</span></div>
+</section>
+
+</body>
+</html>

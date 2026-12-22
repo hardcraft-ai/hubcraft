@@ -77,7 +77,22 @@ not been measured.
 
 What is not done and not known:
 
-- Nobody else has reviewed the layout. No board has been ordered.
+- No board has been ordered, and no person has reviewed the layout. An AI reviewer that took no part in the design
+  read the board file on 23 December 2026 (commit 43ed2e8). The two findings marked "confirmed" were checked again
+  from the board file; the others are the reviewer's and are still to be looked at. To be corrected before a board
+  is ordered:
+  - confirmed: on ports 1, 2, 3 and 6 the supply track ends on the amplifier's input pad, so the port current runs
+    through about 2 mm of the 0.2 mm sense line to reach the shunt. That copper is in series with the shunt inside
+    the measuring points: those four meters would read roughly a tenth high and drift with temperature as copper
+    does. Ports 4, 5 and 7 are joined at the shunt's lands as intended.
+  - confirmed: the fallback supply from the upstream socket joins the rail shunt's sense line and not its land, so
+    the rail meter would read far too high on upstream power.
+  - the 5 V converter's ground pin reaches the ground layer through a thin neck with no vias close by, and the
+    chip has little copper to cool into.
+  - the controller's reference and analog supply pins have their capacitors far away by copper (16 mm for the
+    reference).
+  - the input capacitor of the 3.3 V converter is on the far side of the chip from its input pin.
+  - a 15 V track runs on the front under the metal shell of the upstream socket.
 - A price was asked from JLCPCB's order form on 23 December 2026, to see what the choices cost; nothing was
   ordered. Two things it showed: the build-up the USB pairs are sized for (JLC06161H-7628) has to be named on the
   form, carries a surcharge there and rules out the cheaper of the two assembly services; and of the 59 kinds of
