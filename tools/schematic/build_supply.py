@@ -109,6 +109,7 @@ s.add('Regulator_Switching:TLV62569DBV', 'U6', 220.98, 170.18, 'TLV62569', 'hubc
       fields=['MPN=TLV62569DBVR', 'LCSC=C141836', 'Datasheet=https://www.ti.com/lit/ds/symlink/tlv62569.pdf'])
 s.add('Device:L', 'L2', 241.3, 167.64, '2u2', 'Inductor_SMD:L_Sunlord_MWSA0402S', rot=90)
 s.K('U6.3', 'L2.1', how='wires')
+s.K('U6.3', net='SW3'); s.K('U2.6', net='BUCK_SW')      # named for the board's net classes
 pwr('+3V3', 289.56, 162.56, 'L2.2', (289.56, 167.64)); flag(281.94, 162.56, 'L2.2', (281.94, 167.64))
 hangcaps([(254, '10u', C6)], 167.64)
 rt = Rn(); s.add('Device:R', rt, 266.7, 171.45, '453k', R); rbb = Rn(); s.add('Device:R', rbb, 266.7, 181.61, '100k', R); s.hang([rt, rbb])

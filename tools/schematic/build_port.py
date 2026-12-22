@@ -26,7 +26,7 @@ A('Device:C', 'C5', 116.84, 24.13, '100n', C)
 A('Device:R', 'R5', 142.24, 38.1, '100R', R, rot=90)
 A('Transistor_FET:2N7002', 'Q1', 193.04, 17.78, '2N7002', 'Package_TO_SOT_SMD:SOT-23')
 A('Power_Protection:USBLC6-2SC6', 'U3', 236.22, 5.08, 'USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6', fields=['MPN=USBLC6-2SC6'])
-A('Connector:USB_A', 'J1', 256.54, 5.08, 'USB-A', 'Connector_USB:USB_A_Connfly_DS1095', mirror='y', fields=['MPN=DS1095-WNR0', 'LCSC=C19944603', 'Datasheet=https://en.connfly.com/static/upload/file/DS1095.pdf'])
+A('Connector:USB_A', 'J1', 269.24, 5.08, 'USB-A', 'Connector_USB:USB_A_Connfly_DS1095', mirror='y', fields=['MPN=DS1095-WNR0', 'LCSC=C19944603', 'Datasheet=https://en.connfly.com/static/upload/file/DS1095.pdf'])
 Yg, Yr, Yu = 55.88, 66.04, 60.96
 A('Device:R', 'R10', 53.34, Yg, '1k', R, rot=90)
 A('Device:LED', 'D1', 66.04, Yg, 'green', 'LED_SMD:LED_0603_1608Metric', rot=180)
@@ -116,6 +116,8 @@ K('R13.1', net='UART_RX'); K('R13.2', 'J2.2', how='wires')
 for p in ['C1.2', 'U1.2', 'R2.2', 'R3.2', 'C2.2', 'C5.2', 'C3.2', 'R7.2', 'Q1.2', 'R9.2', 'C4.2', 'U3.2', 'D1.1', 'D2.1', 'J2.3']:
     K(p, net='GND')
 K('J1.4', 'J1.SH', net='GND')
+# names for the nets a board's net classes go by: the switched supply before and behind the shunt, the pair at the socket
+K('U1.6', net='VBUS_SW'); K('J1.1', net='VBUS_OUT'); K('J1.3', net='CONN_DP'); K('J1.2', net='CONN_DM')
 print(run(['tidy', F])[1][-6:])
 rc, out = run(['check', F])
 print('\n'.join(l for l in out if 'Hierarchical' not in l and 'not driven' not in l))

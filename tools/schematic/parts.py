@@ -21,6 +21,27 @@ BUY = {
     ('green', LED): ['MPN=KT-0603G', 'LCSC=C12624'],
     ('red', LED): ['MPN=KT-0603R', 'LCSC=C2286'],
     ('blue', LED): ['MPN=KT-0603B', 'LCSC=C2288'],
+    # plain resistors and capacitors: what the assembly house stocks, a basic part where it has one
+    ('100k', R4): ['MPN=0402WGF1003TCE', 'LCSC=C25741'], ('10k', R4): ['MPN=0402WGF1002TCE', 'LCSC=C25744'],
+    ('1k', R4): ['MPN=0402WGF1001TCE', 'LCSC=C11702'], ('330R', R4): ['MPN=0402WGF3300TCE', 'LCSC=C25104'],
+    ('100R', R4): ['MPN=0402WGF1000TCE', 'LCSC=C25076'], ('5k1', R4): ['MPN=0402WGF5101TCE', 'LCSC=C25905'],
+    ('12k', R4): ['MPN=0402WGF1202TCE', 'LCSC=C25752'], ('15k', R4): ['MPN=0402WGF1502TCE', 'LCSC=C25756'],
+    ('20k', R4): ['MPN=0402WGF2002TCE', 'LCSC=C25765'], ('56k', R4): ['MPN=0402WGF5602TCE', 'LCSC=C25796'],
+    ('75k', R4): ['MPN=0402WGF7502TCE', 'LCSC=C25798'], ('150k', R4): ['MPN=0402WGF1503TCE', 'LCSC=C25755'],
+    ('1M', R4): ['MPN=0402WGF1004TCE', 'LCSC=C26083'],
+    ('23k2', R4): ['MPN=GR0402F23K2TAG00', 'LCSC=C49655288'], ('24k9', R4): ['MPN=RC-02K2492FT', 'LCSC=C324780'],
+    ('147k', R4): ['MPN=SCR0402F147K', 'LCSC=C3015895'], ('453k', R4): ['MPN=SCR0402F453K', 'LCSC=C3015914'],
+    ('3k0', R4): ['MPN=RCT023KFLF', 'LCSC=C173561'],
+    ('150R', 'Resistor_SMD:R_1206_3216Metric'): ['MPN=1206W4J0151T5E', 'LCSC=C25353'],
+    ('100n', C4): ['MPN=CL05B104KO5NNNC', 'LCSC=C1525'], ('10n', C4): ['MPN=CL05B103KB5NNNC', 'LCSC=C15195'],
+    ('1n', C4): ['MPN=0402B102K500NT', 'LCSC=C1523'], ('100p', C4): ['MPN=0402CG101J500NT', 'LCSC=C1546'],
+    ('20p', C4): ['MPN=0402CG200J500NT', 'LCSC=C1554'], ('1u', C4): ['MPN=CL05A105KA5NQNC', 'LCSC=C52923'],
+    ('100n', C6): ['MPN=CC0603KRX7R9BB104', 'LCSC=C14663'],      # 50 V: the ones on the 15 V input and the boot capacitor
+    ('1u', C6): ['MPN=CL10A105KB8NNNC', 'LCSC=C15849'],          # 50 V
+    ('4u7', C6): ['MPN=CL10A475KO8NNNC', 'LCSC=C19666'],         # 16 V
+    ('10u', C6): ['MPN=CL10A106KP8NNNC', 'LCSC=C19702'],         # 10 V: on 5 V and 3.3 V only
+    ('10u', C12): ['MPN=CL31A106KBHNNNE', 'LCSC=C13585'],        # 50 V: the converter's input
+    ('22u', C12): ['MPN=CL31A226KPHNNNE', 'LCSC=C5672'],         # 10 V: the converter's 5 V output
     # fitted by hand where they are wanted: plain 2.54 mm pin headers
     ('UART', HDR3): ['dnp'],
     ('CONSOLE', HDR3): ['dnp'],
