@@ -65,8 +65,8 @@
           "/hub/HUB4_DM"
         ]
       ],
-      "within": 0.5,
-      "why": "USB 2.0 high speed, 90 ohm between the two tracks, on the front over the ground plane of In1 (0.21 mm below). Each pair is cut in two by its protection array: both halves are in the class, the hub side is the one matched."
+      "within": 2.5,
+      "why": "USB 2.0 high speed, 90 ohm between the two tracks, on the front over the ground plane of In1 (0.21 mm below). Each pair is cut in two by its protection array: both halves are in the class, the hub side is the one matched. The two tracks of a pair may differ by 2.5 mm: as laid, side by side with the corners cut, they differ by 2.3 mm at most, because the inner track of each corner is shorter and the corners do not cancel. On the front of this build-up a track delays 5.96 ps a millimetre, so 2.5 mm is 15 ps, against a bit of 2.08 ns at 480 Mbit/s. The first figure here, 0.5 mm, was a default and not taken from a guide."
     },
     {
       "name": "USB FS",

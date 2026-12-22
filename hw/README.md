@@ -41,12 +41,14 @@ What was checked, on the layout as committed (22 December 2026):
 - KiCad 10.0.8's design rule check: nothing unconnected, the board agrees with the schematic. It reports
   - 8 hole clearance errors inside the footprint of the two USB-C sockets (a ground pad 0.203 mm from a locating
     hole, where the board's rules ask 0.25 mm). The footprint is KiCad's for this socket and was left as it is.
-  - 7 length differences inside USB pairs: the two tracks of a port's pair differ by 2.3 mm (1.4 mm between the hub
-    chips), where the net class asks for 0.5 mm. The 0.5 mm was a default, not a figure from a guide; 2.3 mm is
-    about 15 ps. Not settled: either the pairs get compensating bumps or the class a looser figure with its source.
   - warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching node,
     3 track pieces of 0.1 mm that start part-way along another track of their own net, the names of two mounting
     holes over the board edge, one silkscreen overlap.
+
+The two tracks of a port's USB pair differ in length by 2.3 mm (1.4 mm between the hub chips): the inner track of
+each corner is shorter and the corners do not cancel. The net class allows 2.5 mm, which is 15 ps on this build-up
+against a bit of 2.08 ns; its first figure, 0.5 mm, was a default. Whether the difference shows in the signal has
+not been measured.
 
 What is not done and not known:
 
