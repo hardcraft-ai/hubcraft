@@ -49,7 +49,7 @@ The whole plan, with the parts considered and the choices still open: [docs/plan
 |---|---|
 | Plan ([docs/plan.md](docs/plan.md)) | Written. Revision A is decided in outline: one board, seven ports, supply from a USB-C charger, a debug header and a 0.05 Ω shunt in every port. |
 | Part choices | Proposed from the makers' datasheets. No part has been bought or measured. |
-| Schematic and board (`hw/`) | Not started. |
+| Schematic and board (`hw/`) | Not started. The project's own KiCad symbols and footprints for the two parts KiCad's libraries lack (the 7-port hub controller and the buck converter) are drawn by `tools/library.py` from the makers' pin tables and land patterns. They load in KiCad and their pins were compared with the pin tables; no board has been made with them. |
 | Firmware | Not started. |
 | Host library and TestCraft keywords | Not started. |
 | AI skill ([skill/hubcraft/SKILL.md](skill/hubcraft/SKILL.md)) | A first page: what is here, what is not, and the rules. |
