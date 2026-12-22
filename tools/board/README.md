@@ -10,10 +10,23 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 | `classes.json` | The net classes: track widths by current, the USB pairs at 90 Ω, what the analog lines keep away from. Each class says why. |
 | `usb_pairs.py` | The centre line of every USB pair from a hub chip to its socket; the two tracks are drawn either side of it and locked. Run with KiCad's Python. |
 | `sense_lines.py` | The two sense lines from each current amplifier into the gap of its shunt, to the middle of each land's inner edge, locked. Run with KiCad's Python. |
+| `supply_copper.py` | The copper of the 5 V converter that is not left to the router: the 2.5 mm track from the coil over the output capacitors to the rail shunt, the input loop over the input capacitors, vias to the planes where the current is high, the three small nets at the converter chip (its pads are too fine for the router's grid), a loop that joins two supply pins of the controller, and the sockets' end ground pads to their shield legs. Locked. Run with KiCad's Python, after `sense_lines.py`. |
 
-The order: board from the schematic (four layers, the fab's 1.6 mm build-up with 0.21 mm between the outer and inner
-layers), `place_anchors.py`, the planes (ground on the first inner layer and 5 V on the second: after the outline is
-there, so that they cover the whole board), `groups.sh`, the classes, the placer for the parts that are not anchored, `usb_pairs.py`, `sense_lines.py`, then the router for the rest.
+The order: board from the schematic (six layers, the fab's 1.6 mm build-up with 0.21 mm between the outer layers
+and the planes next to them), `place_anchors.py`, the planes (ground on the first inner layer and 5 V on the last:
+after the outline is there, so that they cover the whole board), `groups.sh`, the classes, the placer for the parts
+that are not anchored, `usb_pairs.py`, `sense_lines.py`, `supply_copper.py`, then the router for the rest.
+
+The board in `hw/` was made in that order, with these steps by hand after the router: one net at the four-port hub
+chip (a filter pin shut in between two 3.3 V tracks) was freed by laying 3.3 V again with it; the 15 V feed to the
+converter, which the router took over an inner layer, got a second via at each end; the planes were filled;
+the parts' names were placed on the silkscreen and the board's name printed on it. Run again from the schematic, the
+scripts give the same anchored parts and locked copper; the router's part may come out differently and may need such
+a correction elsewhere.
+
+Four layers were tried first, with both inner layers as planes. The router then left 14 to 15 of 803 connections
+open in several attempts, in knots round the controller and the seven-port hub chip, and used 911 vias. On six
+layers the same placement routes in full with about 620.
 
 ## How the board is arranged
 
@@ -21,6 +34,10 @@ there, so that they cover the whole board), `groups.sh`, the classes, the placer
   column: protection array, discharge, shunt and amplifier, 100 µF, power switch, debug header; the two lights beside
   the socket.
 - Along the rear edge the charger socket (left, with the converters), the console header, the upstream socket.
+- The 5 V converter is placed by hand: the input capacitors above the chip across its input and ground strips, the
+  smallest nearest; the coil below it under the switching strip; the three output capacitors in a row after the
+  coil, in line with the rail shunt. The current runs in one straight track from the coil to the shunt, and the
+  shunt's amplifier stands above the gap between its lands.
 - The seven-port hub chip stands so that ports 1 to 5 leave its left side in the order of the sockets and run to them
   side by side without crossing; the upstream pair goes straight back to its socket, the pair to the four-port hub
   and port 6 leave to the right. The four-port hub feeds socket 7 and the controller.
@@ -29,4 +46,4 @@ there, so that they cover the whole board), `groups.sh`, the classes, the placer
 - The pair between the two hub chips would have to cross itself to reach its pins: it is swapped at port 7 of the
   seven-port chip instead, which the controller tells the chip when it configures it.
 
-Status: see `hw/README.md`. No board has been made.
+Status: see `hw/README.md`. The layout is a first one, not reviewed by a second person; no board has been made.

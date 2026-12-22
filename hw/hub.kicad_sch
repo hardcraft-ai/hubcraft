@@ -4389,6 +4389,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 190.5 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "59"
 			(uuid "e0bf3f1e-8e76-4803-be13-749956f8d5d3")
 		)
@@ -4663,6 +4672,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 330.2 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b783a623-7cc9-4a71-9a7d-bb718ee1759b")
 		)
@@ -4853,6 +4871,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "upstream"
+			(at 45.72 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "A1"
 			(uuid "31c0a6d6-f336-429e-8c07-1499afd6dddc")
 		)
@@ -4975,6 +5002,15 @@
 			)
 		)
 		(property "LCSC" "C7519"
+			(at 83.82 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "upstream"
 			(at 83.82 83.82 0)
 			(effects
 				(font
@@ -8018,6 +8054,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "upstream"
+			(at 111.76 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b875fd84-a5ff-420e-a5b1-fe61b845b285")
 		)
@@ -8105,6 +8150,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "upstream"
+			(at 121.92 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3f03bd9b-2f0c-4cc8-9318-e860134ce57e")
 		)
@@ -8184,6 +8238,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "upstream"
 			(at 121.92 85.09 0)
 			(effects
 				(font
@@ -8499,6 +8562,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "upstream"
+			(at 66.04 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e0bbc786-a851-4d4d-8524-c600a270bb1b")
 		)
@@ -8675,6 +8747,15 @@
 			)
 		)
 		(property "LCSC" "C25905"
+			(at 78.74 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "upstream"
 			(at 78.74 121.92 0)
 			(effects
 				(font
@@ -8867,6 +8948,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 38.1 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "02ab9a77-257d-40cd-be60-c0af3ecf10e1")
 		)
@@ -9043,6 +9133,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 68.58 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 68.58 139.7 0)
 			(effects
 				(font
@@ -9235,6 +9334,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 93.98 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b8d0ebb1-a7a6-4a8f-8be2-9af002f7d0b1")
 		)
@@ -9411,6 +9519,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 38.1 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 38.1 167.64 0)
 			(effects
 				(font
@@ -9612,6 +9729,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 68.58 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7d31779a-253b-47cc-80c7-35d20bb24e39")
 		)
@@ -9793,6 +9919,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 71.12 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9c9760cd-bba5-4a87-9390-8bb73f4033d8")
 		)
@@ -9948,6 +10083,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 58.42 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2cc7a8f1-d5a0-443c-9827-501b1c6ffcd0")
 		)
@@ -10027,6 +10171,15 @@
 			)
 		)
 		(property "LCSC" "C1554"
+			(at 83.82 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 83.82 214.63 0)
 			(effects
 				(font
@@ -10144,6 +10297,15 @@
 			)
 		)
 		(property "LCSC" "C26083"
+			(at 71.12 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 71.12 198.12 0)
 			(effects
 				(font
@@ -10536,6 +10698,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 160.02 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "90be7445-8909-4315-b825-113c2165dd0a")
 		)
@@ -10763,6 +10934,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 167.64 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 167.64 46.99 0)
 			(effects
 				(font
@@ -11008,6 +11188,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 175.26 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "320f96f8-c763-4876-aa30-15ea3a28d9f5")
 		)
@@ -11243,6 +11432,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 187.96 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c8cf363e-e7e2-48e0-a5f2-e63d46d626d2")
 		)
@@ -11348,6 +11546,15 @@
 			)
 		)
 		(property "LCSC" "C52923"
+			(at 236.22 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 236.22 49.53 0)
 			(effects
 				(font
@@ -11473,6 +11680,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 198.12 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "78b99207-c509-4897-99e1-0b8516bc2200")
 		)
@@ -11550,6 +11766,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 205.74 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 205.74 49.53 0)
 			(effects
 				(font
@@ -11643,6 +11868,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 213.36 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "34c1941c-bd66-4610-a5fa-d4363ab794fc")
 		)
@@ -11728,6 +11962,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 220.98 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "27e91bee-9d8a-49ee-83db-d1d617a5b385")
 		)
@@ -11805,6 +12048,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 228.6 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 228.6 49.53 0)
 			(effects
 				(font
@@ -12532,6 +12784,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 248.92 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e70db71c-5cd2-42b8-b499-09d76d12f31c")
 		)
@@ -12707,6 +12968,15 @@
 			)
 		)
 		(property "LCSC" "C52923"
+			(at 264.16 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 264.16 46.99 0)
 			(effects
 				(font
@@ -13200,6 +13470,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub7"
+			(at 289.56 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b4690acd-2d95-4fe8-b9db-61e10d2a045a")
 		)
@@ -13429,6 +13708,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 297.18 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub7"
 			(at 297.18 46.99 0)
 			(effects
 				(font
@@ -13672,6 +13960,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 309.88 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2d288245-ce32-410b-a860-f1cdf962e525")
 		)
@@ -13777,6 +14074,15 @@
 			)
 		)
 		(property "LCSC" "C52923"
+			(at 350.52 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 350.52 49.53 0)
 			(effects
 				(font
@@ -13902,6 +14208,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 320.04 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "898476e4-12b8-48f1-b814-15dc5dd77a7b")
 		)
@@ -13979,6 +14294,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 327.66 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 327.66 49.53 0)
 			(effects
 				(font
@@ -14072,6 +14396,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 335.28 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ac37b0f0-77bc-490f-acdd-d01cae082d8b")
 		)
@@ -14149,6 +14482,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 342.9 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 342.9 49.53 0)
 			(effects
 				(font
@@ -14979,6 +15321,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 276.86 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3a95c289-baac-4f68-a6e8-be13ea6a6773")
 		)
@@ -15155,6 +15506,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 304.8 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 304.8 185.42 0)
 			(effects
 				(font
@@ -15347,6 +15707,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 327.66 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "604cde86-31a1-493f-b86d-2d38881c0b3b")
 		)
@@ -15523,6 +15892,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 350.52 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 350.52 185.42 0)
 			(effects
 				(font
@@ -15723,6 +16101,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 368.3 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "70d23160-50e7-46dc-9b54-ecf66fe168e7")
 		)
@@ -15898,6 +16285,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 353.06 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 353.06 226.06 0)
 			(effects
 				(font
@@ -16089,6 +16485,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 373.38 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "386dc444-a847-4bdc-958f-5243b5cb5acd")
 		)
@@ -16270,6 +16675,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 302.26 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "47980236-61ed-4f39-917c-c9e793ad50b3")
 		)
@@ -16425,6 +16839,15 @@
 				(hide yes)
 			)
 		)
+		(property "PCBCraft Group" "hub4"
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "412fbb2b-c85b-4206-be6a-a3beee2f7b61")
 		)
@@ -16504,6 +16927,15 @@
 			)
 		)
 		(property "LCSC" "C1554"
+			(at 314.96 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PCBCraft Group" "hub4"
 			(at 314.96 234.95 0)
 			(effects
 				(font

@@ -84,10 +84,9 @@
       "via_diameter": 0.8,
       "via_drill": 0.4,
       "nets": [
-        "/supply/BUCK_SW",
-        "/supply/5V_RAW"
+        "/supply/BUCK_SW"
       ],
-      "why": "The 5 V converter's switching node and its output up to the rail shunt: 5 A load, about 6 A inductor peak. 2.8 mm would be 10 K at 5 A; these two nets are a few millimetres long, so 2.5 mm."
+      "why": "The 5 V converter's switching node: the coil's current, 5 A and its ripple, a few millimetres from the chip to the coil. The converter's output from the coil to the rail shunt carries the same 5 A; that piece is laid by tools/board/supply_copper.py as one locked track of this width, and the rest of its net is in Supply 1.5A."
     },
     {
       "name": "Supply 3A",
@@ -109,9 +108,10 @@
         "GND",
         "/port?/VBUS_SW",
         "/port?/VBUS_OUT",
-        "/VBUS_UP"
+        "/VBUS_UP",
+        "/supply/5V_RAW"
       ],
-      "why": "A port's supply behind its switch (limit about 1.1 A, 1.3 A worst case) and the upstream socket's VBUS behind the same kind of switch. 0.53 mm is 10 K at 1.5 A. +5V and GND are planes: the class sets their stubs and vias."
+      "why": "A port's supply behind its switch (limit about 1.1 A, 1.3 A worst case) and the upstream socket's VBUS behind the same kind of switch. 0.53 mm is 10 K at 1.5 A. +5V and GND are planes: the class sets their stubs and vias. The converter's output net is here for its side branches (the feedback divider, the switch that feeds the rail from the upstream cable, 1.5 A at most); its 5 A piece from the coil to the shunt is a locked 2.5 mm track."
     },
     {
       "name": "Switching",

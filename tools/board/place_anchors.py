@@ -7,7 +7,7 @@
 # SCHEMATIC.json is what `pcbcraft schematic hubcraft.kicad_sch --json` prints: it says which parts are on which
 # port sheet, in the order the port's build script added them.
 #
-# The board: 156 x 88 mm. Front edge (y = 88) carries the seven USB-A sockets at 20 mm pitch, rear edge (y = 0) the
+# The board: 158 x 88 mm, six layers. Front edge (y = 88) carries the seven USB-A sockets at 20 mm pitch, rear edge (y = 0) the
 # two USB-C sockets. Each port has a column 20 mm wide behind its socket, and every column is the same.
 import sys, json
 import pcbnew
@@ -69,10 +69,35 @@ FIXED = {
     'SW1': (12.0, 25.0, 0),       # reset
     'U3': (112.0, 11.6, 270),     # upstream protection, right behind its socket
     'U5': (122.0, 9.0, 0),        # the switch that feeds the rail from the upstream cable, by that socket
-    'U2': (28.0, 24.0, 0),        # 5 V converter: its group gathers round it, rear left
-    'RS1': (48.0, 33.0, 180),     # rail shunt, after the converter
-    'U4': (48.3, 37.0, 90),       # its amplifier, the two inputs facing the gap between the shunt's lands
-    'U6': (58.0, 33.0, 0),        # 3.3 V converter
+    # The 5 V converter, laid out by hand round its chip: the input capacitors stand above it across its input
+    # and ground strips (the smallest nearest), the coil below it under the switching strip, and the output
+    # capacitors in a row after the coil, on the way to the rail shunt. The current so runs in one line from the
+    # coil to the shunt, and the loop that carries the switching current is a few millimetres long.
+    'U2': (28.0, 24.0, 0),
+    'C2': (28.37, 21.2, 180),     # 100 n right at the strips: input to the right, ground to the left
+    'C3': (28.37, 19.1, 180),     # 10 u
+    'C4': (28.37, 16.6, 180),     # 10 u
+    'C5': (30.85, 26.175, 270),   # bootstrap, beside the switching strip, its land level with the chip's pin
+    'L1': (31.4, 31.3, 0),        # coil: switching side straight below the strip
+    'C6': (37.6, 32.775, 270),    # output capacitors: the 5 V lands in line with the coil's, ground below
+    'C7': (40.1, 32.775, 270),
+    'C8': (42.6, 32.775, 270),
+    'R12': (24.6, 20.5, 180),     # mode
+    'R10': (22.8, 21.6, 0),       # enable divider, beside the enable pin
+    'R11': (22.8, 22.7, 180),
+    'R8': (22.8, 23.75, 180),     # feedback divider, beside the feedback pin
+    'R7': (22.8, 24.9, 0),
+    'R9': (22.8, 26.0, 0),        # feed-forward
+    'C9': (20.8, 26.0, 0),
+    'RS1': (47.9, 32.1, 0),       # rail shunt: the converter's side to the left, the rail to the right
+    'U4': (47.9, 28.1, 270),      # its amplifier, the two inputs facing the gap between the shunt's lands
+    'C10': (47.6, 25.6, 0),       # amplifier bypass
+    'R90': (50.7, 29.2, 0),       # amplifier output filter
+    'C11': (52.9, 29.2, 0),
+    'U6': (58.0, 33.0, 0),        # 3.3 V converter: input and switch pins towards the shunt
+    'C14': (54.9, 32.5, 270),     # its input capacitor across pins 1 and 2
+    'L2': (52.9, 36.9, 180),      # its coil
+    'C13': (48.4, 36.9, 180),     # and output capacitor
     'Y2': (133.8, 15.7, 0),       # the four-port hub's crystal, left of where its pair from the other hub comes in
 }
 
@@ -111,7 +136,7 @@ def drop_strips(board_path):
             k += 1
         block = s[j:k + 1]
         out.append(s[i:j])
-        plane = '(layer "In1.Cu")' in block or '(layer "In2.Cu")' in block
+        plane = '(layer "In' in block                 # a plane on any inner layer
         if '(name "usb-' not in block and not plane: out.append(block)
         i = k + 1
     out.append(s[i:])

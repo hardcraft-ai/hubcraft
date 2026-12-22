@@ -3,8 +3,9 @@
 An open USB hub for the test bench: seven ports, each with a real power switch and its own current meter, and a
 controller inside the hub that a test script or an AI assistant can talk to.
 
-> **Status:** plan and a first schematic (December 2026). No board, no firmware yet. Nothing in this repository has been
-> built or measured. The table below says exactly what exists.
+> **Status:** plan, a first schematic and a first board layout (December 2026). No board has been ordered or made, and
+> there is no firmware yet. Nothing in this repository has been built or measured. The table below says exactly what
+> exists.
 
 ## Why
 
@@ -49,7 +50,8 @@ The whole plan, with the parts considered and the choices still open: [docs/plan
 |---|---|
 | Plan ([docs/plan.md](docs/plan.md)) | Written. Revision A is decided in outline: one board, seven ports, supply from a USB-C charger, a debug header and a 0.04 Ω shunt in every port. |
 | Part choices | Proposed from the makers' datasheets. No part has been bought or measured. |
-| Schematic and board (`hw/`) | The schematic of revision A is drawn in the branch `wip/schematic` (317 parts on eleven sheets; KiCad's electrical check finds no errors). It has not been reviewed by a second person, and no board has been laid out. The project's own KiCad symbols and footprints for the two parts KiCad's libraries lack (the 7-port hub controller and the buck converter) are drawn by `tools/library.py` from the makers' pin tables and land patterns. They load in KiCad and their pins were compared with the pin tables; no board has been made with them. |
+| Schematic (`hw/`) | The schematic of revision A is drawn in the branch `wip/schematic` (321 parts on eleven sheets; KiCad's electrical check finds no errors). It has not been reviewed by a second person. The project's own KiCad symbols and footprints for the two parts KiCad's libraries lack (the 7-port hub controller and the buck converter) are drawn by `tools/library.py` from the makers' pin tables and land patterns. They load in KiCad and their pins were compared with the pin tables; no board has been made with them. |
+| Board layout (`hw/hubcraft.kicad_pcb`) | A first layout of revision A in the same branch: 158 x 88 mm, six layers, every connection routed. KiCad's design rule check finds nothing unconnected and the board agrees with the schematic; what it does report is listed in [hw/README.md](hw/README.md). The layout has not been reviewed by a second person, no fabrication files have been made, and no board has been ordered. How it was laid out: [tools/board/README.md](tools/board/README.md). |
 | Firmware | Not started. |
 | Host library and TestCraft keywords | Not started. |
 | AI skill ([skill/hubcraft/SKILL.md](skill/hubcraft/SKILL.md)) | A first page: what is here, what is not, and the rules. |

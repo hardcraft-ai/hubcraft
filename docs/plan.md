@@ -1,8 +1,9 @@
 # HubCraft: the plan
 
 December 2026. This is a plan. Nothing here has been built or measured, and the figures about parts come from the
-makers' datasheets as we read them. The schematic of revision A is being drawn in the branch `wip/schematic`; it
-passes KiCad's electrical check, and no board has been made from it. Choices that are still open are listed at the end.
+makers' datasheets as we read them. The schematic of revision A is drawn in the branch `wip/schematic` and passes
+KiCad's electrical check; a first board layout is there too (158 x 88 mm, six layers, see `hw/README.md`). No board
+has been ordered or made. Choices that are still open are listed at the end.
 
 Revision A is decided as: **one board**, seven ports, supply from a **USB-C power delivery charger**, a **debug
 header on every port**, and a **0.04 Ω shunt** in every port.
@@ -160,7 +161,11 @@ Rust, `no_std`, on Embassy. Updates through the microcontroller's ROM bootloader
 
 - One board. Seven USB-A sockets on the front, the two USB-C sockets (upstream, power) at the back, a light per port,
   debug headers by the ports.
-- Four-layer board, parts chosen from what a board assembly service stocks, fabrication files (Gerbers, drill files,
+- Six-layer board, 158 x 88 mm. Four layers were tried first: with the two inner layers as planes and the USB
+  pairs as a wall across the front, the automatic router left 14 to 15 of the 803 connections open round the
+  controller and the seven-port hub chip. With two more signal layers it closes all of them, with a third fewer
+  vias. What the two layers add to the price of a board has not been asked from a fab yet.
+- Parts chosen from what a board assembly service stocks, fabrication files (Gerbers, drill files,
   bill of materials, placement) generated from the KiCad project.
 - The schematic is checked by script before layout: electrical rules, netlist, controller pins against the datasheet.
 
