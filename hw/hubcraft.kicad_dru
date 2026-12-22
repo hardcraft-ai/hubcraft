@@ -1,0 +1,58 @@
+(version 1)
+
+# pcbcraft: begin. What follows is written by pcbcraft classes, and written anew by it.
+(rule "pcbcraft match within 2.5 in USB: /P1_DP /P1_DM"
+	(condition "A.NetName == '/P1_DP' || A.NetName == '/P1_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /P2_DP /P2_DM"
+	(condition "A.NetName == '/P2_DP' || A.NetName == '/P2_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /P3_DP /P3_DM"
+	(condition "A.NetName == '/P3_DP' || A.NetName == '/P3_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /P4_DP /P4_DM"
+	(condition "A.NetName == '/P4_DP' || A.NetName == '/P4_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /P5_DP /P5_DM"
+	(condition "A.NetName == '/P5_DP' || A.NetName == '/P5_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /P6_DP /P6_DM"
+	(condition "A.NetName == '/P6_DP' || A.NetName == '/P6_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /P7_DP /P7_DM"
+	(condition "A.NetName == '/P7_DP' || A.NetName == '/P7_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /hub/USB_UP_DP /hub/USB_UP_DM"
+	(condition "A.NetName == '/hub/USB_UP_DP' || A.NetName == '/hub/USB_UP_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /hub/HUB4_DP /hub/HUB4_DM"
+	(condition "A.NetName == '/hub/HUB4_DP' || A.NetName == '/hub/HUB4_DM'")
+	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft layers F.Cu: USB"
+	(condition "A.NetClass == 'USB' && A.Layer != 'F.Cu'")
+	(constraint disallow track))
+(rule "pcbcraft apart 1: Analog / USB"
+	(severity warning)
+	(condition "A.NetClass == 'Analog' && B.NetClass == 'USB'")
+	(constraint physical_clearance (min 1mm)))
+(rule "pcbcraft apart 1: Analog / USB FS"
+	(severity warning)
+	(condition "A.NetClass == 'Analog' && B.NetClass == 'USB FS'")
+	(constraint physical_clearance (min 1mm)))
+(rule "pcbcraft apart 1: Analog / Supply 5A"
+	(severity warning)
+	(condition "A.NetClass == 'Analog' && B.NetClass == 'Supply 5A'")
+	(constraint physical_clearance (min 1mm)))
+(rule "pcbcraft apart 1: Analog / Switching"
+	(severity warning)
+	(condition "A.NetClass == 'Analog' && B.NetClass == 'Switching'")
+	(constraint physical_clearance (min 1mm)))
+(rule "pcbcraft impedance zdiff 90 gap 0.15 on F.Cu: USB"
+	(layer "F.Cu")
+	(condition "A.NetClass == 'USB'")
+	(constraint track_width (opt 0.2680mm)))
+(rule "pcbcraft impedance zdiff 90 gap 0.15 on F.Cu: USB FS"
+	(layer "F.Cu")
+	(condition "A.NetClass == 'USB FS'")
+	(constraint track_width (opt 0.2680mm)))
+# pcbcraft: end

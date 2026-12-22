@@ -1,0 +1,163 @@
+{
+  "classes": [
+    {
+      "name": "Default",
+      "track_width": 0.15,
+      "clearance": 0.15,
+      "via_diameter": 0.5,
+      "via_drill": 0.3,
+      "why": "Signals. 0.15 mm track and gap leave the 0.5 mm pitch packages (pads 0.28 mm) at full width and are well inside what the board house makes without surcharge; the via is its ordinary one."
+    },
+    {
+      "name": "USB",
+      "zdiff": 90,
+      "diff_pair_gap": 0.15,
+      "layers": [
+        "F.Cu"
+      ],
+      "nets": [
+        "/P?_DP",
+        "/P?_DM",
+        "/port?/CONN_DP",
+        "/port?/CONN_DM",
+        "/hub/USB_UP_DP",
+        "/hub/USB_UP_DM",
+        "/hub/HUB4_DP",
+        "/hub/HUB4_DM",
+        "Net-(J2-D+-PadA6)",
+        "Net-(J2-D--PadA7)"
+      ],
+      "pairs": [
+        [
+          "/P1_DP",
+          "/P1_DM"
+        ],
+        [
+          "/P2_DP",
+          "/P2_DM"
+        ],
+        [
+          "/P3_DP",
+          "/P3_DM"
+        ],
+        [
+          "/P4_DP",
+          "/P4_DM"
+        ],
+        [
+          "/P5_DP",
+          "/P5_DM"
+        ],
+        [
+          "/P6_DP",
+          "/P6_DM"
+        ],
+        [
+          "/P7_DP",
+          "/P7_DM"
+        ],
+        [
+          "/hub/USB_UP_DP",
+          "/hub/USB_UP_DM"
+        ],
+        [
+          "/hub/HUB4_DP",
+          "/hub/HUB4_DM"
+        ]
+      ],
+      "within": 2.5,
+      "why": "USB 2.0 high speed, 90 ohm between the two tracks, on the front over the ground plane of In1 (0.21 mm below). Each pair is cut in two by its protection array: both halves are in the class, the hub side is the one matched. The two tracks of a pair may differ by 2.5 mm: as laid, side by side with the corners cut, they differ by 2.3 mm at most, because the inner track of each corner is shorter and the corners do not cancel. On the front of this build-up a track delays 5.96 ps a millimetre, so 2.5 mm is 15 ps, against a bit of 2.08 ns at 480 Mbit/s. The first figure here, 0.5 mm, was a default and not taken from a guide."
+    },
+    {
+      "name": "USB FS",
+      "zdiff": 90,
+      "diff_pair_gap": 0.15,
+      "nets": [
+        "/MCU_USB_DP",
+        "/MCU_USB_DM"
+      ],
+      "why": "The controller's own USB is full speed (12 Mbit/s): the pair's width for tidiness, any layer."
+    },
+    {
+      "name": "Supply 5A",
+      "track_width": 2.5,
+      "via_diameter": 0.8,
+      "via_drill": 0.4,
+      "nets": [
+        "/supply/BUCK_SW"
+      ],
+      "why": "The 5 V converter's switching node: the coil's current, 5 A and its ripple, a few millimetres from the chip to the coil. The converter's output from the coil to the rail shunt carries the same 5 A; that piece is laid by tools/board/supply_copper.py as one locked track of this width, and the rest of its net is in Supply 1.5A."
+    },
+    {
+      "name": "Supply 3A",
+      "track_width": 1.2,
+      "via_diameter": 0.8,
+      "via_drill": 0.4,
+      "nets": [
+        "/supply/VBUS_PD"
+      ],
+      "why": "The PD input: 28 W in is 1.9 A at the 15 V asked for and 3.1 A if the source only gives 9 V. 1.37 mm would be 10 K at 3 A; 1.2 mm on a short run."
+    },
+    {
+      "name": "Supply 1.5A",
+      "track_width": 0.6,
+      "via_diameter": 0.6,
+      "via_drill": 0.3,
+      "nets": [
+        "+5V",
+        "GND",
+        "/port?/VBUS_SW",
+        "/port?/VBUS_OUT",
+        "/VBUS_UP",
+        "/supply/5V_RAW"
+      ],
+      "why": "A port's supply behind its switch (limit about 1.1 A, 1.3 A worst case) and the upstream socket's VBUS behind the same kind of switch. 0.53 mm is 10 K at 1.5 A. +5V and GND are planes: the class sets their stubs and vias. The converter's output net is here for its side branches (the feedback divider, the switch that feeds the rail from the upstream cable, 1.5 A at most); its 5 A piece from the coil to the shunt is a locked 2.5 mm track."
+    },
+    {
+      "name": "Switching",
+      "track_width": 0.6,
+      "via_diameter": 0.6,
+      "via_drill": 0.3,
+      "nets": [
+        "/supply/SW3"
+      ],
+      "why": "The 3.3 V converter's switching node: 2 A peak, a few millimetres long. A class of its own so that the analog lines can keep away from it without keeping away from the supplies."
+    },
+    {
+      "name": "Supply 1A",
+      "track_width": 0.4,
+      "via_diameter": 0.6,
+      "via_drill": 0.3,
+      "nets": [
+        "+3V3",
+        "/hub/VDDA7",
+        "/hub/VDDA4"
+      ],
+      "why": "3.3 V: 0.6 A for the whole board (hub chips 460 and 155 mA at most, controller). 0.3 mm is 10 K at 1 A."
+    },
+    {
+      "name": "Analog",
+      "nets": [
+        "/P?_ISENSE",
+        "/P?_VSENSE",
+        "/ISENSE_RAIL",
+        "/IREF",
+        "/VIN_SENSE",
+        "/mcu/VREF",
+        "/mcu/VSENSE_MUX",
+        "/mcu/RAIL_VSENSE",
+        "/mcu/CC?_ADC"
+      ],
+      "apart": {
+        "from": [
+          "USB",
+          "USB FS",
+          "Supply 5A",
+          "Switching"
+        ],
+        "by": 1.0
+      },
+      "why": "The current amplifiers' outputs (50 V/V, 0.37 mA a step), the port voltages, the reference and the offset: away from the pairs and the switching nodes."
+    }
+  ]
+}

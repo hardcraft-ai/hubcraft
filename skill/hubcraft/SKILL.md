@@ -8,8 +8,8 @@ description: Work on HubCraft, an open USB hub for the test bench with a power s
 A seven-port USB 2.0 hub in which every port has a real power switch, a current limit and a meter, and a controller on
 an internal port that measures, switches and reports over the Hardcraft line protocol.
 
-**Status: plan and a first schematic.** Read the table in [README.md](../../README.md#what-exists) before you promise
-the user anything: the schematic of revision A is in the branch `wip/schematic`, and there is no board and no firmware yet. Do not describe a missing part as working, and do not
+**Status: plan, a first schematic and a first board layout.** Read the table in [README.md](../../README.md#what-exists) before you promise
+the user anything: the schematic of revision A and a first layout of its board are in `hw/`; no board has been made or ordered, and there is no firmware yet. Do not describe a missing part as working, and do not
 give the user commands to type at a hub that does not exist.
 
 ## Rules
@@ -28,9 +28,14 @@ give the user commands to type at a hub that does not exist.
 
 - [docs/plan.md](../../docs/plan.md): what the hub is for, its structure, the parts considered, what the controller
   does, the intended commands, the steps, and the choices still open.
-- `hw/`: the KiCad project will live here. Nothing yet.
+- `hw/`: the KiCad project of revision A, schematic and a first board layout;
+  [hw/README.md](../../hw/README.md) says what was checked, what a review found and what was done about it.
+- `docs/datasheet/`: a preliminary datasheet. Its figures are design values, not measurements; when you
+  quote one, say so.
 
 ## What to do next
 
-The first step of the plan: look up each part (datasheet, package, footprint, where it is stocked), settle the open
-choices with the user, then draw the schematic and the controller's pin table.
+The faults the layout review found are corrected; what it named as risks and was left is listed in
+`hw/README.md`. Next: check the polarity of the lights and the sockets' pin order against real parts, then have
+boards made. After a change to the copper run `tools/board/check_kelvin.py`. Firmware comes after the boards:
+the plan's steps are in [docs/plan.md](../../docs/plan.md).
