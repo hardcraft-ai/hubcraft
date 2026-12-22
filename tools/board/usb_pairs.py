@@ -47,7 +47,7 @@ def pairs(esd):
     out.append(('P6', '/P6_DP', '/P6_DM', 'U7',
                 [(None, 16.2), (CX[5] + LANE, 16.2), (CX[5] + LANE, YA), (CX[5], YA)], esd[5], 'array'))
     out.append(('P7', '/P7_DP', '/P7_DM', 'U8',
-                [(131.0, None), (131.0, 45.9), (CX[6] + LANE, 45.9), (CX[6] + LANE, YA), (CX[6], YA)], esd[6], 'array'))
+                [(130.2, None), (130.2, 45.9), (CX[6] + LANE, 45.9), (CX[6] + LANE, YA), (CX[6], YA)], esd[6], 'array'))
     out.append(('HUB4', '/hub/HUB4_DP', '/hub/HUB4_DM', 'U7',
                 [(None, 15.0), (130.0, 15.0), (132.2, 12.8), (136.75, 12.8), (136.75, None)], 'U8', 'chip'))
     return out

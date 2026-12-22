@@ -9,10 +9,11 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 | `groups.sh` | Which parts of the rear half are placed together (a converter with its inductor and capacitors, a hub chip with its crystal and bypass capacitors …), written into the schematic as fields. |
 | `classes.json` | The net classes: track widths by current, the USB pairs at 90 Ω, what the analog lines keep away from. Each class says why. |
 | `usb_pairs.py` | The centre line of every USB pair from a hub chip to its socket; the two tracks are drawn either side of it and locked. Run with KiCad's Python. |
+| `sense_lines.py` | The two sense lines from each current amplifier into the gap of its shunt, to the middle of each land's inner edge, locked. Run with KiCad's Python. |
 
 The order: board from the schematic (four layers, the fab's 1.6 mm build-up with 0.21 mm between the outer and inner
 layers, ground on the first inner layer and 5 V on the second), `place_anchors.py`, `groups.sh`, the classes, the
-placer for the parts that are not anchored, `usb_pairs.py`, the sense lines of the shunts, then the router for the rest.
+placer for the parts that are not anchored, `usb_pairs.py`, `sense_lines.py`, then the router for the rest.
 
 ## How the board is arranged
 

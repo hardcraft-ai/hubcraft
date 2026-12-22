@@ -85,8 +85,8 @@ KEEP = {
     'usb-hub4':    (130.0, 12.2, 138.2, 13.5),   # over the four-port hub's crystal
     'usb-hub4-in': (136.0, 13.5, 137.6, 18.1),   # and down into its pins
     'usb-p6':      (121.9, 17.0, 124.7, 47.5),   # port 6 down between the two hub chips
-    'usb-p7':      (130.0, 19.0, 132.0, 47.3),   # port 7 down from the four-port hub's left side
-    'usb-p7-bus':  (130.0, 44.5, 144.6, 47.3),   # and along to its column
+    'usb-p7':      (129.2, 19.0, 132.0, 47.3),   # port 7 down from the four-port hub's left side
+    'usb-p7-bus':  (129.2, 44.5, 144.6, 47.3),   # and along to its column
 }
 
 def drop_strips(board_path):
