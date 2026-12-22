@@ -86,7 +86,7 @@ def xtal(ref, x, y, a, b, shunt):
     s.K(ref + '.2', net='GND'); s.K(ca + '.2', net='GND'); s.K(cb + '.2', net='GND')
 xtal('Y1', 71.12, 208.28, 'X7_IN', 'X7_OUT', True)
 cap('100n', 160.02, 46.99, '+3V3'); cap('100n', 167.64, 46.99, '+3V3'); c6 = cap('4u7', 175.26, 46.99, '+3V3', C6)
-s.add('Device:FerriteBead', 'FB1', 187.96, 43.18, '600R 1.3A', 'Inductor_SMD:L_0603_1608Metric', rot=90)
+s.add('Device:FerriteBead', 'FB1', 187.96, 43.18, '600R 1.3A', 'hubcraft:L_0603_Murata_BLM18', rot=90)
 print('FB1', [(p['number'], p['x'], p['y']) for p in s.pins('FB1')])
 s.K('FB1.1', c6 + '.1', how='wires')
 rail('FB1.2', 43.18, [(198.12, '100n'), (205.74, '100n'), (213.36, '100n'), (220.98, '100n'), (228.6, '100n'), (236.22, '1u')], 'VDDA7')
@@ -98,7 +98,7 @@ s.K('U1.62', net='VDD18PLL_7', via=[(203.2, 81.28), (210.82, 81.28)]); s.K('U1.2
 
 # --- the four-port hub behind port 7
 cap('100n', 289.56, 46.99, '+3V3'); c16 = cap('100n', 297.18, 46.99, '+3V3')
-s.add('Device:FerriteBead', 'FB2', 309.88, 43.18, '600R 1.3A', 'Inductor_SMD:L_0603_1608Metric', rot=90)
+s.add('Device:FerriteBead', 'FB2', 309.88, 43.18, '600R 1.3A', 'hubcraft:L_0603_Murata_BLM18', rot=90)
 s.K('FB2.1', c16 + '.1', how='wires')
 rail('FB2.2', 43.18, [(320.04, '100n'), (327.66, '100n'), (335.28, '100n'), (342.9, '100n'), (350.52, '1u')], 'VDDA4')
 s.add('power:PWR_FLAG', '#FLG02', 323.85, 38.1); s.K('#FLG02.1', 'FB2.2', how='wires', via=[(323.85, 43.18)])

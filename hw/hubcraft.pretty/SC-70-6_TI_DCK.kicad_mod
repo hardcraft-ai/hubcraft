@@ -1,11 +1,11 @@
-(footprint "SOT-363_SC-70-6_TI_DCK"
+(footprint "SC-70-6_TI_DCK"
 	(version 20241229)
 	(generator "hubcraft")
 	(layer "F.Cu")
 	(descr "SC70, 6 leads, pitch 0.65 mm, body 1.25 x 2.0 mm; the land pattern of TI's drawing DCK0006A: lands 0.9 x 0.4 mm, columns 2.2 mm apart")
 	(tags "SC70 SOT-363 DCK INA213")
 	(property "Reference" "REF**" (at 0 -2.25 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-	(property "Value" "SOT-363_SC-70-6_TI_DCK" (at 0 2.25 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "SC-70-6_TI_DCK" (at 0 2.25 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
 	(attr smd)
 	(fp_line (start -0.3125 -1) (end 0.625 -1) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
 	(fp_line (start 0.625 -1) (end 0.625 1) (stroke (width 0.1) (type solid)) (layer "F.Fab"))

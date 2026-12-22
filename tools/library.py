@@ -296,7 +296,7 @@ def sc70_6_dck():
     SBOS437K of INA213, the package pages): six lands of 0.9 x 0.4 mm at 0.65 mm pitch, the two columns
     2.2 mm apart centre to centre. Body 2.0 x 1.25 mm nominal."""
     return _leaded(
-        "SOT-363_SC-70-6_TI_DCK",
+        "SC-70-6_TI_DCK",
         "SC70, 6 leads, pitch 0.65 mm, body 1.25 x 2.0 mm; the land pattern of TI's drawing DCK0006A: lands "
         "0.9 x 0.4 mm, columns 2.2 mm apart",
         "SC70 SOT-363 DCK INA213", 1.25, 2.0, _two_rows(3, 0.65, 1.1, 0.9, 0.4), 1.55,
@@ -423,8 +423,96 @@ def usb_c_hro_31_m_12():
     return out + pads + ["\t(embedded_fonts no)"] + _model("Connector_USB.3dshapes/" + name) + [")"]
 
 
+def _chip(name, descr, tags, body_x, body_y, pad_x, pad_y, centre, model):
+    """A part of two lands, left and right: body on the fabrication layer, courtyard round the lands and the
+    body, and two silkscreen lines along the body between the lands."""
+    bx, by = body_x / 2, body_y / 2
+    cx, cy = centre + pad_x / 2 + 0.25, max(by, pad_y / 2) + 0.25
+    sx, sy = centre - pad_x / 2 - 0.3, by + 0.11
+    out = [f'(footprint "{name}"', "\t(version 20241229)", '\t(generator "hubcraft")', '\t(layer "F.Cu")',
+           f'\t(descr "{descr}")', f'\t(tags "{tags}")',
+           _text("Reference", "REF**", -cy - 1.0, "F.SilkS"), _text("Value", name, cy + 1.0, "F.Fab"),
+           "\t(attr smd)"]
+    out += _rect(bx, by, "F.Fab", 0.1)
+    c = [(-cx, -cy), (cx, -cy), (cx, cy), (-cx, cy)]
+    out += [_line(*c[i], *c[(i + 1) % 4], "F.CrtYd", 0.05) for i in range(4)]
+    if sx > 0.15:
+        out += [_line(-sx, -sy, sx, -sy, "F.SilkS", 0.12), _line(-sx, sy, sx, sy, "F.SilkS", 0.12)]
+    pads = [_pad(1, -centre, 0, pad_x, pad_y), _pad(2, centre, 0, pad_x, pad_y)]
+    return out + pads + ["\t(embedded_fonts no)"] + _model(model) + [")"]
+
+
+def shunt_wsl1206():
+    """Vishay's WSL1206 current sense resistor as the maker draws its lands (document 30100): two lands
+    1.65 mm long and 1.93 mm wide, 1.80 mm between them. KiCad's 1206 has the same gap with lands 0.53 mm
+    shorter and 0.18 mm narrower. Body 3.20 x 1.60 mm."""
+    return _chip(
+        "R_Shunt_Vishay_WSL1206",
+        "Current sense resistor, 1206, Vishay WSL1206; the land pattern of the maker's datasheet (document "
+        "30100): lands 1.65 x 1.93 mm, 1.80 mm between them",
+        "resistor shunt current sense WSL1206", 3.2, 1.6, 1.65, 1.93, 1.725,
+        "Resistor_SMD.3dshapes/R_1206_3216Metric")
+
+
+def shunt_wsl2512():
+    """Vishay's WSL2512 as the maker draws its lands (document 30100): two lands 1.65 mm long and 3.68 mm
+    wide, 4.06 mm between them. KiCad's 2512 leaves 4.70 mm between its lands, so the maker's reach 0.32 mm
+    further in under each terminal, where the sense lines are taken off. Body 6.35 x 3.18 mm."""
+    return _chip(
+        "R_Shunt_Vishay_WSL2512",
+        "Current sense resistor, 2512, Vishay WSL2512; the land pattern of the maker's datasheet (document "
+        "30100): lands 1.65 x 3.68 mm, 4.06 mm between them",
+        "resistor shunt current sense WSL2512", 6.35, 3.18, 1.65, 3.68, 2.855,
+        "Resistor_SMD.3dshapes/R_2512_6332Metric")
+
+
+def bead_blm18():
+    """Murata's BLM18 ferrite bead (0603) as the maker draws its lands for reflow (specification
+    JENF243A-0003): 0.7 mm between the lands, 2.0 mm over both, 0.7 mm wide. KiCad's 0603 inductor has the
+    same gap with lands 0.23 mm longer and 0.25 mm wider; the maker ties cracking in temperature cycling to
+    the size of the land and the amount of solder. Body 1.6 x 0.8 mm."""
+    return _chip(
+        "L_0603_Murata_BLM18",
+        "Ferrite bead, 0603, Murata BLM18; the reflow land pattern of the maker's specification: lands "
+        "0.65 x 0.7 mm, 0.7 mm between them",
+        "ferrite bead BLM18 0603", 1.6, 0.8, 0.65, 0.7, 0.675,
+        "Inductor_SMD.3dshapes/L_0603_1608Metric")
+
+
+def header_ftsh_105_dv_k():
+    """Samtec's FTSH-105-01-x-DV-K, a 2 x 5 header at 1.27 mm pitch with a keying shroud, as the maker draws
+    its lands (the footprint drawing of the FTSH series, surface mount): ten lands 0.74 mm wide and 2.79 mm
+    long, 6.86 mm over the outer ends of the two rows. KiCad's pin header of this pitch has lands 0.39 mm
+    shorter. Odd pins on the left, 1 at the top, as KiCad's header has them, so its 3D model fits; the slot
+    of the shroud is in the wall beside the odd row, at pin 5. The courtyard leaves room for the plug of a
+    ribbon cable."""
+    name = "PinHeader_2x05_P1.27mm_Samtec_FTSH-105-01-DV-K"
+    centre, length, w = (6.86 - 2.79) / 2, 2.79, 0.74
+    pads = []
+    for i in range(5):
+        y = -2.54 + 1.27 * i
+        pads.append(_pad(1 + 2 * i, -centre, y, length, w))
+        pads.append(_pad(2 + 2 * i, centre, y, length, w))
+    bx, by, cx, cy = 3.43 / 2, 6.35 / 2, 4.0, 4.75
+    out = [f'(footprint "{name}"', "\t(version 20241229)", '\t(generator "hubcraft")', '\t(layer "F.Cu")',
+           '\t(descr "Pin header, 2 x 5, pitch 1.27 mm, surface mount, keying shroud, Samtec FTSH-105-01-x-DV-K; '
+           'the land pattern of the maker\'s drawing: lands 0.74 x 2.79 mm, 6.86 mm over the two rows")',
+           '\t(tags "pin header 1.27mm SWD Cortex debug FTSH")',
+           _text("Reference", "REF**", -cy - 1.0, "F.SilkS"), _text("Value", name, cy + 1.0, "F.Fab"),
+           "\t(attr smd)"]
+    out += _rect(bx, by, "F.Fab", 0.1)
+    c = [(-cx, -cy), (cx, -cy), (cx, cy), (-cx, cy)]
+    out += [_line(*c[i], *c[(i + 1) % 4], "F.CrtYd", 0.05) for i in range(4)]
+    sy = by + 0.11
+    out += [_line(-bx, -sy, bx, -sy, "F.SilkS", 0.12), _line(-bx, sy, bx, sy, "F.SilkS", 0.12)]
+    out.append(_line(-centre - length / 2, -2.54 - 0.6, -bx, -2.54 - 0.6, "F.SilkS", 0.12))     # pin 1
+    return (out + pads + ["\t(embedded_fonts no)"]
+            + _model("Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x05_P1.27mm_Vertical_SMD") + [")"])
+
+
 FOOTPRINTS = [qfn64_usb2517(), vqfn_hr10_rpa0010a(), sc70_6_dck(), sot23_3_dbz(), sot23_5_dbv(), tssop16_pw(),
-              qfn36_usb2514b(), usb_c_hro_31_m_12()]
+              qfn36_usb2514b(), usb_c_hro_31_m_12(),
+              shunt_wsl1206(), shunt_wsl2512(), bead_blm18(), header_ftsh_105_dv_k()]
 
 
 def main():

@@ -91,7 +91,7 @@ s.K(rt + '.2', net='IREF', via=[(127, 53.34), (137.16, 53.34)])
 c = Cn(); s.add('Device:C', c, 116.84, 59.69, '1u', C); s.K(c + '.1', rb + '.1', how='wires'); s.K(c + '.2', net='GND')
 
 # --- debug: SWD header, reset button, console
-s.add('Connector:Conn_ARM_JTAG_SWD_10', 'J1', 55.88, 114.3, 'SWD', 'Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD')
+s.add('Connector:Conn_ARM_JTAG_SWD_10', 'J1', 55.88, 114.3, 'SWD', 'hubcraft:PinHeader_2x05_P1.27mm_Samtec_FTSH-105-01-DV-K')
 s.K('J1.10', net='NRST', how='labels'); s.K('J1.4', net='SWCLK', how='labels'); s.K('J1.2', net='SWDIO', how='labels')
 s.nc('J1.6', 'J1.8', 'J1.7'); s.K('J1.1', net='+3V3'); s.K('J1.3', 'J1.9', net='GND')
 s.add('Switch:SW_Push', 'SW1', 55.88, 152.4, 'RESET', 'Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A')

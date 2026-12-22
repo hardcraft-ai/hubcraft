@@ -61,7 +61,7 @@ s.K('U2.1', net='BUCK_EN', how='labels'); s.K('U2.10', net='BUCK_MODE', how='lab
 s.nc('U2.5'); s.K('U2.3', 'U2.9', net='GND')
 s.add('Device:L', 'L1', 269.24, 66.04, '3u3', 'Inductor_SMD:L_Changjiang_FXL0630', rot=90,
       fields=['MPN=FXL0630-3R3-M', 'LCSC=C167219', 'Datasheet=http://www.cjiang.com.cn/En_Pr_download_id_1495.html'])
-s.add('Device:R', 'RS1', 345.44, 66.04, '0R01', 'Resistor_SMD:R_2512_6332Metric', rot=90)
+s.add('Device:R', 'RS1', 345.44, 66.04, '0R01', 'hubcraft:R_Shunt_Vishay_WSL2512', rot=90)
 s.K('U2.6', 'L1.1', how='wires'); s.K('L1.2', 'RS1.1', how='wires')
 cb = Cn(); s.add('Device:C', cb, 256.54, 55.88, '100n', C6, rot=90)
 s.K('U2.7', cb + '.1', how='wires'); s.K(cb + '.2', 'U2.6', how='wires', via=[(260.35, 66.04)])
@@ -72,7 +72,7 @@ cf = Cn(); s.add('Device:C', cf, 325.12, 69.85, '100p', C); s.hang([cf])
 rf = Rn(); s.add('Device:R', rf, 325.12, 82.55, '20k', R); s.K(cf + '.2', rf + '.1', how='wires'); s.K(rf + '.2', net='BUCK_FB', how='labels')
 s.K('L1.2', net='5V_RAW')
 pwr('+5V', 368.3, 60.96, 'RS1.2', (368.3, 66.04)); flag(360.68, 60.96, 'RS1.2', (360.68, 66.04))
-s.add('Amplifier_Current:INA199xxDCK', 'U4', 345.44, 86.36, 'INA213B', 'hubcraft:SOT-363_SC-70-6_TI_DCK', rot=270, mirror='y',
+s.add('Amplifier_Current:INA199xxDCK', 'U4', 345.44, 86.36, 'INA213B', 'hubcraft:SC-70-6_TI_DCK', rot=270, mirror='y',
       fields=['MPN=INA213BIDCKR', 'LCSC=C2060842', 'Datasheet=https://www.ti.com/lit/ds/symlink/ina213.pdf'])
 s.K('U4.4', 'RS1.1', how='wires', via=[(342.9, 73.66), (336.55, 73.66), (336.55, 66.04)])
 s.K('U4.5', 'RS1.2', how='wires', via=[(347.98, 73.66), (354.33, 73.66), (354.33, 66.04)])
