@@ -12,10 +12,10 @@
 import sys, json
 import pcbnew
 
-W, H = 156.0, 88.0
+W, H = 158.0, 88.0
 X0, Y0 = 70.0, 60.0                      # where the board's corner stands on the page
 PITCH = 20.0
-CX = [16.0 + PITCH * i for i in range(7)]   # the middle of each socket
+CX = [18.0 + PITCH * i for i in range(7)]   # the middle of each socket
 OVERHANG = 1.5                           # how far the socket's mouth stands over the front edge
 ROW = H + OVERHANG - 12.99               # the socket's contact row (its mouth is 12.99 mm in front of it)
 
@@ -46,29 +46,77 @@ PORT = [
     (18, 'UART header',              8.7, 42.0 + D,   0),  # origin = pin 1, pins towards the front
     (16, 'UART TX 330R',             7.8, 39.2 + D,  90),
     (17, 'UART RX 330R',             9.6, 39.2 + D,  90),
-    (13, 'green light',             10.0, 72.6 + D,  90),
-    (12, 'green light 1k',          10.0, 69.4 + D, 270),
-    (15, 'red light',               10.0, 75.8 + D,  90),
-    (14, 'red light 1k',            10.0, 67.2 + D, 270),
+    (13, 'green light',              9.6, 72.6 + D,  90),
+    (12, 'green light 1k',           9.6, 69.4 + D, 270),
+    (15, 'red light',                9.6, 75.8 + D,  90),
+    (14, 'red light 1k',             9.6, 67.2 + D, 270),
 ]
 
 # The parts of the rear half that the rest gathers round.
 FIXED = {
     'H1': (4.0, 4.0, 0), 'H2': (W - 4.0, 4.0, 0), 'H3': (4.0, H - 4.0, 0), 'H4': (W - 4.0, H - 4.0, 0),
     # The seven-port hub's ports 1 to 5 leave its left side and run to sockets 1 to 5 nested, none crossing another;
-    # its top side carries, from the left, the upstream pair (to the socket behind it), the pair to the four-port
-    # hub (over to the right) and port 6 (round the right side to socket 6). The four-port hub feeds socket 7.
-    'U7': (111.0, 22.0, 0),
-    'U8': (134.0, 22.0, 0),
-    'J2': (100.0, 3.19, 180),     # USB-C upstream, mouth at the rear edge
-    'U9': (75.0, 18.0, 0),        # controller, near the middle of the seven columns it serves
-    'J4': (70.0, 3.5, 90),        # console header along the rear edge
-    'J1': (40.0, 3.19, 180),      # USB-C power: the supply takes the rear left
-    'J3': (10.0, 14.0, 0),        # SWD
-    'SW1': (10.0, 25.0, 0),       # reset
+    # its top side carries, from the left, the crystal, the upstream pair (straight back to its socket), the pair to
+    # the four-port hub (over to the right) and port 6 (round the right side to socket 6). The four-port hub feeds
+    # socket 7. So the pairs form a wall from the rear edge to the sockets; what crosses it does so on the back.
+    'U7': (113.0, 22.0, 0),
+    'U8': (136.0, 22.0, 0),
+    'J2': (112.0, 3.19, 180),     # USB-C upstream, mouth at the rear edge, straight behind the hub chip's upstream pins
+    'U9': (77.0, 18.0, 0),        # controller, near the middle of the seven columns it serves
+    'J4': (72.0, 3.5, 90),        # console header along the rear edge
+    'J1': (42.0, 3.19, 180),      # USB-C power: the supply takes the rear left
+    'J3': (12.0, 14.0, 0),        # SWD
+    'SW1': (12.0, 25.0, 0),       # reset
+    'U3': (112.0, 11.6, 270),     # upstream protection, right behind its socket
+    'U5': (122.0, 9.0, 0),        # the switch that feeds the rail from the upstream cable, by that socket
+    'U2': (28.0, 24.0, 0),        # 5 V converter: its group gathers round it, rear left
+    'RS1': (48.0, 33.0, 0),       # rail shunt, after the converter
+    'U6': (58.0, 33.0, 0),        # 3.3 V converter
+    'Y2': (133.8, 15.7, 0),       # the four-port hub's crystal, left of where its pair from the other hub comes in
 }
 
+# Strips of the front kept free of parts, for the USB pairs. Tracks may run there; the placer keeps footprints out.
+KEEP = {
+    'usb-bus':     (21.0, 39.5, 107.5, 47.3),    # ports 1 to 5 side by side, along the heads of the port columns
+    'usb-funnel':  (103.5, 17.0, 107.9, 39.5),   # from the seven-port hub's left side down to the bus
+    'usb-up':      (111.2, 14.0, 112.8, 17.0),   # upstream: straight back from the hub chip to its socket
+    'usb-top':     (111.2, 14.7, 131.0, 17.0),   # to the four-port hub and to port 6, to the right
+    'usb-hub4':    (130.0, 12.2, 138.2, 13.5),   # over the four-port hub's crystal
+    'usb-hub4-in': (136.0, 13.5, 137.6, 18.1),   # and down into its pins
+    'usb-p6':      (121.9, 17.0, 124.7, 47.5),   # port 6 down between the two hub chips
+    'usb-p7':      (130.0, 19.0, 132.0, 47.3),   # port 7 down from the four-port hub's left side
+    'usb-p7-bus':  (130.0, 44.5, 144.6, 47.3),   # and along to its column
+}
+
+def drop_strips(board_path):
+    """Take the strips of an earlier run out of the file, as text: removing a zone through pcbnew's Python
+    leaves its other calls unusable in the same run."""
+    s = open(board_path, encoding='utf-8').read()
+    out, i = [], 0
+    while True:
+        j = s.find('\n\t(zone', i)
+        if j < 0: break
+        depth, k = 0, j + 1
+        while True:
+            c = s[k]
+            if c == '"':
+                k += 1
+                while s[k] != '"': k += 2 if s[k] == '\\' else 1
+            elif c == '(': depth += 1
+            elif c == ')':
+                depth -= 1
+                if depth == 0: break
+            k += 1
+        block = s[j:k + 1]
+        out.append(s[i:j])
+        if '(name "usb-' not in block: out.append(block)
+        i = k + 1
+    out.append(s[i:])
+    open(board_path, 'w', encoding='utf-8').write(''.join(out))
+
+
 def main(board_path, sch_json):
+    drop_strips(board_path)
     b = pcbnew.LoadBoard(board_path)
     sheets = {}
     for sh in json.load(open(sch_json))['sheets']:
@@ -90,6 +138,14 @@ def main(board_path, sch_json):
             put(refs[idx], cx + dx, y, rot); n += 1
     for ref, (x, y, rot) in FIXED.items():
         put(ref, x, y, rot); n += 1
+    for name, (x0, y0, x1, y1) in KEEP.items():
+        z = pcbnew.ZONE(b)
+        z.SetIsRuleArea(True); z.SetZoneName(name); z.SetLayer(pcbnew.F_Cu)
+        z.SetDoNotAllowFootprints(True); z.SetDoNotAllowTracks(False); z.SetDoNotAllowVias(False)
+        z.SetDoNotAllowPads(False); z.SetDoNotAllowZoneFills(False)
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            z.AppendCorner(pcbnew.VECTOR2I(pcbnew.FromMM(X0 + x), pcbnew.FromMM(Y0 + y)), -1)
+        b.Add(z)
     for d in list(b.GetDrawings()):                   # one outline: the rectangle
         if d.GetLayer() == pcbnew.Edge_Cuts: b.Remove(d)
     r = pcbnew.PCB_SHAPE(b)

@@ -42,11 +42,12 @@ pp += [s.pin_port('J1', 'A5', 'UP_CC1', 'passive', 2.54), s.pin_port('J1', 'B5',
 s.hier('VBUS_UP', 'passive', 139.7, 68.58, 0)
 s.flush()
 for pin, name in pp: s.K(pin, net=name)
-for pin, name in [('U1.59', 'USB_UP_DP'), ('U1.58', 'USB_UP_DM'), ('U1.61', 'X7_IN'), ('U1.60', 'X7_OUT'), ('U1.63', 'RBIAS7'), ('U1.56', 'HUB4_DP'), ('U1.55', 'HUB4_DM'),
+for pin, name in [('U1.59', 'USB_UP_DP'), ('U1.58', 'USB_UP_DM'), ('U1.61', 'X7_IN'), ('U1.60', 'X7_OUT'), ('U1.63', 'RBIAS7'), ('U1.56', 'HUB4_DM'), ('U1.55', 'HUB4_DP'),   # swapped: see the note on the sheet
                   ('U2.27', 'VBUS_DET'), ('U2.30', 'HUB4_DM'), ('U2.31', 'HUB4_DP'), ('U2.35', 'RBIAS4'), ('U2.33', 'X4_IN'), ('U2.32', 'X4_OUT'),
                   ('U2.34', 'PLLFILT4'), ('U2.14', 'CRFILT4'), ('U2.25', 'HS4')]:
     s.K(pin, net=name, how='labels')
 s.nc(*['U1.%d' % p for p in (51, 50, 49, 48, 47, 34, 33, 32, 31, 18, 17, 16, 15, 14, 36, 37)])
+s.cmd('text', 'Port 7 of the 7-port hub chip goes to the 4-port one with D+ and D- swapped,\\nso that the pair runs without crossing on the board:\\nthe controller sets bit 7 of the port swap register (FAh) of U7.', '--at', '20.32,22.86', '--size', '1.6', show=False)
 s.nc(*['U2.%d' % p for p in (16, 17, 6, 7, 18, 19, 8, 9, 20, 21, 28)])
 s.nc('J1.A8', 'J1.B8')
 s.K('U1.13', net='GND'); s.K('U1.19', net='GND'); s.K('U1.65', net='GND'); s.K('U2.11', net='GND'); s.K('U2.37', net='GND')
