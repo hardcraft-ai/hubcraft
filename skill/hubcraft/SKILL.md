@@ -29,11 +29,13 @@ give the user commands to type at a hub that does not exist.
 - [docs/plan.md](../../docs/plan.md): what the hub is for, its structure, the parts considered, what the controller
   does, the intended commands, the steps, and the choices still open.
 - `hw/` (branch `wip/schematic`): the KiCad project of revision A, schematic and a first board layout;
-  [hw/README.md](../../hw/README.md) says what was checked and what a review found.
+  [hw/README.md](../../hw/README.md) says what was checked, what a review found and what was done about it.
 - `docs/datasheet/` (same branch): a preliminary datasheet. Its figures are design values, not measurements; when you
   quote one, say so.
 
 ## What to do next
 
-Correct what the layout review found (listed in `hw/README.md`), then have boards made. Firmware comes after that:
+The faults the layout review found are corrected; what it named as risks and was left is listed in
+`hw/README.md`. Next: check the polarity of the lights and the sockets' pin order against real parts, then have
+boards made. After a change to the copper run `tools/board/check_kelvin.py`. Firmware comes after the boards:
 the plan's steps are in [docs/plan.md](../../docs/plan.md).

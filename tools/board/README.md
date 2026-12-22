@@ -11,6 +11,7 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 | `usb_pairs.py` | The centre line of every USB pair from a hub chip to its socket; the two tracks are drawn either side of it and locked. Run with KiCad's Python. |
 | `sense_lines.py` | The two sense lines from each current amplifier into the gap of its shunt, to the middle of each land's inner edge, locked. Run with KiCad's Python. |
 | `hide_names.py` | Hides the names of the four mounting holes on the silkscreen. Run with KiCad's Python, after the names are placed. |
+| `check_kelvin.py` | A check, not a step: at every shunt, that each land is fed by a wide track and that nothing but the thin sense line ends on the amplifier's input pads or along the sense line. Exit code 1 if it finds such a place. Run with KiCad's Python: `check_kelvin.py hw/hubcraft.kicad_pcb`. |
 | `supply_copper.py` | The copper of the 5 V converter that is not left to the router: the 2.5 mm track from the coil over the output capacitors to the rail shunt, the input loop over the input capacitors, vias to the planes where the current is high, the three small nets at the converter chip (its pads are too fine for the router's grid), a loop that joins two supply pins of the controller, and the sockets' end ground pads to their shield legs. Locked. Run with KiCad's Python, after `sense_lines.py`. |
 
 The order: board from the schematic (six layers, the fab's 1.6 mm build-up with 0.21 mm between the outer layers
@@ -25,7 +26,15 @@ were filled; the parts' names were placed on the silkscreen and the board's name
 loops for measuring came into the schematic after the first routing: they were brought to the routed board, put
 where their holes meet no copper on any layer (which left the two ends of the board for the headers), and the
 eleven nets they opened were routed again; the board's name and code then got new places, as a header stands
-where they were. Run again from the schematic, the
+where they were. After an independent review the following was changed by hand as well, and is in no script here: the supply
+tracks of ports 1, 2, 3 and 6, which the router had ended on the amplifiers' input pads, were laid into the
+shunts' lands; the fallback feed was taken off the rail shunt's sense line; the converter's ground neck was
+widened and three vias added; one reference capacitor was moved to the controller's reference pin; the input
+capacitor of the 3.3 V converter was joined to its pins on the front; the 15 V track under the upstream socket
+went to an inner layer. On this board the router ended supply tracks on locked sense lines, which are copper of the same
+net to it: run `check_kelvin.py` after every routing.
+
+Run again from the schematic, the
 scripts give the same anchored parts and locked copper; the router's part may come out differently and may need such
 a correction elsewhere.
 
@@ -51,4 +60,4 @@ layers the same placement routes in full with about 630.
 - The pair between the two hub chips would have to cross itself to reach its pins: it is swapped at port 7 of the
   seven-port chip instead, which the controller tells the chip when it configures it.
 
-Status: see `hw/README.md`. The layout is a first one, not reviewed by a second person; no board has been made.
+Status: see `hw/README.md`. The layout is a first one, reviewed once by an AI reviewer and by no person; no board has been made.

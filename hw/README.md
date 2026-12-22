@@ -38,7 +38,7 @@ JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 331 pa
 arranged and which parts of it were decided by hand is in [../tools/board/README.md](../tools/board/README.md); the
 decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
 
-What was checked, on the layout as committed (22 December 2026):
+What was checked, on the layout as committed (23 December 2026, after the corrections listed further down):
 
 - PCBCraft's check: 242 nets, no connection open, no clearance, edge, courtyard, keep-out or hole fault.
 - KiCad 10.0.8's design rule check: nothing unconnected, the board agrees with the schematic. It reports
@@ -46,6 +46,9 @@ What was checked, on the layout as committed (22 December 2026):
     hole, where the board's rules ask 0.25 mm). The footprint is KiCad's for this socket and was left as it is.
   - warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching node,
     3 track pieces of 0.1 mm that start part-way along another track of their own net, one silkscreen overlap.
+- `tools/board/check_kelvin.py`: at all eight shunts each land is fed by a track of 0.6 mm or wider, and nothing
+  but the 0.2 mm sense line ends on the amplifier's input pads or along the sense line. (On the layout before the
+  corrections it reported 19 faults at five shunts.)
 - A trial run of the manufacturing files went through: 59 lines in the bill of materials, 306 parts in the
   placement list. The files are not in the repository.
 
@@ -78,21 +81,35 @@ not been measured.
 What is not done and not known:
 
 - No board has been ordered, and no person has reviewed the layout. An AI reviewer that took no part in the design
-  read the board file on 23 December 2026 (commit 43ed2e8). The two findings marked "confirmed" were checked again
-  from the board file; the others are the reviewer's and are still to be looked at. To be corrected before a board
-  is ordered:
-  - confirmed: on ports 1, 2, 3 and 6 the supply track ends on the amplifier's input pad, so the port current runs
-    through about 2 mm of the 0.2 mm sense line to reach the shunt. That copper is in series with the shunt inside
-    the measuring points: those four meters would read roughly a tenth high and drift with temperature as copper
-    does. Ports 4, 5 and 7 are joined at the shunt's lands as intended.
-  - confirmed: the fallback supply from the upstream socket joins the rail shunt's sense line and not its land, so
-    the rail meter would read far too high on upstream power.
-  - the 5 V converter's ground pin reaches the ground layer through a thin neck with no vias close by, and the
-    chip has little copper to cool into.
-  - the controller's reference and analog supply pins have their capacitors far away by copper (16 mm for the
-    reference).
-  - the input capacitor of the 3.3 V converter is on the far side of the chip from its input pin.
-  - a 15 V track runs on the front under the metal shell of the upstream socket.
+  read the board file on 23 December 2026 (commit 43ed2e8) and named six faults. The first two were checked again
+  from the board file before anything was changed; the others were taken on the reviewer's word and a look at the
+  copper. What was done about each, by hand on the routed board:
+  - Ports 1, 2, 3 and 6: the supply track ended on the amplifier's input pad, so the port current ran through
+    about 2 mm of the 0.2 mm sense line to reach the shunt, and those meters would have read roughly a tenth high.
+    The supply tracks now end in the shunts' lands, on both sides of the shunt; `check_kelvin.py` finds no such
+    place left.
+  - The fallback supply from the upstream socket joined the rail shunt's sense line. It now joins the 2.5 mm track
+    before the shunt through a via of its own, and its inner-layer track is 0.65 to 1.0 mm wide where it was 0.6 mm.
+  - The 5 V converter: the neck between its ground strip and the input capacitors is 1.0 mm where it was 0.4 mm,
+    and the capacitors' ground has six vias where it had three. Not changed: the two 10 µF input capacitors stand
+    3 and 6 mm from the chip (the 100 nF one is beside it), and the chip has no copper pour on the front to cool
+    into. How warm it runs at 5 A is to be measured on the first board.
+  - The controller: the 100 nF capacitor of the reference stands at the reference pin now, with its ground at the
+    pin next but one; the 1 µF one stays at the reference chip. The capacitor of the analog supply is joined to the
+    supply pins on the front.
+  - The 3.3 V converter: its input capacitor is joined to the input pin and the ground pin on the front.
+  - The 15 V track under the shell of the upstream socket is gone from the front; it passes the socket on an inner
+    layer at its full 1.2 mm.
+- What the reviewer named as risks and was left as it is: 3.3 V reaches the hub chips through about 0.3 Ω of track
+  (about 3.14 V at the chips by the reviewer's sum; they work from 3.0 V); the planes come within 0.3 mm of the
+  mounting holes' walls; the bias resistors of the hub chips and the controller's reset capacitor stand far from
+  their pins; each port switch feeds its port through one 0.3 mm via; each port has 100 µF behind its own
+  switch, less than the 120 µF the USB specification asks a hub to have on its downstream supply; the board has no fiducial marks.
+- When the charger is plugged in or pulled out while the upstream cable feeds the hub, the 5 V rail changes its
+  source and the hub is expected to restart. A charger that offers 5 V only leaves the converter below its
+  start-up voltage while the fallback is switched off: the hub then has no supply. Neither has been tried.
+- The review did not cover the silkscreen, the polarity of the lights, the 3D fit, the paste layer, the footprints
+  against the makers' drawings, or the pin order of the USB-A sockets.
 - A price was asked from JLCPCB's order form on 23 December 2026, to see what the choices cost; nothing was
   ordered. Two things it showed: the build-up the USB pairs are sized for (JLC06161H-7628) has to be named on the
   form, carries a surcharge there and rules out the cheaper of the two assembly services; and of the 59 kinds of

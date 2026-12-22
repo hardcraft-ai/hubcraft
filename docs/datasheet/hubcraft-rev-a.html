@@ -65,7 +65,7 @@
 
 <!-- ───────────────────────────── 1 ───────────────────────────── -->
 <section class="page">
-  <div class="top"><span class="mark"><i></i>HARDCRAFT</span><span>DATASHEET · ISSUE 0.1 · 23 DECEMBER 2026</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+  <div class="top"><span class="mark"><i></i>HARDCRAFT</span><span>DATASHEET · ISSUE 0.2 · 23 DECEMBER 2026</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
 
   <h1>HubCraft</h1>
   <p class="sub">A seven-port USB 2.0 hub for the test bench, with a power switch and a current meter in every port.</p>
@@ -123,7 +123,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 1 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 1 / 6</span></div>
 </section>
 
 <!-- ───────────────────────────── 2 ───────────────────────────── -->
@@ -295,7 +295,7 @@
     <figcaption>The supply side of one port. The data pair runs from the hub chip to the socket through a protection array at the socket.</figcaption>
   </figure>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 2 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 2 / 6</span></div>
 </section>
 
 <!-- ───────────────────────────── 3 ───────────────────────────── -->
@@ -357,7 +357,7 @@
     <tr><td>Logic supply</td><td class="v">3.3 V from its own converter</td><td><span class="src maker">MAKER</span> About 0.6 A for the two hub chips at most.</td></tr>
   </table>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 3 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 3 / 6</span></div>
 </section>
 
 <!-- ───────────────────────────── 4 ───────────────────────────── -->
@@ -407,7 +407,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 4 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 4 / 6</span></div>
 </section>
 
 <!-- ───────────────────────────── 5 ───────────────────────────── -->
@@ -486,7 +486,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 5 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 5 / 6</span></div>
 </section>
 
 <!-- ───────────────────────────── 6 ───────────────────────────── -->
@@ -498,7 +498,7 @@
     <tr><th>Part</th><th>State</th><th>What was checked</th></tr>
     <tr><td>Schematic</td><td class="v">Drawn: 331 parts on eleven sheets</td><td>KiCad's electrical check finds no errors.</td></tr>
     <tr><td>Board layout</td><td class="v">A first layout, every connection routed</td><td>The design rule checks find nothing unconnected, and the board agrees with the schematic.</td></tr>
-    <tr><td>Layout review</td><td class="v">Done once, by an AI reviewer that took no part in the design: faults found</td><td>Among them: on four ports the supply current shares a piece of the meter's sense line, which would make those meters read high. To be corrected before a board is ordered.</td></tr>
+    <tr><td>Layout review</td><td class="v">Done once, by an AI reviewer that took no part in the design: six faults, corrected</td><td>Among them: on four ports the supply current shared a piece of the meter's sense line, which would have made those meters read high. A script in the repository now checks this at every shunt. No person has reviewed the layout.</td></tr>
     <tr><td>Boards</td><td class="v">None made, none ordered</td><td>A price was asked from one fab. Nothing was ordered.</td></tr>
     <tr><td>Firmware, host library, test keywords</td><td class="v">Not started</td><td></td></tr>
   </table>
@@ -554,9 +554,10 @@
     <tr><th>Issue</th><th>Date and what changed</th></tr>
     <tr><td style="width:14%">0.1</td><td>23 December 2026. First issue, from the design files of revision A in the branch <span class="m">wip/schematic</span>.
       Made by <span class="m">tools/datasheet/</span> from <span class="m">docs/datasheet/hubcraft-rev-a.html</span>.</td></tr>
+    <tr><td>0.2</td><td>23 December 2026. The six faults of the layout review are corrected on the board; the state table, the board picture and the board drawing follow it. No design value changed.</td></tr>
   </table>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.1 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 6 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 6 / 6</span></div>
 </section>
 
 </body>
