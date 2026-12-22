@@ -12,8 +12,8 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 | `sense_lines.py` | The two sense lines from each current amplifier into the gap of its shunt, to the middle of each land's inner edge, locked. Run with KiCad's Python. |
 
 The order: board from the schematic (four layers, the fab's 1.6 mm build-up with 0.21 mm between the outer and inner
-layers, ground on the first inner layer and 5 V on the second), `place_anchors.py`, `groups.sh`, the classes, the
-placer for the parts that are not anchored, `usb_pairs.py`, `sense_lines.py`, then the router for the rest.
+layers), `place_anchors.py`, the planes (ground on the first inner layer and 5 V on the second: after the outline is
+there, so that they cover the whole board), `groups.sh`, the classes, the placer for the parts that are not anchored, `usb_pairs.py`, `sense_lines.py`, then the router for the rest.
 
 ## How the board is arranged
 

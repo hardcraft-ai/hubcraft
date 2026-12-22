@@ -91,7 +91,8 @@ KEEP = {
 
 def drop_strips(board_path):
     """Take the strips of an earlier run out of the file, as text: removing a zone through pcbnew's Python
-    leaves its other calls unusable in the same run."""
+    leaves its other calls unusable in the same run. The planes of the inner layers go too: they were drawn
+    to the outline as it was, and `pcbcraft planes` draws them again to the new one (run it after this)."""
     s = open(board_path, encoding='utf-8').read()
     out, i = [], 0
     while True:
@@ -110,7 +111,8 @@ def drop_strips(board_path):
             k += 1
         block = s[j:k + 1]
         out.append(s[i:j])
-        if '(name "usb-' not in block: out.append(block)
+        plane = '(layer "In1.Cu")' in block or '(layer "In2.Cu")' in block
+        if '(name "usb-' not in block and not plane: out.append(block)
         i = k + 1
     out.append(s[i:])
     open(board_path, 'w', encoding='utf-8').write(''.join(out))

@@ -5,7 +5,10 @@ from lib import run
 HW = lib.HW; T = HW + '/hubcraft.kicad_sch'
 for f in glob.glob(HW + '/*.kicad_sch'):
     os.remove(f)
-if os.path.exists(HW + '/hubcraft.kicad_pro'): os.remove(HW + '/hubcraft.kicad_pro')
+# With a board beside it the project file carries the board's rules and net classes: kept as it is.
+PRO = HW + '/hubcraft.kicad_pro'
+kept = open(PRO, encoding='utf-8').read() if os.path.exists(PRO) and os.path.exists(HW + '/hubcraft.kicad_pcb') else None
+if os.path.exists(PRO): os.remove(PRO)
 print(run(['new', T, '--title', 'HubCraft', '--paper', 'A1'])[1][:1])
 def add(src, name, nets, at=None):
     a = ['sheet', T, '--add', f'{HW}/blocks/{src}/{src}.kicad_sch', '--name', name] + (['--at', at] if at else []) + ['--nets', ','.join(f'{k}={v}' for k, v in nets.items())]
@@ -27,5 +30,8 @@ for i in range(1, 8):
     add('port', f'port{i}', m)
 rc, out = run(['sheets', T, '--layout', '--size', '101.6,88.9'])
 print('\n'.join(out)[:3000])
+if kept is not None: open(PRO, 'w', encoding='utf-8').write(kept)
+# The placement groups are fields of the symbols, so they are written anew onto the new sheets.
+subprocess.run(['sh', os.path.dirname(os.path.abspath(__file__)) + '/../board/groups.sh', T], stdout=subprocess.DEVNULL, check=True)
 rc, out = run(['check', T])
 print('\n'.join(out)[:5000])
