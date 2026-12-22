@@ -3,7 +3,7 @@
 An open USB hub for the test bench: seven ports, each with a real power switch and its own current meter, and a
 controller inside the hub that a test script or an AI assistant can talk to.
 
-> **Status:** plan only (December 2026). No schematic, no board, no firmware yet. Nothing in this repository has been
+> **Status:** plan and a first schematic (December 2026). No board, no firmware yet. Nothing in this repository has been
 > built or measured. The table below says exactly what exists.
 
 ## Why
@@ -23,9 +23,9 @@ Testing a board that hangs on USB needs three things that hubs from the shop do 
 USB-C upstream ──► 7-port hub controller ──► ports 1–6
                         │ port 7
                         └──► 4-port hub controller ──► port 7, the controller, two spare
-Each port:   power switch with current limit and fault flag ─► shunt and 20-bit power monitor ─► USB-A
-Controller:  microcontroller with full-speed USB; reads the monitors, switches the ports, configures the hub chips
-Supply:      a USB-C charger (power delivery, 15 or 20 V) ─► buck 5 V / 5 A; the upstream cable's 5 V as a fallback
+Each port:   power switch with current limit and fault flag ─► shunt and current-sense amplifier ─► USB-A
+Controller:  microcontroller with full-speed USB; measures the ports with its converter, switches them, configures the hub chips
+Supply:      a USB-C charger (power delivery, 15 V) ─► buck 5 V / 5 A; the upstream cable's 5 V as a fallback
 ```
 
 - **A normal hub first.** The hub chips switch port power the way the USB hub class defines it, so tools that already
@@ -49,7 +49,7 @@ The whole plan, with the parts considered and the choices still open: [docs/plan
 |---|---|
 | Plan ([docs/plan.md](docs/plan.md)) | Written. Revision A is decided in outline: one board, seven ports, supply from a USB-C charger, a debug header and a 0.05 Ω shunt in every port. |
 | Part choices | Proposed from the makers' datasheets. No part has been bought or measured. |
-| Schematic and board (`hw/`) | Not started. The project's own KiCad symbols and footprints for the two parts KiCad's libraries lack (the 7-port hub controller and the buck converter) are drawn by `tools/library.py` from the makers' pin tables and land patterns. They load in KiCad and their pins were compared with the pin tables; no board has been made with them. |
+| Schematic and board (`hw/`) | The schematic of revision A is drawn in the branch `wip/schematic` (317 parts on eleven sheets; KiCad's electrical check finds no errors). It has not been reviewed by a second person, and no board has been laid out. The project's own KiCad symbols and footprints for the two parts KiCad's libraries lack (the 7-port hub controller and the buck converter) are drawn by `tools/library.py` from the makers' pin tables and land patterns. They load in KiCad and their pins were compared with the pin tables; no board has been made with them. |
 | Firmware | Not started. |
 | Host library and TestCraft keywords | Not started. |
 | AI skill ([skill/hubcraft/SKILL.md](skill/hubcraft/SKILL.md)) | A first page: what is here, what is not, and the rules. |
