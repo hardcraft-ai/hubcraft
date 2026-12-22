@@ -77,7 +77,12 @@ not been measured.
 
 What is not done and not known:
 
-- Nobody else has reviewed the layout. No board has been ordered, and no price has been asked.
+- Nobody else has reviewed the layout. No board has been ordered.
+- A price was asked from JLCPCB's order form on 23 December 2026, to see what the choices cost; nothing was
+  ordered. Two things it showed: the build-up the USB pairs are sized for (JLC06161H-7628) has to be named on the
+  form, carries a surcharge there and rules out the cheaper of the two assembly services; and of the 59 kinds of
+  parts 30 are outside the fab's basic library, each with a fee of its own for the batch. For five boards the
+  fees that do not grow with the number of boards came to about as much as the parts.
 - The layout of the 5 V converter follows the general rules for such converters (short switching loop, input
   capacitors at the chip, output capacitors after the coil); it has not been compared line by line with the
   maker's layout example, and nothing has been simulated or measured.
