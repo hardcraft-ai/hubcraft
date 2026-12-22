@@ -24,7 +24,7 @@ def pwr(name, x, y, pin, vx):
     n['f'] += 1; f = '#PWR09%d' % n['f']; s.add('power:' + name, f, x, y); s.K(pin, f + '.1', how='wires', via=[(vx[0], vx[1])])
 
 # ---------------- power socket and PD sink
-s.add('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 45.72, 83.82, 'USB-C power', 'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
+s.add('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 45.72, 83.82, 'USB-C power', 'hubcraft:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
       fields=['MPN=TYPE-C-31-M-12', 'LCSC=C165948', 'Datasheet=https://en.krhro.com/Product-Details/726.html'])
 s.add('Interface_USB:CH224K', 'U1', 101.6, 78.74, 'CH224A', 'Package_SO:SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm',
       fields=['MPN=CH224A', 'LCSC=C42459160', 'Datasheet=https://www.wch-ic.com/downloads/CH224DS1_PDF.html'])
@@ -72,8 +72,8 @@ cf = Cn(); s.add('Device:C', cf, 325.12, 69.85, '100p', C); s.hang([cf])
 rf = Rn(); s.add('Device:R', rf, 325.12, 82.55, '20k', R); s.K(cf + '.2', rf + '.1', how='wires'); s.K(rf + '.2', net='BUCK_FB', how='labels')
 s.K('L1.2', net='5V_RAW')
 pwr('+5V', 368.3, 60.96, 'RS1.2', (368.3, 66.04)); flag(360.68, 60.96, 'RS1.2', (360.68, 66.04))
-s.add('Amplifier_Current:INA199xxDCK', 'U4', 345.44, 86.36, 'INA213', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', rot=270, mirror='y',
-      fields=['MPN=INA213AIDCKR', 'LCSC=C129346', 'Datasheet=https://www.ti.com/lit/ds/symlink/ina213.pdf'])
+s.add('Amplifier_Current:INA199xxDCK', 'U4', 345.44, 86.36, 'INA213B', 'hubcraft:SOT-363_SC-70-6_TI_DCK', rot=270, mirror='y',
+      fields=['MPN=INA213BIDCKR', 'LCSC=C2060842', 'Datasheet=https://www.ti.com/lit/ds/symlink/ina213.pdf'])
 s.K('U4.4', 'RS1.1', how='wires', via=[(342.9, 73.66), (336.55, 73.66), (336.55, 66.04)])
 s.K('U4.5', 'RS1.2', how='wires', via=[(347.98, 73.66), (354.33, 73.66), (354.33, 66.04)])
 s.K('U4.3', net='+3V3'); cap('100n', 309.88, 105.41, '+3V3')
@@ -105,7 +105,7 @@ pull('100k', 45.72, 203.2, 'VBUS_PD', 'PD_PRESENT'); pull('100k', 71.12, 203.2, 
 r = Rn(); s.add('Device:R', r, 60.96, 226.06, '1k', R, rot=90); s.K(r + '.1', net='FB_EN'); s.K(r + '.2', net='FB_SW_EN', how='labels')
 
 # ---------------- 3.3 V converter
-s.add('Regulator_Switching:TLV62569DBV', 'U6', 220.98, 170.18, 'TLV62569', 'Package_TO_SOT_SMD:SOT-23-5',
+s.add('Regulator_Switching:TLV62569DBV', 'U6', 220.98, 170.18, 'TLV62569', 'hubcraft:SOT-23-5_TI_DBV',
       fields=['MPN=TLV62569DBVR', 'LCSC=C141836', 'Datasheet=https://www.ti.com/lit/ds/symlink/tlv62569.pdf'])
 s.add('Device:L', 'L2', 241.3, 167.64, '2u2', None, rot=90)
 s.K('U6.3', 'L2.1', how='wires')

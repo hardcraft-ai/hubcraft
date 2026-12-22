@@ -22,9 +22,9 @@ def rail(start, y, items, label, fp=C):
 # --- the parts with many pins
 s.add('hubcraft:USB2517', 'U1', 190.5, 149.86, 'USB2517', 'hubcraft:QFN-64-1EP_9x9mm_P0.5mm_EP4.7x4.7mm_USB2517',
       fields=['MPN=USB2517-JZX', 'LCSC=C1521556', 'Datasheet=http://ww1.microchip.com/downloads/en/DeviceDoc/USB2517-USB2517i-Data-Sheet-00001598C.pdf'])
-s.add('Interface_USB:USB2514B_Bi', 'U2', 330.2, 111.76, 'USB2514B', 'Package_DFN_QFN:QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm',
+s.add('Interface_USB:USB2514B_Bi', 'U2', 330.2, 111.76, 'USB2514B', 'hubcraft:QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_USB2514B',
       fields=['MPN=USB2514B/M2', 'LCSC=C220807', 'Datasheet=https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB251xB-xBi-Data-Sheet-DS00001692.pdf'])
-s.add('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 45.72, 83.82, 'USB-C upstream', 'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
+s.add('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 45.72, 83.82, 'USB-C upstream', 'hubcraft:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
       fields=['MPN=TYPE-C-31-M-12', 'LCSC=C165948', 'Datasheet=https://en.krhro.com/Product-Details/726.html'])
 s.add('Power_Protection:USBLC6-2SC6', 'U3', 83.82, 83.82, 'USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6', fields=['MPN=USBLC6-2SC6'])
 

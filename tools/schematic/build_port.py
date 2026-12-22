@@ -7,6 +7,8 @@ F = B + '/port.kicad_sch'
 for n in ('port.kicad_sch', 'port.kicad_pro', 'port.kicad_prl'):
     if os.path.exists(B + '/' + n): os.remove(B + '/' + n)
 shutil.copy(lib.HW + '/schematic-style.json', B + '/schematic-style.json')
+for n in ('sym-lib-table', 'fp-lib-table'):          # the project's own library, as the other blocks have it
+    shutil.copy(lib.HW + '/blocks/hub/' + n, B + '/' + n)
 print(run(['new', F, '--title', 'HubCraft: downstream port', '--paper', 'A4']))
 Y0 = 60.96
 def P(x, dy): return f"{round(x,2)},{round(Y0+dy,2)}"
@@ -18,8 +20,8 @@ A('Device:C', 'C1', 71.12, -6.35, '100n', C)
 A('Device:R', 'R1', 48.26, 5.08, '10k', R, rot=90)
 A('Device:R', 'R4', 76.2, 16.51, '100k', R)
 A('Device:R', 'R3', 101.6, 8.89, '23k2', R)
-A('Device:R', 'RS1', 132.08, 0, '0R05', 'Resistor_SMD:R_1206_3216Metric', rot=90)
-A('Amplifier_Current:INA199xxDCK', 'U2', 132.08, 20.32, 'INA213', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', rot=270, mirror='y', fields=['MPN=INA213AIDCKR', 'LCSC=C129346', 'Datasheet=https://www.ti.com/lit/ds/symlink/ina213.pdf'])
+A('Device:R', 'RS1', 132.08, 0, '0R04', 'Resistor_SMD:R_1206_3216Metric', rot=90)
+A('Amplifier_Current:INA199xxDCK', 'U2', 132.08, 20.32, 'INA213B', 'hubcraft:SOT-363_SC-70-6_TI_DCK', rot=270, mirror='y', fields=['MPN=INA213BIDCKR', 'LCSC=C2060842', 'Datasheet=https://www.ti.com/lit/ds/symlink/ina213.pdf'])
 A('Device:C', 'C5', 116.84, 24.13, '100n', C)
 A('Device:R', 'R5', 142.24, 38.1, '100R', R, rot=90)
 A('Transistor_FET:2N7002', 'Q1', 193.04, 17.78, '2N7002', 'Package_TO_SOT_SMD:SOT-23')

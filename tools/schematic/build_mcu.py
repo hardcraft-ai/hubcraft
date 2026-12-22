@@ -42,7 +42,7 @@ USE = {  # pin: (net, kind)   kind: i input of the sheet, o output, b both ways,
 SH = {'i': 'input', 'o': 'output', 'b': 'bidirectional', 'p': 'passive'}
 s.add('MCU_ST_STM32G0:STM32G0B1VETx', 'U1', 200.66, 152.4, 'STM32G0B1VET6', 'Package_QFP:LQFP-100_14x14mm_P0.5mm',
       fields=['MPN=STM32G0B1VET6', 'LCSC=C2829192', 'Datasheet=https://www.st.com/resource/en/datasheet/stm32g0b1ce.pdf'])
-s.add('Analog_Switch:CD4051B', 'U3', 320.04, 114.3, 'SN74LV4051A', 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',
+s.add('Analog_Switch:CD4051B', 'U3', 320.04, 114.3, 'SN74LV4051A', 'hubcraft:TSSOP-16_4.4x5mm_P0.65mm_TI_PW',
       fields=['MPN=SN74LV4051APWR', 'LCSC=C7793', 'Datasheet=https://www.ti.com/lit/ds/symlink/sn74lv4051a.pdf'])
 print('U3', [(p['number'], p['name'], p['x'], p['y'], p['out'][0]) for p in s.pins('U3')])
 pp = []; loc = []
@@ -79,7 +79,7 @@ for i, y in ((1, 195.58), (2, 215.9)):
     c = Cn(); s.add('Device:C', c, 332.74, y + 3.81, '100n', C); s.hang([c]); s.K(c + '.2', net='GND')
 
 # --- reference, and the amplifiers' zero level
-s.add('Reference_Voltage:REF3030', 'U2', 60.96, 50.8, 'REF3030', 'Package_TO_SOT_SMD:SOT-23',
+s.add('Reference_Voltage:REF3030', 'U2', 60.96, 50.8, 'REF3030', 'hubcraft:SOT-23-3_TI_DBZ',
       fields=['MPN=REF3030AIDBZR', 'LCSC=C38423', 'Datasheet=https://www.ti.com/lit/ds/symlink/ref30.pdf'])
 s.K('U2.2', net='VREF', via=[(101.6, 50.8)])
 ca, cb = Cn(), Cn(); s.add('Device:C', ca, 78.74, 54.61, '100n', C); s.add('Device:C', cb, 88.9, 54.61, '1u', C); s.hang([ca, cb])
