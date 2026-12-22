@@ -9,7 +9,7 @@ A seven-port USB 2.0 hub in which every port has a real power switch, a current 
 an internal port that measures, switches and reports over the Hardcraft line protocol.
 
 **Status: plan, a first schematic and a first board layout.** Read the table in [README.md](../../README.md#what-exists) before you promise
-the user anything: the schematic of revision A and a first layout of its board are in the branch `wip/schematic`; no board has been made or ordered, and there is no firmware yet. Do not describe a missing part as working, and do not
+the user anything: the schematic of revision A and a first layout of its board are in `hw/`; no board has been made or ordered, and there is no firmware yet. Do not describe a missing part as working, and do not
 give the user commands to type at a hub that does not exist.
 
 ## Rules
@@ -28,9 +28,9 @@ give the user commands to type at a hub that does not exist.
 
 - [docs/plan.md](../../docs/plan.md): what the hub is for, its structure, the parts considered, what the controller
   does, the intended commands, the steps, and the choices still open.
-- `hw/` (branch `wip/schematic`): the KiCad project of revision A, schematic and a first board layout;
+- `hw/`: the KiCad project of revision A, schematic and a first board layout;
   [hw/README.md](../../hw/README.md) says what was checked, what a review found and what was done about it.
-- `docs/datasheet/` (same branch): a preliminary datasheet. Its figures are design values, not measurements; when you
+- `docs/datasheet/`: a preliminary datasheet. Its figures are design values, not measurements; when you
   quote one, say so.
 
 ## What to do next

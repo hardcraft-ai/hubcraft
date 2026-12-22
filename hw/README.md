@@ -121,5 +121,5 @@ What is not done and not known:
 - The two bypass capacitors of the seven-port hub chip's analog supply stand 5.8 and 7.8 mm from their pins.
 - 3D models, heights and an enclosure have not been looked at.
 
-Status: schematic and a first layout of revision A, in the branch `wip/schematic`. The library loads in KiCad; no
+Status: schematic and a first layout of revision A. The library loads in KiCad; no
 board has been made with it.

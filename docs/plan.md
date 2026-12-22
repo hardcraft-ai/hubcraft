@@ -1,7 +1,7 @@
 # HubCraft: the plan
 
 December 2026. This is a plan. Nothing here has been built or measured, and the figures about parts come from the
-makers' datasheets as we read them. The schematic of revision A is drawn in the branch `wip/schematic` and passes
+makers' datasheets as we read them. The schematic of revision A is drawn (`hw/`) and passes
 KiCad's electrical check; a first board layout is there too (158 x 88 mm, six layers, see `hw/README.md`). No board
 has been ordered or made. Choices that are still open are listed at the end.
 
@@ -172,8 +172,7 @@ Rust, `no_std`, on Embassy. Updates through the microcontroller's ROM bootloader
 
 ## Steps
 
-1. Look up the parts; settle the open choices; schematic and pin table. (The schematic is drawn, in the branch
-   `wip/schematic`, by the scripts in `tools/schematic/`.)
+1. Look up the parts; settle the open choices; schematic and pin table. (The schematic is drawn, by the scripts in `tools/schematic/`.)
 2. Revision A: seven ports; firmware that measures, switches and updates.
 3. Host library: find a device's port by its serial number; TestCraft keywords.
 4. Measure revision A: noise floor and accuracy of the port meters against a bench multimeter, switching times,
