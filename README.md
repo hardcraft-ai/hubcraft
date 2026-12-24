@@ -3,6 +3,8 @@
 An open USB hub for the test bench: seven ports, each with a real power switch and its own current meter, and a
 controller inside the hub that a test script or an AI assistant can talk to.
 
+[HubCraft](https://hardcraft.ai/hubcraft/) is part of [Hardcraft](https://hardcraft.ai): open bench tools for embedded developers, designed with AI.
+
 > **Status:** plan, a first schematic and a first board layout (December 2026). No board has been ordered or made, and
 > there is no firmware yet. Nothing in this repository has been built or measured. The table below says exactly what
 > exists.
