@@ -16,8 +16,8 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 - `USB2517` and its footprint: the land pattern the maker draws (lands 0.28 x 0.69 mm, centre land with 0.3 mm vias).
 - `TPS56637` and its footprint: ten terminals of unequal shape, three of them bars across the package, no thermal pad.
 - Footprints drawn to the makers' own land patterns, where KiCad's generic footprint of the package differs from
-  them: SC70-6, SOT-23, SOT-23-5 and TSSOP-16 as TI draws them, the 36-pin QFN of USB2514B, HRO's USB-C receptacle
-  TYPE-C-31-M-12, Vishay's WSL1206 and WSL2512 current sense resistors, Murata's BLM18 ferrite bead and Samtec's
+  them: SC70-6, SOT-23, SOT-23-5 and TSSOP-16 as TI draws them, the 36-pin QFN of USB2514B, HRO's upright
+  USB-C receptacle TYPE-C-31-D-15, Shou Han's upright USB-A receptacle AF 180 ZJB13.7, Vishay's WSL1206 and WSL2512 current sense resistors, Murata's BLM18 ferrite bead and Samtec's
   FTSH-105 debug header. Each says in its description which drawing it follows. Their origins are those of KiCad's
   own footprints, so that KiCad's 3D models can be used with them; that has not been looked at in the 3D view yet.
 - Where KiCad's footprint was kept although the maker's pattern is not identical: the protection diode (inside the
@@ -38,14 +38,19 @@ JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 331 pa
 arranged and which parts of it were decided by hand is in [../tools/board/README.md](../tools/board/README.md); the
 decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
 
-What was checked, on the layout as committed (23 December 2026, after the corrections listed further down):
+**28 December 2026:** the nine USB sockets were exchanged for upright ones, all 13.7 mm high: USB-A Shou Han
+AF 180 ZJB13.7 (LCSC C456015), USB-C HRO TYPE-C-31-D-15F (C22464486; Hong Cheng HC-TYPE-C-16P-LT01C, C48887160, is drawn
+with the same lands). The datasheet in `docs/`, the picture above, the price below and the reviews of 23 December are of
+the board before that. No 3D model is named in the two footprints: the makers' models are not ours to publish.
 
-- PCBCraft's check: 242 nets, no connection open, no clearance, edge, courtyard, keep-out or hole fault.
-- KiCad 10.0.8's design rule check: nothing unconnected, the board agrees with the schematic. It reports
-  - 8 hole clearance errors inside the footprint of the two USB-C sockets (a ground pad 0.203 mm from a locating
-    hole, where the board's rules ask 0.25 mm). The footprint is KiCad's for this socket and was left as it is.
-  - warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching node,
-    3 track pieces of 0.1 mm that start part-way along another track of their own net, one silkscreen overlap.
+What was checked on the layout with the upright sockets:
+
+- PCBCraft's check: 242 nets, no connection open, no clearance, edge, courtyard or hole fault. One break of a rule of our
+  own: 1.5 mm of the upstream D+ runs on the back, where the class keeps the USB pairs to the front (two contact rows
+  with D+ and D- crosswise cannot be joined on one layer).
+- KiCad 10.0.8's design rule check: nothing unconnected, the board agrees with the schematic, the same one break of the
+  layer rule. Warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching
+  node, 3 track pieces of 0.1 mm, one silkscreen overlap. The 8 hole errors of the earlier USB-C footprint are gone.
 - `tools/board/check_kelvin.py`: at all eight shunts each land is fed by a track of 0.6 mm or wider, and nothing
   but the 0.2 mm sense line ends on the amplifier's input pads or along the sense line. (On the layout before the
   corrections it reported 19 faults at five shunts.)

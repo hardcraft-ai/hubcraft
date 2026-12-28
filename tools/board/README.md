@@ -12,12 +12,13 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 | `sense_lines.py` | The two sense lines from each current amplifier into the gap of its shunt, to the middle of each land's inner edge, locked. Run with KiCad's Python. |
 | `hide_names.py` | Hides the names of the four mounting holes on the silkscreen. Run with KiCad's Python, after the names are placed. |
 | `check_kelvin.py` | A check, not a step: at every shunt, that each land is fed by a wide track and that nothing but the thin sense line ends on the amplifier's input pads or along the sense line. Exit code 1 if it finds such a place. Run with KiCad's Python: `check_kelvin.py hw/hubcraft.kicad_pcb`. |
-| `supply_copper.py` | The copper of the 5 V converter that is not left to the router: the 2.5 mm track from the coil over the output capacitors to the rail shunt, the input loop over the input capacitors, vias to the planes where the current is high, the three small nets at the converter chip (its pads are too fine for the router's grid), a loop that joins two supply pins of the controller, and the sockets' end ground pads to their shield legs. Locked. Run with KiCad's Python, after `sense_lines.py`. |
+| `supply_copper.py` | The copper of the 5 V converter that is not left to the router: the 2.5 mm track from the coil over the output capacitors to the rail shunt, the input loop over the input capacitors, vias to the planes where the current is high, the three small nets at the converter chip (its pads are too fine for the router's grid), and a loop that joins two supply pins of the controller. Locked. Run with KiCad's Python, after `sense_lines.py`. |
+| `socket_copper.py` | The copper at the two upright USB-C sockets: supply across the two contact rows, the upstream pair to its protection array, and the 15 V past the sockets. Locked. Run with KiCad's Python, after `supply_copper.py`. |
 
 The order: board from the schematic (six layers, the fab's 1.6 mm build-up with 0.21 mm between the outer layers
 and the planes next to them), `place_anchors.py`, the planes (ground on the first inner layer and 5 V on the last:
 after the outline is there, so that they cover the whole board), `groups.sh`, the classes, the placer for the parts
-that are not anchored, `usb_pairs.py`, `sense_lines.py`, `supply_copper.py`, then the router for the rest.
+that are not anchored, `usb_pairs.py`, `sense_lines.py`, `supply_copper.py`, `socket_copper.py`, then the router for the rest.
 
 The board in `hw/` was made in that order, with these steps by hand after the router: one net at the four-port hub
 chip (a filter pin shut in between two 3.3 V tracks) was freed by laying 3.3 V again with it; the 15 V feed to the
@@ -44,9 +45,12 @@ layers the same placement routes in full with about 630.
 
 ## How the board is arranged
 
-- Seven USB-A sockets along the front edge, 20 mm apart, their mouths 1.5 mm over the edge. Behind each socket its
+- Seven USB-A sockets stand upright along the front, 20 mm apart, 7.5 mm from the board's edge to the body. Behind each socket its
   column: protection array, discharge, shunt and amplifier, 100 µF, power switch, debug header; the two lights beside
   the socket.
+- All nine USB sockets open upwards at the same height, 13.7 mm above the board, for one lid with nine openings. Until
+  28 December 2026 they lay on the board with their mouths at its edges. The USB-A sockets were exchanged on the routed
+  board: their contact holes are the same, and no track at the ports moved.
 - Along the rear edge the charger socket (left, with the converters), the console header, the upstream socket.
 - The 5 V converter is placed by hand: the input capacitors above the chip across its input and ground strips, the
   smallest nearest; the coil below it under the switching strip; the three output capacitors in a row after the
@@ -55,7 +59,8 @@ layers the same placement routes in full with about 630.
 - The seven-port hub chip stands so that ports 1 to 5 leave its left side in the order of the sockets and run to them
   side by side without crossing; the upstream pair goes straight back to its socket, the pair to the four-port hub
   and port 6 leave to the right. The four-port hub feeds socket 7 and the controller.
-- The USB pairs are on the front over the ground plane and do not change layer. From the rear edge to the sockets
+- The USB pairs are on the front over the ground plane and do not change layer (but for 1.5 mm of D+ at the upstream
+  socket, whose contact B6 cannot be reached on the front). From the rear edge to the sockets
   they form a wall on the front: what crosses it (the controller's lines to the ports) does so on the back.
 - The pair between the two hub chips would have to cross itself to reach its pins: it is swapped at port 7 of the
   seven-port chip instead, which the controller tells the chip when it configures it.

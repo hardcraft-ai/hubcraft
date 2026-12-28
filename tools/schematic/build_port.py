@@ -26,7 +26,7 @@ A('Device:C', 'C5', 116.84, 24.13, '100n', C)
 A('Device:R', 'R5', 142.24, 38.1, '100R', R, rot=90)
 A('Transistor_FET:2N7002', 'Q1', 193.04, 17.78, '2N7002', 'Package_TO_SOT_SMD:SOT-23')
 A('Power_Protection:USBLC6-2SC6', 'U3', 236.22, 5.08, 'USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6', fields=['MPN=USBLC6-2SC6'])
-A('Connector:USB_A', 'J1', 269.24, 5.08, 'USB-A', 'Connector_USB:USB_A_Connfly_DS1095', mirror='y', fields=['MPN=DS1095-WNR0', 'LCSC=C19944603', 'Datasheet=https://en.connfly.com/static/upload/file/DS1095.pdf'])
+A('Connector:USB_A', 'J1', 269.24, 5.08, 'USB-A', 'hubcraft:USB_A_Receptacle_ShouHan_AF180-ZJB13.7_Vertical', mirror='y', fields=['MPN=AF 180 ZJB13.7', 'LCSC=C456015', 'Datasheet=https://datasheet.lcsc.com/datasheet/pdf/89928a87f5caf165461474533f396455.pdf'])
 Yg, Yr, Yu = 55.88, 66.04, 60.96
 A('Device:R', 'R10', 53.34, Yg, '1k', R, rot=90)
 A('Device:LED', 'D1', 66.04, Yg, 'green', 'LED_SMD:LED_0603_1608Metric', rot=180)

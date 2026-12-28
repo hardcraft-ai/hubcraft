@@ -19,8 +19,6 @@ Run it after sense_lines.py (which takes up every locked track of the two nets o
   carries the switching current so closes on the front, over the ground plane, with no via in it.
 - The controller's pin 13 (3.3 V, between the reference pin and a ground pin, with no way out between their
   tracks) joined to pin 11 by a loop under the chip.
-- The ground pads at the two ends of each USB-C socket joined to the shield leg beside them, which goes
-  through the board to the ground plane: a via of their own there would stand too near the leg's slot.
 
 All of it is locked, so that routing the rest leaves it.
 """
@@ -38,7 +36,6 @@ SMALL = {'boot': (7, [('C5', 1)]), 'enable': (1, [('R11', 1), ('R10', 2)]), 'fee
 THIN = 0.2
 INPUT = ('C4', 'C3', 'C2')   # the input capacitors, the farthest from the chip first
 MCU, LOOP = 'U9', (13, 11)
-SOCKETS = ('J1', 'J2')
 
 
 def main(path):
@@ -156,20 +153,6 @@ def main(path):
     inx = ax + (1 if mid > ax else -1) * (aw / 2 + 0.575)
     for a, c in zip([(ax, ay), (inx, ay), (inx, by)], [(inx, ay), (inx, by), (bx, by)]): track(n3, a, c, 0.25)
     print(f'{n3}: {MCU} pin {LOOP[0]} to pin {LOOP[1]} under the chip')
-
-    for ref in SOCKETS:
-        fp = b.FindFootprintByReference(ref)
-        legs = [q for q in fp.Pads() if q.GetNumber() == 'SH']
-        done = set()
-        for q in fp.Pads():
-            if q.GetNumber() == 'SH' or q.GetNetname() != gnd: continue
-            x, y = mm(q.GetPosition().x), mm(q.GetPosition().y)
-            if (x, y) in done: continue
-            leg = min(legs, key=lambda l: abs(mm(l.GetPosition().x) - x) + abs(mm(l.GetPosition().y) - y))
-            lx, ly, lh = mm(leg.GetPosition().x), mm(leg.GetPosition().y), mm(leg.GetBoundingBox().GetHeight())
-            if abs(lx - x) > 2.0 or abs(ly - y) > lh / 2 - 0.25: continue      # only the pads right beside a leg
-            track(gnd, (x, y), (lx, y), 0.5); done.add((x, y))
-        print(f'{gnd}: {len(done)} end pad(s) of {ref} to its shield legs')
     pcbnew.SaveBoard(path, b)
 
 

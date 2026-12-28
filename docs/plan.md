@@ -159,7 +159,7 @@ Rust, `no_std`, on Embassy. Updates through the microcontroller's ROM bootloader
 
 ## Mechanics and manufacture
 
-- One board. Seven USB-A sockets on the front, the two USB-C sockets (upstream, power) at the back, a light per port,
+- One board. Seven USB-A sockets along the front, the two USB-C sockets (upstream, power) along the back, all upright and of one height, a light per port,
   debug headers by the ports.
 - Six-layer board, 158 x 88 mm. Four layers were tried first: with the two inner layers as planes and the USB
   pairs as a wall across the front, the automatic router left 14 to 15 of the 803 connections open round the

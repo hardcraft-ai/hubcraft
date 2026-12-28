@@ -376,51 +376,75 @@ def qfn36_usb2514b():
         model="Package_DFN_QFN.3dshapes/QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm")
 
 
-def usb_c_hro_31_m_12():
-    """HRO's USB-C receptacle TYPE-C-31-M-12 (16 contacts, USB 2.0), from the land pattern of the maker's
-    drawing (revision A, 2020.12.08). The drawing measures from the line through the two peg holes; here
-    that line is at y = -2.6 and the mouth points down the sheet, so that the origin is where KiCad's own
-    footprint of this part has it and the library's 3D model fits. Twelve lands 1.14 mm long, 0.30 mm wide
-    for the single contacts and 0.60 mm for the four pairs of ground and supply contacts: each pair is
-    two pads on one land, one for each contact of the symbol. Slots for the four legs with copper round
-    them: 0.60 x 1.70 mm at the rear, 0.60 x 1.40 mm at the front. The line on the drawing layer is where
-    the maker puts the board's edge; the mouth stands 0.49 mm out over it."""
-    peg = -2.6
-    y_land = peg - 0.5 - 1.14 / 2
-    single = [("B8", -1.75), ("A5", -1.25), ("B7", -0.75), ("A6", -0.25), ("A7", 0.25), ("B6", 0.75),
-              ("A8", 1.25), ("B5", 1.75)]
-    pairs = [("A1", "B12", -3.2), ("A4", "B9", -2.4), ("B4", "A9", 2.4), ("B1", "A12", 3.2)]
-    lands = [(n, x, 0.3) for n, x in single] + [(n, x, 0.6) for a, b, x in pairs for n in (a, b)]
-    order = ["A1", "A4", "A5", "A6", "A7", "A8", "A9", "A12", "B1", "B4", "B5", "B6", "B7", "B8", "B9", "B12"]
-    lands.sort(key=lambda t: order.index(t[0]))
-    pads = [_pad(n, x, y_land, w, 1.14) for n, x, w in lands]
+def usb_a_shouhan_af180():
+    """Shou Han's upright USB-A receptacle AF 180 ZJB13.7 (mouth 13.7 mm above the board), from the land pattern of
+    the maker's drawing (2014/04/23): four round holes at 0, 2.50, 4.50 and 7.00 mm and two slots 0.8 x 2.2 mm for
+    the shell's legs, 13.1 mm apart, 2.4 mm in front of the row. The drawing gives no pad sizes and does not number
+    the contacts. Seen from above with the legs below the row, the contacts' side of the tongue faces down the sheet
+    as in KiCad's lying USB-A sockets, so pin 1 is on the left here too. The holes are 0.92 mm, those of the lying
+    socket this one took the place of. The courtyard goes round the body at the board; the flared mouth stands 0.7 mm
+    out over it, 13 mm up."""
+    name = "USB_A_Receptacle_ShouHan_AF180-ZJB13.7_Vertical"
+    pads = []
+    for n, x in ((1, 0), (2, 2.5), (3, 4.5), (4, 7)):
+        shape = 'roundrect' if n == 1 else 'circle'
+        pads.append(f'\t(pad "{n}" thru_hole {shape} (at {_f(x)} 0) (size 1.524 1.524) (drill 0.92) '
+                    '(layers "*.Cu" "*.Mask") (remove_unused_layers no)' + (' (roundrect_rratio 0.164)' if n == 1 else '') + ')')
     for sx in (-1, 1):
-        pads.append(f'\t(pad "" np_thru_hole circle (at {_f(sx * 2.89)} {_f(peg)}) (size 0.6 0.6) (drill 0.6) '
-                    '(layers "*.Cu" "*.Mask"))')
-    rear, front = peg - 0.5, peg - 0.5 + 4.18
-    for sx in (-1, 1):
-        for y, hole, copper in ((rear, 1.7, 2.0), (front, 1.4, 1.7)):
-            pads.append(f'\t(pad "SH" thru_hole oval (at {_f(sx * 4.325)} {_f(y)}) (size 0.9 {_f(copper)}) '
-                        f'(drill oval 0.6 {_f(hole)}) (layers "*.Cu" "*.Mask") (remove_unused_layers no))')
-    name = "USB_C_Receptacle_HRO_TYPE-C-31-M-12"
-    bx, y_rear, y_mouth, y_edge = 4.47, peg + 6.28 - 7.35, peg + 6.28, peg + 5.79
-    cx, cy0, cy1 = 4.325 + 0.45 + 0.25, y_land - 0.57 - 0.25, y_mouth + 0.25
+        pads.append(f'\t(pad "SH" thru_hole oval (at {_f(3.5 + sx * 6.55)} 2.4) (size 1.8 2.86) (drill oval 0.8 2.2) '
+                    '(layers "*.Cu" "*.Mask") (remove_unused_layers no))')
+    x0, x1, y0, y1 = 3.5 - 6.55, 3.5 + 6.55, 1.22 - 2.75, 1.22 + 2.75
+    fx0, fx1, fy0, fy1 = 3.5 - 7.15, 3.5 + 7.15, 1.22 - 3.45, 1.22 + 3.45
+    cx0, cx1, cy0, cy1 = 3.5 - 7.7, 3.5 + 7.7, y0 - 0.25, 4.25
     out = [f'(footprint "{name}"', "\t(version 20241229)", '\t(generator "hubcraft")', '\t(layer "F.Cu")',
-           '\t(descr "USB-C receptacle, 16 contacts (USB 2.0), HRO TYPE-C-31-M-12, mid-mount legs in slots; the '
-           'land pattern of the maker\'s drawing: lands 1.14 mm long, front slots 0.6 x 1.4 mm")',
-           '\t(tags "USB-C receptacle HRO TYPE-C-31-M-12")',
-           _text("Reference", "REF**", cy0 - 1.0, "F.SilkS"), _text("Value", name, cy1 + 1.0, "F.Fab"),
-           "\t(attr smd)"]
-    fab = [(-bx, y_rear), (bx, y_rear), (bx, y_mouth), (-bx, y_mouth)]
-    out += [_line(*fab[i], *fab[(i + 1) % 4], "F.Fab", 0.1) for i in range(4)]
-    c = [(-cx, cy0), (cx, cy0), (cx, cy1), (-cx, cy1)]
-    out += [_line(*c[i], *c[(i + 1) % 4], "F.CrtYd", 0.05) for i in range(4)]
-    out.append(_line(-cx, y_edge, cx, y_edge, "Dwgs.User", 0.1))
-    out.append(f'\t(fp_text user "board edge" (at 0 {_f(y_edge - 0.6)} 0) (layer "Dwgs.User") '
-               "(effects (font (size 0.5 0.5) (thickness 0.08))))")
-    for sx in (-1, 1):                                                   # silkscreen down each side, between the slots
-        out.append(_line(sx * (bx + 0.11), rear + 1.3, sx * (bx + 0.11), front - 1.15, "F.SilkS", 0.12))
-    return out + pads + ["\t(embedded_fonts no)"] + _model("Connector_USB.3dshapes/" + name) + [")"]
+           '\t(descr "USB-A receptacle, upright, through hole, mouth 13.7 mm above the board, Shou Han AF 180 ZJB13.7; the '
+           'land pattern of the maker\'s drawing: slots 0.8 x 2.2 mm for the shell")',
+           '\t(tags "USB-A receptacle vertical AF180 Shou Han")',
+           _text("Reference", "REF**", fy0 - 1.0, "F.SilkS"), _text("Value", name, fy1 + 1.0, "F.Fab"),
+           "\t(attr through_hole)"]
+    def box(a, b, c, d, layer, w):
+        q = [(a, b), (c, b), (c, d), (a, d)]
+        return [_line(*q[i], *q[(i + 1) % 4], layer, w) for i in range(4)]
+    out += box(x0, y0, x1, y1, "F.Fab", 0.1) + box(fx0, fy0, fx1, fy1, "Dwgs.User", 0.1)
+    out += box(cx0, cy0, cx1, cy1, "F.CrtYd", 0.05)
+    out += [_line(x0, y0 - 0.11, x1, y0 - 0.11, "F.SilkS", 0.12), _line(x0 + 1.2, y1 + 0.11, x1 - 1.2, y1 + 0.11, "F.SilkS", 0.12),
+            _line(x0, y0 - 0.11, x0, 0.4, "F.SilkS", 0.12)]                              # pin 1's side
+    return out + pads + ["\t(embedded_fonts no)", ")"]
+
+
+def usb_c_hro_31_d_15():
+    """HRO's upright USB-C receptacles of the series TYPE-C-31-D-15 (16 contacts, USB 2.0; the letter after 15 is the
+    height, F = 13.7 mm), from the land pattern of the maker's drawing (revision A, 2023.10.27), turned so that the A
+    row is at the top with A1 on the left. Two rows of lands 0.50 x 1.59 mm at 1.00 mm, 4.32 mm over both; four legs
+    0.90 x 0.30 mm at 8.45 x 2.86 mm; two pegs 0.70 mm at 10.82 x 3.00 mm. Hong Cheng's HC-TYPE-C-16P-LT01C is drawn
+    with the same lands, legs, pegs and height.
+    Two things differ from the drawing, for the fab's sake. The slots are 1.10 mm long and not 1.20, 0.025 mm nearer
+    the middle: as drawn they leave 0.14 mm of board to the peg holes (0.90 mm there, 0.80 in Hong Cheng's drawing and
+    here), now it is 0.26 mm. And the peg holes are plated and on the shell's net, as no bare hole could keep its
+    distance from the copper round the slot beside it. The shell's copper touches the ground lands at the rows' ends,
+    as in both drawings: shell and ground have to be one net."""
+    name = "USB_C_Receptacle_HRO_TYPE-C-31-D-15_Vertical"
+    a = ["A1", "A4", "A5", "A6", "A7", "A8", "A9", "A12"]
+    b = ["B12", "B9", "B8", "B7", "B6", "B5", "B4", "B1"]
+    y = (4.32 + 1.14) / 4
+    pads = [_pad(n, -3.5 + i, -y, 0.5, 1.59) for i, n in enumerate(a)]
+    pads += [_pad(n, -3.5 + i, y, 0.5, 1.59) for i, n in enumerate(b)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            pads.append(f'\t(pad "SH" thru_hole oval (at {_f(sx * 4.2)} {_f(sy * 1.43)}) (size 1.5 1) '
+                        '(drill oval 1.1 0.6) (layers "*.Cu" "*.Mask") (remove_unused_layers no))')
+        pads.append(f'\t(pad "SH" thru_hole circle (at {_f(sx * 5.41)} {_f(sx * 1.5)}) (size 1.2 1.2) (drill 0.8) '
+                    '(layers "*.Cu" "*.Mask") (remove_unused_layers no))')
+    out = [f'(footprint "{name}"', "\t(version 20241229)", '\t(generator "hubcraft")', '\t(layer "F.Cu")',
+           '\t(descr "USB-C receptacle, upright, 16 contacts (USB 2.0), HRO TYPE-C-31-D-15 series (15F: mouth 13.7 mm above '
+           'the board), fits Hong Cheng HC-TYPE-C-16P-LT01; lands of the maker\'s drawing")',
+           '\t(tags "USB-C receptacle vertical HRO TYPE-C-31-D-15F")',
+           _text("Reference", "REF**", -3.75, "F.SilkS"), _text("Value", name, 3.75, "F.Fab"), "\t(attr smd)"]
+    out += _rect(6.0, 2.5, "F.Fab", 0.1) + _rect(6.25, 2.75, "F.CrtYd", 0.05)
+    for sy in (-1, 1):
+        out.append(_line(-6.11, sy * 2.61, 6.11, sy * 2.61, "F.SilkS", 0.12))
+    out += [_line(6.11, -2.61, 6.11, 0.6, "F.SilkS", 0.12), _line(-6.11, -0.6, -6.11, 2.61, "F.SilkS", 0.12)]
+    return out + pads + ["\t(embedded_fonts no)", ")"]
 
 
 def _chip(name, descr, tags, body_x, body_y, pad_x, pad_y, centre, model):
@@ -511,7 +535,7 @@ def header_ftsh_105_dv_k():
 
 
 FOOTPRINTS = [qfn64_usb2517(), vqfn_hr10_rpa0010a(), sc70_6_dck(), sot23_3_dbz(), sot23_5_dbv(), tssop16_pw(),
-              qfn36_usb2514b(), usb_c_hro_31_m_12(),
+              qfn36_usb2514b(), usb_a_shouhan_af180(), usb_c_hro_31_d_15(),
               shunt_wsl1206(), shunt_wsl2512(), bead_blm18(), header_ftsh_105_dv_k()]
 
 

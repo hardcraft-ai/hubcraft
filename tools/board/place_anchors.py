@@ -7,8 +7,8 @@
 # SCHEMATIC.json is what `pcbcraft schematic hubcraft.kicad_sch --json` prints: it says which parts are on which
 # port sheet, in the order the port's build script added them.
 #
-# The board: 158 x 88 mm, six layers. Front edge (y = 88) carries the seven USB-A sockets at 20 mm pitch, rear edge (y = 0) the
-# two USB-C sockets. Each port has a column 20 mm wide behind its socket, and every column is the same.
+# The board: 158 x 88 mm, six layers. The seven USB-A sockets stand upright along the front (y = 88) at 20 mm pitch, the two
+# USB-C sockets upright along the rear (y = 0); all nine mouths are 13.7 mm above the board. Each port has a column 20 mm wide behind its socket, and every column is the same.
 import sys, json
 import pcbnew
 
@@ -16,8 +16,7 @@ W, H = 158.0, 88.0
 X0, Y0 = 70.0, 60.0                      # where the board's corner stands on the page
 PITCH = 20.0
 CX = [18.0 + PITCH * i for i in range(7)]   # the middle of each socket
-OVERHANG = 1.5                           # how far the socket's mouth stands over the front edge
-ROW = H + OVERHANG - 12.99               # the socket's contact row (its mouth is 12.99 mm in front of it)
+ROW = 76.51                              # the sockets' contact row; the body reaches from 1.5 mm behind it to 4.0 in front
 
 # One port's column: (index in the sheet's part list, what it is, x from the socket's middle, y, turn).
 # The pair from the hub comes down the lane at x = +4.2 .. +6.4, which is kept free of parts.
@@ -61,10 +60,10 @@ FIXED = {
     # socket 7. So the pairs form a wall from the rear edge to the sockets; what crosses it does so on the back.
     'U7': (113.0, 22.0, 0),
     'U8': (136.0, 22.0, 0),
-    'J2': (112.0, 3.19, 180),     # USB-C upstream, mouth at the rear edge, straight behind the hub chip's upstream pins
+    'J2': (112.3, 4.55, 0),       # USB-C upstream, straight behind the hub chip's upstream pins; 15 V and 5 V pass between its legs
     'U9': (77.0, 18.0, 0),        # controller, near the middle of the seven columns it serves
     'J4': (72.0, 3.5, 90),        # console header along the rear edge
-    'J1': (42.0, 3.19, 180),      # USB-C power: the supply takes the rear left
+    'J1': (42.0, 4.55, 0),        # USB-C power: the supply takes the rear left
     'J3': (12.0, 14.0, 0),        # SWD
     'SW1': (12.0, 25.0, 0),       # reset
     'U3': (112.0, 11.6, 270),     # upstream protection, right behind its socket
