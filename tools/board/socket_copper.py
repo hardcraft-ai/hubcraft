@@ -13,7 +13,8 @@ corner of the field. Two things follow:
   the upstream socket goes to D+ over 1.5 mm of the back. It is the only piece of a USB data line off the front.
 
 The 15 V line and the converter's 5 V pass the upstream socket between its legs, on the inner layers; at the power
-socket the 15 V runs along the back below the socket. All of it is locked. Run it once, on a board without copper
+socket the 15 V runs along the back below the socket. The 15 V goes to the inner layer left of the mounting hole H14,
+so that no track lies under its screw head. All of it is locked. Run it once, on a board without copper
 at the sockets, before the router; J1 and J2 have to stand where place_anchors.py puts them.
 Coordinates are millimetres from the board's rear left corner.
 """
@@ -26,7 +27,9 @@ PD, UP = '/supply/VBUS_PD', '/VBUS_UP'
 DP, DM = 'Net-(J2-D+-PadA6)', 'Net-(J2-D--PadA7)'
 F, B, IN3 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In3_Cu
 TRACKS = [
-    (PD, IN3, 1.2, [(103.0, 1.59), (103.3, 1.59), (106.21, 4.5), (118.7, 4.5), (120.4, 6.2)]),
+    (PD, IN3, 1.2, [(95.0, 1.59), (96.2, 1.59)]),
+    (PD, IN3, 1.1, [(96.2, 1.59), (96.74, 1.05), (102.76, 1.05), (106.21, 4.5)]),     # past the mounting hole H14
+    (PD, IN3, 1.2, [(106.21, 4.5), (118.7, 4.5), (120.4, 6.2)]),
     (PD, B, 1.2, [(38.88, 8.2), (45.2, 8.2), (46.0, 9.0)]),
     (PD, B, 1.2, [(45.2, 8.2), (48.0, 8.2), (48.8, 9.0)]),
     (PD, F, 0.6, [(39.5, 3.185), (39.5, 5.915), (39.5, 7.68)]),
@@ -47,7 +50,7 @@ TRACKS = [
     (DM, F, 0.2, [(112.8, 3.185), (112.8, 4.2), (111.8, 5.0), (111.8, 5.915), (111.8, 6.9), (112.15, 7.25)]),
     (DM, F, 0.268, [(112.15, 7.25), (112.95, 8.05), (112.95, 10.46)]),
 ]
-VIAS = [(DP, 112.8, 7.065, 0.5, 0.3), (DP, 111.3, 7.0, 0.5, 0.3), (PD, 103.0, 1.59, 0.8, 0.4), (PD, 37.2, 8.2, 0.8, 0.4)]
+VIAS = [(DP, 112.8, 7.065, 0.5, 0.3), (DP, 111.3, 7.0, 0.5, 0.3), (PD, 95.0, 1.59, 0.8, 0.4), (PD, 96.2, 1.59, 0.8, 0.4), (PD, 37.2, 8.2, 0.8, 0.4)]
 
 
 def main(path):

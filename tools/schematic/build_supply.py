@@ -128,8 +128,9 @@ for i, net in enumerate(LOOPS):
     s.add('Connector:TestPoint', f'TP{i + 1}', 50.8 + 30.48 * i, 251.46, net, LOOP)
     s.K(f'TP{i + 1}.1', net=net, how=lab(net))
 
-# The board's four mounting holes: drawn here, since they belong to no circuit.
+# The board's mounting holes, four at the corners and one or two at every USB socket: drawn here, since they belong to
+# no circuit.
 s.cmd('text', 'Mounting holes, M3', '--at', '330.2,236.22', '--size', '2', show=False)
-for i in range(4):
-    s.add('Mechanical:MountingHole', f'H{i + 1}', 335.28 + 12.7 * i, 248.92, 'M3', 'MountingHole:MountingHole_3.2mm_M3')
+for i in range(15):
+    s.add('Mechanical:MountingHole', f'H{i + 1}', 335.28 + 12.7 * (i % 5), 248.92 + 10.16 * (i // 5), 'M3', 'MountingHole:MountingHole_3.2mm_M3')
 s.finish()

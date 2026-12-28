@@ -53,7 +53,12 @@ PORT = [
 
 # The parts of the rear half that the rest gathers round.
 FIXED = {
-    'H1': (4.0, 4.0, 0), 'H2': (W - 4.0, 4.0, 0), 'H3': (4.0, H - 4.0, 0), 'H4': (W - 4.0, H - 4.0, 0),
+    # Mounting holes, M3, in two rows. The upright sockets press a plug's force straight onto the board, so there is a
+    # hole in front of every USB-A socket and one on each side of the USB-C ones. Nothing stands or runs on the outer
+    # layers under a screw head of 6 mm. Right of J2 the nearest free place is 20 mm away, past the fallback switch.
+    'H1': (4.0, 3.5, 0), 'H2': (W - 4.0, 3.5, 0), 'H3': (4.0, 84.4, 0), 'H4': (W - 4.0, 84.4, 0),
+    **{f'H{5 + i}': (x, 84.4, 0) for i, x in enumerate(CX)},
+    'H12': (32.2, 3.5, 0), 'H13': (53.0, 3.5, 0), 'H14': (100.0, 3.5, 0), 'H15': (132.6, 3.5, 0),
     # The seven-port hub's ports 1 to 5 leave its left side and run to sockets 1 to 5 nested, none crossing another;
     # its top side carries, from the left, the crystal, the upstream pair (straight back to its socket), the pair to
     # the four-port hub (over to the right) and port 6 (round the right side to socket 6). The four-port hub feeds
