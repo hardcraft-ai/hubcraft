@@ -7,20 +7,20 @@
 # SCHEMATIC.json is what `pcbcraft schematic hubcraft.kicad_sch --json` prints: it says which parts are on which
 # port sheet, in the order the port's build script added them.
 #
-# The board: 158 x 88 mm, six layers. The seven USB-A sockets stand upright along the front (y = 88) at 20 mm pitch, the two
+# The board: 158 x 92 mm, six layers. The seven USB-A sockets stand upright along the front (y = 92) at 20 mm pitch, the two
 # USB-C sockets upright along the rear (y = 0); all nine mouths are 13.7 mm above the board. Each port has a column 20 mm wide behind its socket, and every column is the same.
 import sys, json
 import pcbnew
 
-W, H = 158.0, 88.0
+W, H = 158.0, 92.0
 X0, Y0 = 70.0, 60.0                      # where the board's corner stands on the page
 PITCH = 20.0
 CX = [18.0 + PITCH * i for i in range(7)]   # the middle of each socket
-ROW = 76.51                              # the sockets' contact row; the body reaches from 1.5 mm behind it to 4.0 in front
+ROW = 80.51                              # the sockets' contact row; the body reaches from 1.5 mm behind it to 4.0 in front
 
 # One port's column: (index in the sheet's part list, what it is, x from the socket's middle, y, turn).
 # The pair from the hub comes down the lane at x = +4.2 .. +6.4, which is kept free of parts.
-D = 10.0                                 # the column template was drawn for a board 78 mm deep
+D = 14.0                                 # the column template was drawn for a board 78 mm deep
 PORT = [
     (11, 'USB-A socket',            -3.5, ROW,       0),   # footprint origin = pin 1
     (10, 'ESD array',                0.0, 62.0 + D, 270),  # socket side down, hub side up
@@ -56,8 +56,8 @@ FIXED = {
     # Mounting holes, M3, in two rows. The upright sockets press a plug's force straight onto the board, so there is a
     # hole in front of every USB-A socket and one on each side of the USB-C ones. Nothing stands or runs on the outer
     # layers under a screw head of 6 mm. Right of J2 the nearest free place is 20 mm away, past the fallback switch.
-    'H1': (4.0, 3.5, 0), 'H2': (W - 4.0, 3.5, 0), 'H3': (4.0, 84.4, 0), 'H4': (W - 4.0, 84.4, 0),
-    **{f'H{5 + i}': (x, 84.4, 0) for i, x in enumerate(CX)},
+    'H1': (4.0, 3.5, 0), 'H2': (W - 4.0, 3.5, 0), 'H3': (4.0, 88.4, 0), 'H4': (W - 4.0, 88.4, 0),
+    **{f'H{5 + i}': (x, 88.4, 0) for i, x in enumerate(CX)},
     'H12': (32.2, 3.5, 0), 'H13': (53.0, 3.5, 0), 'H14': (100.0, 3.5, 0), 'H15': (132.6, 3.5, 0),
     # The seven-port hub's ports 1 to 5 leave its left side and run to sockets 1 to 5 nested, none crossing another;
     # its top side carries, from the left, the crystal, the upstream pair (straight back to its socket), the pair to
@@ -112,18 +112,21 @@ FIXED = {
     'TP3': (55.75, 28.5, 0),      # loop on the 5 V rail after the shunt
     'TP4': (45.25, 37.0, 0),      # loop on 3.3 V, at the regulator's output capacitor
     'TP5': (9.25, 6.0, 0), 'TP6': (150.75, 9.25, 0),      # ground loops, one near each corner, so that a scope's
-    'TP7': (6.0, 78.75, 0), 'TP8': (151.0, 78.75, 0),     # ground lead is short wherever the probe is
+    'TP7': (6.0, 82.75, 0), 'TP8': (151.0, 82.75, 0),     # ground lead is short wherever the probe is
 }
 
 # Strips of the front kept free of parts, for the USB pairs. Tracks may run there; the placer keeps footprints out.
 KEEP = {
-    'usb-bus':     (21.0, 39.5, 107.5, 47.3),    # ports 1 to 5 side by side, along the heads of the port columns
-    'usb-funnel':  (101.4, 17.0, 107.9, 39.5),   # from the seven-port hub's left side down to the bus
+    # The pairs keep five track widths from each other (see usb_pairs.py), which is what makes these strips so wide.
+    'usb-bus':     (21.0, 41.0, 107.5, 51.2),    # ports 1 to 5 side by side, along the heads of the port columns
+    'usb-funnel':  (98.2, 21.4, 107.9, 41.0),    # from the seven-port hub's left side down to the bus,
+    'usb-fan':     (101.6, 17.0, 107.9, 21.4),   # its upper end, right of C32
+    'usb-fan-p1':  (98.2, 17.0, 101.6, 19.1),    # and port 1 passing over C32
     'usb-up':      (111.2, 14.0, 112.8, 17.0),   # upstream: straight back from the hub chip to its socket
-    'usb-top':     (111.2, 14.7, 131.0, 17.0),   # to the four-port hub and to port 6, to the right
+    'usb-top':     (111.2, 13.7, 131.0, 17.0),   # to the four-port hub and to port 6, to the right
     'usb-hub4':    (130.0, 12.2, 138.2, 13.5),   # over the four-port hub's crystal
     'usb-hub4-in': (136.0, 13.5, 137.6, 18.1),   # and down into its pins
-    'usb-p6':      (121.9, 17.0, 124.7, 47.5),   # port 6 down between the two hub chips
+    'usb-p6':      (121.9, 17.0, 124.7, 51.5),   # port 6 down between the two hub chips
     'usb-p7':      (129.2, 19.0, 132.0, 47.3),   # port 7 down from the four-port hub's left side
     'usb-p7-bus':  (129.2, 44.5, 144.6, 47.3),   # and along to its column
 }

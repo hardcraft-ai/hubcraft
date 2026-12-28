@@ -2,7 +2,7 @@
 
 December 2026. This is a plan. Nothing here has been built or measured, and the figures about parts come from the
 makers' datasheets as we read them. The schematic of revision A is drawn (`hw/`) and passes
-KiCad's electrical check; a first board layout is there too (158 x 88 mm, six layers, see `hw/README.md`). No board
+KiCad's electrical check; a first board layout is there too (158 x 92 mm, six layers, see `hw/README.md`). No board
 has been ordered or made. Choices that are still open are listed at the end.
 
 Revision A is decided as: **one board**, seven ports, supply from a **USB-C power delivery charger**, a **debug
@@ -161,7 +161,7 @@ Rust, `no_std`, on Embassy. Updates through the microcontroller's ROM bootloader
 
 - One board. Seven USB-A sockets along the front, the two USB-C sockets (upstream, power) along the back, all upright and of one height, a light per port,
   debug headers by the ports.
-- Six-layer board, 158 x 88 mm. Four layers were tried first: with the two inner layers as planes and the USB
+- Six-layer board, 158 x 92 mm. Four layers were tried first: with the two inner layers as planes and the USB
   pairs as a wall across the front, the automatic router left 14 to 15 of the 803 connections open round the
   controller and the seven-port hub chip. With two more signal layers it closes all of them, with a third fewer
   vias. Six layers are decided for revision A; what the two layers add to the price of a board has not been asked

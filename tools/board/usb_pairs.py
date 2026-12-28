@@ -7,8 +7,12 @@
 
 Each pair is a centre line: from the middle of its two pins at the hub chip, round a few corners, to the
 protection array of its socket (or to the other hub chip). The two tracks run 0.212 mm either side of it
-(0.268 mm wide, 0.15 mm apart: 90 ohm on the front over the ground plane of the 1.6 mm four-layer build-up).
-Corners of 90 degrees are cut by two of 45. The tracks are locked, so that routing the rest leaves them.
+(0.268 mm wide, 0.15 mm apart: 90 ohm on the front over the ground plane of the 1.6 mm six-layer build-up).
+Corners of 90 degrees are cut by two of 45.
+
+Pair to pair there are at least five track widths of free board, 1.34 mm: the "5W rule" of TI's layout guides for
+high-speed interfaces (SPRAAR7, SLLA414). Centre line to centre line that is 2.05 mm. Only at the hub chips, whose
+pins are 0.5 mm apart, do the pairs start closer; there each one turns away at 45 degrees as soon as the next has. The tracks are locked, so that routing the rest leaves them.
 
 The script works out which net runs on which side from where the pins stand, and stops if a pair would have
 to cross to reach its pins at the far end. Run it again after moving anything it starts or ends at: it takes
@@ -28,12 +32,21 @@ HALF = (WIDTH + GAP) / 2
 CUT = 0.5                    # how far before a right-angle corner its cut begins
 PITCH = 20.0
 CX = [18.0 + PITCH * i for i in range(7)]
-YA = 68.4                    # the height at which a pair runs in over its protection array
+YA = 72.4                    # the height at which a pair runs in over its protection array
 LANE = 5.3                   # a pair runs down its port's column this far right of the socket's middle
 
-# ports 1 to 5: the column each takes down from the hub chip's left side, and its height along the bus
-COL = [102.2, 103.4, 104.6, 105.8, 107.0]
-BUS = [41.6, 42.8, 44.0, 45.2, 46.4]
+# Ports 1 to 5: the column each takes down from the hub chip's left side, and its height along the bus. FAN is the 45
+# degree line x + y = FAN on which a pair goes from its pins over to its column: 2.9 mm apart, so 2.05 mm across.
+APART = 2.05                 # centre line to centre line
+COL = [107.0 - APART * i for i in (4, 3, 2, 1, 0)]
+BUS = [42.0 + APART * i for i in range(5)]
+PIN_Y = [18.5, 19.5, 21.0, 22.0, 23.5]
+FAN = [117.6, 123.2, 126.1, 129.0, None]        # port 1 keeps left of C32; port 5 is beside its column already
+
+
+def fan(i):
+    if FAN[i] is None: return [(COL[i], None)]
+    return [(FAN[i] - PIN_Y[i], None), (COL[i], FAN[i] - COL[i])]
 
 
 def pairs(esd):
@@ -42,14 +55,14 @@ def pairs(esd):
     for n in range(1, 6):
         lane = CX[n - 1] + LANE
         out.append((f'P{n}', f'/P{n}_DP', f'/P{n}_DM', 'U7',
-                    [(COL[n - 1], None), (COL[n - 1], BUS[n - 1]), (lane, BUS[n - 1]), (lane, YA), (CX[n - 1], YA)],
+                    fan(n - 1) + [(COL[n - 1], BUS[n - 1]), (lane, BUS[n - 1]), (lane, YA), (CX[n - 1], YA)],
                     esd[n - 1], 'array'))
     out.append(('P6', '/P6_DP', '/P6_DM', 'U7',
                 [(None, 16.2), (CX[5] + LANE, 16.2), (CX[5] + LANE, YA), (CX[5], YA)], esd[5], 'array'))
     out.append(('P7', '/P7_DP', '/P7_DM', 'U8',
                 [(130.2, None), (130.2, 45.9), (CX[6] + LANE, 45.9), (CX[6] + LANE, YA), (CX[6], YA)], esd[6], 'array'))
     out.append(('HUB4', '/hub/HUB4_DP', '/hub/HUB4_DM', 'U7',
-                [(None, 15.0), (130.0, 15.0), (132.2, 12.8), (136.75, 12.8), (136.75, None)], 'U8', 'chip'))
+                [(None, 14.15), (130.85, 14.15), (132.2, 12.8), (136.75, 12.8), (136.75, None)], 'U8', 'chip'))
     return out
 
 

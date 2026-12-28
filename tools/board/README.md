@@ -5,13 +5,14 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 
 | File | What it holds |
 |---|---|
-| `place_anchors.py` | The outline (158 x 88 mm), where the 27 parts of a port stand (one pattern, seven times at 20 mm pitch), where the chips, sockets and holes of the rear half stand, where the two logic analyser headers and eight test loops stand, and the strips kept free of parts for the USB pairs. Run with KiCad's Python. |
+| `place_anchors.py` | The outline (158 x 92 mm), where the 27 parts of a port stand (one pattern, seven times at 20 mm pitch), where the chips, sockets and holes of the rear half stand, where the two logic analyser headers and eight test loops stand, and the strips kept free of parts for the USB pairs. Run with KiCad's Python. |
 | `groups.sh` | Which parts of the rear half are placed together (a converter with its inductor and capacitors, a hub chip with its crystal and bypass capacitors …), written into the schematic as fields. |
 | `classes.json` | The net classes: track widths by current, the USB pairs at 90 Ω, what the analog lines keep away from. Each class says why. |
 | `usb_pairs.py` | The centre line of every USB pair from a hub chip to its socket; the two tracks are drawn either side of it and locked. Run with KiCad's Python. |
 | `sense_lines.py` | The two sense lines from each current amplifier into the gap of its shunt, to the middle of each land's inner edge, locked. Run with KiCad's Python. |
 | `hide_names.py` | Hides the names of the mounting holes on the silkscreen. Run with KiCad's Python, after the names are placed. |
 | `check_kelvin.py` | A check, not a step: at every shunt, that each land is fed by a wide track and that nothing but the thin sense line ends on the amplifier's input pads or along the sense line. Exit code 1 if it finds such a place. Run with KiCad's Python: `check_kelvin.py hw/hubcraft.kicad_pcb`. |
+| `check_pair_spacing.py` | A check, not a step: that the high-speed USB pairs keep five track widths (1.34 mm) from each other everywhere but at the hub chips' pins, and how long they are nearer there. Exit code 1 if not. Run with KiCad's Python. |
 | `supply_copper.py` | The copper of the 5 V converter that is not left to the router: the 2.5 mm track from the coil over the output capacitors to the rail shunt, the input loop over the input capacitors, vias to the planes where the current is high, the three small nets at the converter chip (its pads are too fine for the router's grid), and a loop that joins two supply pins of the controller. Locked. Run with KiCad's Python, after `sense_lines.py`. |
 | `socket_copper.py` | The copper at the two upright USB-C sockets: supply across the two contact rows, the upstream pair to its protection array, and the 15 V past the sockets. Locked. Run with KiCad's Python, after `supply_copper.py`. |
 
@@ -41,7 +42,7 @@ a correction elsewhere.
 
 Four layers were tried first, with both inner layers as planes. The router then left 14 to 15 of 803 connections
 open in several attempts, in knots round the controller and the seven-port hub chip, and used 911 vias. On six
-layers the same placement routes in full with about 630.
+layers the same placement routes in full with about 650.
 
 ## How the board is arranged
 
@@ -62,6 +63,10 @@ layers the same placement routes in full with about 630.
 - The USB pairs are on the front over the ground plane and do not change layer (but for 1.5 mm of D+ at the upstream
   socket, whose contact B6 cannot be reached on the front). From the rear edge to the sockets
   they form a wall on the front: what crosses it (the controller's lines to the ports) does so on the back.
+- Neighbouring pairs stand 2.05 mm apart, centre to centre, so that 1.34 mm (five track widths) is free between them. At
+  the seven-port chip they leave the pins at 0.5 mm pitch and turn off one after the other at 45 degrees. On the routed
+  board this was made room for by moving everything in front of the pairs 4 mm forward, with the tracks across that line
+  stretched, and five small parts beside the upper pairs 0.5 to 1 mm back; the fifteen nets that opened were routed again.
 - The pair between the two hub chips would have to cross itself to reach its pins: it is swapped at port 7 of the
   seven-port chip instead, which the controller tells the chip when it configures it.
 

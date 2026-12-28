@@ -33,7 +33,7 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 
 ![The board of revision A, front copper and parts](../docs/img/board-rev-a.png)
 
-`hubcraft.kicad_pcb` is a first layout of revision A: 158 x 88 mm, six copper layers (the fab's 1.6 mm build-up
+`hubcraft.kicad_pcb` is a first layout of revision A: 158 x 92 mm, six copper layers (the fab's 1.6 mm build-up
 JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 342 parts with the 15 mounting holes, all on the front. How it is
 arranged and which parts of it were decided by hand is in [../tools/board/README.md](../tools/board/README.md); the
 decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
@@ -44,7 +44,13 @@ with the same lands). Eleven M3 mounting holes were added to the four at the cor
 socket and one on each side of the USB-C sockets, as the upright sockets take a plug's force straight onto the board. The datasheet in `docs/`, the picture above, the price below and the reviews of 23 December are of
 the board before that. No 3D model is named in the two footprints: the makers' models are not ours to publish.
 
-What was checked on the layout with the upright sockets:
+The same day the USB pairs were moved apart: from 0.51 mm to at least 1.34 mm between neighbouring pairs, edge to edge,
+which is five track widths, the "5W rule" of TI's layout guides for high-speed interfaces
+([SPRAAR7](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf), [SLLA414](https://www.ti.com/lit/an/slla414/slla414.pdf)).
+The board became 4 mm deeper for it. At the hub chips' pins, 0.5 mm apart, the pairs start 0.23 to 0.73 mm from each
+other and reach the full distance within 12 mm of the chip.
+
+What was checked on the layout with the upright sockets and the wider spacing:
 
 - PCBCraft's check: 242 nets, no connection open, no clearance, edge, courtyard or hole fault. One break of a rule of our
   own: 1.5 mm of the upstream D+ runs on the back, where the class keeps the USB pairs to the front (two contact rows
@@ -55,7 +61,9 @@ What was checked on the layout with the upright sockets:
 - `tools/board/check_kelvin.py`: at all eight shunts each land is fed by a track of 0.6 mm or wider, and nothing
   but the 0.2 mm sense line ends on the amplifier's input pads or along the sense line. (On the layout before the
   corrections it reported 19 faults at five shunts.)
-- A trial run of the manufacturing files went through: 59 lines in the bill of materials, 306 parts in the
+- `tools/board/check_pair_spacing.py`: no two high-speed pairs nearer than 1.34 mm except at the hub chips, 2.5 to 6.5 mm
+  of each pair.
+- Before the pairs were moved apart, a trial run of the manufacturing files went through: 59 lines in the bill of materials, 306 parts in the
   placement list. The files are not in the repository.
 
 ### Places to measure
