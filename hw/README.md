@@ -34,7 +34,7 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 ![The board of revision A, front copper and parts](../docs/img/board-rev-a.png)
 
 `hubcraft.kicad_pcb` is a first layout of revision A: 158 x 92 mm, six copper layers (the fab's 1.6 mm build-up
-JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 342 parts with the 15 mounting holes, all on the front. How it is
+JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 369 parts with the 15 mounting holes, all on the front. How it is
 arranged and which parts of it were decided by hand is in [../tools/board/README.md](../tools/board/README.md); the
 decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
 
@@ -53,18 +53,36 @@ other and reach the full distance within 12 mm of the chip.
 On 29 December 2026 the board was gone through for the design conditions that make it likely to pass EMC tests. Nothing was
 simulated or measured. Mended on the board: two slow lines that ran beside or between USB pairs, the crystal nets of the
 seven-port hub (now on the front without vias), the controller's USB laid as a pair, two bypass capacitors brought nearer,
-ground poured on both outer layers with vias along the edge. Still open, as they need parts or a decision: how the
-board's ground meets a metal box, an input filter, reset capacitors at the pins, ESD diodes on the lines that have none,
-places for a snubber and a common-mode choke, 5 V bypass capacitors by the chips. They stand in `pcbcraft-notes.md`.
+ground poured on both outer layers with vias along the edge.
+
+The same day 27 parts were added to the schematic and the board for what the review had found missing (numbers from 200 up,
+so that no older part changed its name):
+
+- An input filter for the 5 V converter: ferrite bead FB3 behind the power socket and 47 µF (C201) at the converter. The net
+  behind the bead is `/supply/VIN`; the input voltage divider and test loop TP1 are on it.
+- Protection diodes on the lines that had none: CC1, CC2, D+ and D- of the power socket (D201, D202, D206), CC1 and CC2 of the
+  upstream socket (D203), the console (D204), SWD (D205), the seven UART headers (D211 to D217).
+- Capacitors at the reset pins of the controller and the two hub chips (C205 to C207), and 100 nF from 5 V to ground by each
+  of the three (C203, C204, C208).
+- Places for tuning: a snubber at the switch node (R202, C202, not fitted), a resistor in series with the bootstrap capacitor
+  (R201, 0 Ω), a common-mode choke on the upstream pair (FL1, not fitted) over two 0 Ω links (R203, R204): take the links off
+  before the choke goes on.
+- The 15 mounting holes are plated and joined to ground, with 6.4 mm lands on both sides. With metal standoffs and screws
+  they join the board's ground to a metal box; the shells of the sockets do not touch the lid.
+
+Open: the values of the snubber and of R201, and whether the choke is wanted, are for measurements on a made board; what
+standard and what cable lengths the board is held to is an assumption (`pcbcraft-notes.md`).
 
 What was checked on the layout after these changes:
 
-- PCBCraft's check: 242 nets, no connection open, no clearance, edge, courtyard or hole fault. One break of a rule of our
+- PCBCraft's check: 247 nets, no connection open, no clearance, edge or hole fault. It names FL1 three times, for standing
+  over R203 and R204, which is meant. One break of a rule of our
   own: 1.5 mm of the upstream D+ runs on the back, where the class keeps the USB pairs to the front (two contact rows
   with D+ and D- crosswise cannot be joined on one layer).
 - KiCad 10.0.8's design rule check: nothing unconnected, the board agrees with the schematic, the same one break of the
   layer rule. Warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching
-  node, 3 track pieces of 0.1 mm, one silkscreen overlap. The 8 hole errors of the earlier USB-C footprint are gone.
+  node, 3 track pieces of 0.1 mm, 29 places where silkscreen meets silkscreen or bare copper. Seven parts have no name
+  printed, for want of room: C16, C48, D202, D204, R108, R114, R121. The 8 hole errors of the earlier USB-C footprint are gone.
 - `tools/board/check_kelvin.py`: at all eight shunts each land is fed by a track of 0.6 mm or wider, and nothing
   but the 0.2 mm sense line ends on the amplifier's input pads or along the sense line. (On the layout before the
   corrections it reported 19 faults at five shunts.)

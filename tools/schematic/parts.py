@@ -42,6 +42,14 @@ BUY = {
     ('10u', C6): ['MPN=CL10A106KP8NNNC', 'LCSC=C19702'],         # 10 V: on 5 V and 3.3 V only
     ('10u', C12): ['MPN=CL31A106KBHNNNE', 'LCSC=C13585'],        # 50 V: the converter's input
     ('22u', C12): ['MPN=CL31A226KPHNNNE', 'LCSC=C5672'],         # 10 V: the converter's 5 V output
+    # after the EMC review
+    ('120R 3.5A', 'Inductor_SMD:L_1206_3216Metric'): ['MPN=BLM31PG121SN1L', 'LCSC=C85841'],
+    ('47u', 'Capacitor_SMD:CP_Elec_6.3x5.7'): ['MPN=FZ47UF35V90RV0143', 'LCSC=C5155337'],      # 35 V
+    ('PESD5V0L2UM', 'Package_TO_SOT_SMD:SOT-883'): ['MPN=PESD5V0L2UM,315', 'LCSC=C552559', 'Datasheet=https://assets.nexperia.com/documents/data-sheet/PESD5V0L2UM.pdf'],
+    ('PESD24VS1UL', 'Diode_SMD:D_SOD-882'): ['MPN=PESD24VS1UL,315', 'LCSC=C477994', 'Datasheet=https://assets.nexperia.com/documents/data-sheet/PESD24VS1UL.pdf'],
+    ('0R', R4): ['MPN=0402WGF0000TCE', 'LCSC=C17168'], ('0R', 'hubcraft:R_0402_Link'): ['MPN=0402WGF0000TCE', 'LCSC=C17168'],
+    ('DLW21SN900', 'hubcraft:L_CommonModeChoke_Murata_DLW21S_OverLinks'): ['MPN=DLW21SN900SQ2L', 'LCSC=C97856', 'dnp'],
+    ('2R2', 'Resistor_SMD:R_0603_1608Metric'): ['dnp'], ('1n', C6): ['dnp'],      # snubber: values from the first measurement
     # fitted by hand where they are wanted: plain 2.54 mm pin headers
     ('SWD', 'hubcraft:PinHeader_2x05_P1.27mm_Samtec_FTSH-105-01-DV-K'): ['MPN=FTSH-105-01-L-DV-K', 'LCSC=C5155080', 'Datasheet=https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf'],
     ('UART', HDR3): ['dnp'],
@@ -50,7 +58,7 @@ BUY = {
     ('Logic A', 'hubcraft:Logic_2x04_P2.54mm_Vertical'): ['dnp'],
     ('Logic B', 'hubcraft:Logic_2x04_P2.54mm_Vertical'): ['dnp'],
     ('GND', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5001', 'Manufacturer=Keystone', 'dnp'],    # black loop
-    ('VBUS_PD', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5002', 'Manufacturer=Keystone', 'dnp'],    # white loop
+    ('VIN', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5002', 'Manufacturer=Keystone', 'dnp'],    # white loop
     ('5V_RAW', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5002', 'Manufacturer=Keystone', 'dnp'],    # white loop
     ('+5V', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5003', 'Manufacturer=Keystone', 'dnp'],    # orange loop
     ('+3V3', 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'): ['MPN=5004', 'Manufacturer=Keystone', 'dnp'],    # yellow loop

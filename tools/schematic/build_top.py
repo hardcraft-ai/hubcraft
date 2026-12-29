@@ -28,6 +28,7 @@ for i in range(1, 8):
     m = {'USB_DP': f'P{i}_DP', 'USB_DM': f'P{i}_DM', 'PRTPWR': f'P{i}_PRTPWR', 'OCS_N': f'P{i}_OCS_N', 'EN_CTRL': f'P{i}_EN', 'ISENSE': f'P{i}_ISENSE',
          'VSENSE': f'P{i}_VSENSE', 'DISCH': f'P{i}_DISCH', 'LED_G': f'P{i}_LED_G', 'LED_R': f'P{i}_LED_R', 'UART_TX': f'P{i}_TX', 'UART_RX': f'P{i}_RX', 'IREF': 'IREF'}
     add('port', f'port{i}', m)
+    print(run(['set', T, 'D200', '--ref', f'D{210 + i}', '--sheet', f'port{i}'])[1][-1:])
 rc, out = run(['sheets', T, '--layout', '--size', '101.6,88.9'])
 print('\n'.join(out)[:3000])
 if kept is not None: open(PRO, 'w', encoding='utf-8').write(kept)

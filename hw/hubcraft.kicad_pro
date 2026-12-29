@@ -425,6 +425,14 @@
       },
       {
         "netclass": "USB",
+        "pattern": "/hub/UP_ESD_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/hub/UP_ESD_DM"
+      },
+      {
+        "netclass": "USB",
         "pattern": "/hub/HUB4_DP"
       },
       {
@@ -454,6 +462,10 @@
       {
         "netclass": "Supply 3A",
         "pattern": "/supply/VBUS_PD"
+      },
+      {
+        "netclass": "Supply 3A",
+        "pattern": "/supply/VIN"
       },
       {
         "netclass": "Supply 1.5A",

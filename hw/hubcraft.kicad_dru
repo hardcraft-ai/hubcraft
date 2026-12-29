@@ -25,6 +25,9 @@
 (rule "pcbcraft match within 2.5 in USB: /hub/USB_UP_DP /hub/USB_UP_DM"
 	(condition "A.NetName == '/hub/USB_UP_DP' || A.NetName == '/hub/USB_UP_DM'")
 	(constraint skew (max 2.5000mm)))
+(rule "pcbcraft match within 2.5 in USB: /hub/UP_ESD_DP /hub/UP_ESD_DM"
+	(condition "A.NetName == '/hub/UP_ESD_DP' || A.NetName == '/hub/UP_ESD_DM'")
+	(constraint skew (max 2.5000mm)))
 (rule "pcbcraft match within 2.5 in USB: /hub/HUB4_DP /hub/HUB4_DM"
 	(condition "A.NetName == '/hub/HUB4_DP' || A.NetName == '/hub/HUB4_DM'")
 	(constraint skew (max 2.5000mm)))

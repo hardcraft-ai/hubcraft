@@ -503,6 +503,37 @@ def bead_blm18():
         "Inductor_SMD.3dshapes/L_0603_1608Metric")
 
 
+def link_0402():
+    """A 0 ohm link of 0402 for a pair whose lines stand 0.8 mm apart: lands as long as KiCad's 0402 has them, but 0.5 mm
+    wide, so that 0.3 mm is free between the two lines, and a courtyard no wider than the pitch."""
+    return ['(footprint "R_0402_Link"', "\t(version 20241229)", '\t(generator "hubcraft")', '\t(layer "F.Cu")',
+            '\t(descr "Resistor, 0402, as a link in a pair of lines 0.8 mm apart: lands 0.54 x 0.5 mm, 0.48 mm between them")',
+            '\t(tags "resistor 0402 link jumper")',
+            _text("Reference", "REF**", -1.4, "F.SilkS"), _text("Value", "R_0402_Link", 1.4, "F.Fab"),
+            "\t(attr smd)"] + _rect(0.5, 0.25, "F.Fab", 0.1) + [
+            _line(-0.93, -0.35, 0.93, -0.35, "F.CrtYd", 0.02), _line(0.93, -0.35, 0.93, 0.35, "F.CrtYd", 0.02),
+            _line(0.93, 0.35, -0.93, 0.35, "F.CrtYd", 0.02), _line(-0.93, 0.35, -0.93, -0.35, "F.CrtYd", 0.02),
+            _pad(1, -0.51, 0, 0.54, 0.5), _pad(2, 0.51, 0, 0.54, 0.5),
+            "\t(embedded_fonts no)"] + _model("Resistor_SMD.3dshapes/R_0402_1005Metric") + [")"]
+
+
+def choke_dlw21_over_links():
+    """Murata's DLW21S common-mode choke (0805) in the place of two 0402 links. The electrodes are 0.45 x 0.4 mm at the four
+    corners of a body of 2.0 x 1.2 mm (the maker's datasheet of DLW21SN900SQ2, page 2): 1 and 2 are the ends of one
+    winding, 4 and 3 of the other. The lands here run from inside the links' lands to 0.3 mm beyond the body. No paste,
+    and a courtyard for form's sake only, in the gap between the links: they are what is fitted, on the same spot, and the
+    choke is soldered in their place by hand."""
+    name = "L_CommonModeChoke_Murata_DLW21S_OverLinks"
+    lands = '"F.Cu" "F.Mask"'
+    pads = [_pad(n, sx * 0.925, sy * 0.4, 0.75, 0.4, lands) for n, sx, sy in ((1, -1, -1), (2, 1, -1), (3, 1, 1), (4, -1, 1))]
+    return [f'(footprint "{name}"', "\t(version 20241229)", '\t(generator "hubcraft")', '\t(layer "F.Cu")',
+            '\t(descr "Common-mode choke, 0805, Murata DLW21S, on the lands of two 0402 links 0.8 mm apart; not fitted, '
+            'no paste, a token courtyard")', '\t(tags "common mode choke USB DLW21")',
+            _text("Reference", "REF**", -1.6, "F.SilkS"), _text("Value", name, 1.6, "F.Fab"),
+            "\t(attr smd)"] + _rect(1.0, 0.6, "F.Fab", 0.1) + _rect(0.03, 0.03, "F.CrtYd", 0.01) + pads + \
+        ["\t(embedded_fonts no)"] + _model("Inductor_SMD.3dshapes/L_CommonModeChoke_Coilank_ACM2012") + [")"]
+
+
 def header_ftsh_105_dv_k():
     """Samtec's FTSH-105-01-x-DV-K, a 2 x 5 header at 1.27 mm pitch with a keying shroud, as the maker draws
     its lands (the footprint drawing of the FTSH series, surface mount): ten lands 0.74 mm wide and 2.79 mm
@@ -536,7 +567,7 @@ def header_ftsh_105_dv_k():
 
 FOOTPRINTS = [qfn64_usb2517(), vqfn_hr10_rpa0010a(), sc70_6_dck(), sot23_3_dbz(), sot23_5_dbv(), tssop16_pw(),
               qfn36_usb2514b(), usb_a_shouhan_af180(), usb_c_hro_31_d_15(),
-              shunt_wsl1206(), shunt_wsl2512(), bead_blm18(), header_ftsh_105_dv_k()]
+              shunt_wsl1206(), shunt_wsl2512(), bead_blm18(), link_0402(), choke_dlw21_over_links(), header_ftsh_105_dv_k()]
 
 
 def main():

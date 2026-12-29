@@ -22,6 +22,8 @@
         "/port?/CONN_DM",
         "/hub/USB_UP_DP",
         "/hub/USB_UP_DM",
+        "/hub/UP_ESD_DP",
+        "/hub/UP_ESD_DM",
         "/hub/HUB4_DP",
         "/hub/HUB4_DM",
         "Net-(J2-D+-PadA6)",
@@ -61,6 +63,10 @@
           "/hub/USB_UP_DM"
         ],
         [
+          "/hub/UP_ESD_DP",
+          "/hub/UP_ESD_DM"
+        ],
+        [
           "/hub/HUB4_DP",
           "/hub/HUB4_DM"
         ]
@@ -94,7 +100,8 @@
       "via_diameter": 0.8,
       "via_drill": 0.4,
       "nets": [
-        "/supply/VBUS_PD"
+        "/supply/VBUS_PD",
+        "/supply/VIN"
       ],
       "why": "The PD input: 28 W in is 1.9 A at the 15 V asked for and 3.1 A if the source only gives 9 V. 1.37 mm would be 10 K at 3 A; 1.2 mm on a short run."
     },

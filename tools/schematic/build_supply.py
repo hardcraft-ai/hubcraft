@@ -32,12 +32,15 @@ s.add('hubcraft:TPS56637', 'U2', 236.22, 71.12, 'TPS56637', 'hubcraft:VQFN-HR-10
       fields=['MPN=TPS56637RPAR', 'LCSC=C841386', 'Datasheet=https://www.ti.com/lit/ds/symlink/tps56637.pdf'])
 pp = [s.pin_port('U1', 10, 'PD_PG', 'output'), s.pin_port('U1', 2, 'PD_SCL', 'input'), s.pin_port('U1', 3, 'PD_SDA', 'bidirectional'),
       s.pin_port('U2', 4, 'BUCK_PG', 'output')]
-s.hier('VIN_SENSE', 'output', 165.1, 74.93, 0)
+s.hier('VIN_SENSE', 'output', 175.26, 74.93, 0)
 s.hier('IREF', 'passive', 365.76, 93.98, 0); s.hier('ISENSE_RAIL', 'output', 386.08, 104.14, 0)
 s.hier('VBUS_UP', 'input', 38.1, 165.1, 180); s.hier('FB_FAULT', 'output', 132.08, 182.88, 0); s.hier('FB_EN', 'bidirectional', 43.18, 226.06, 180)
 s.flush()
 for pin, name in pp: s.K(pin, net=name)
-s.K('J1.A4', 'U2.8', how='wires', via=[(66.04, 68.58), (66.04, 63.5)]); s.K('U1.8', 'J1.A4', how='wires', via=[(101.6, 63.5)]); s.K('U1.1', 'J1.A4', how='wires', via=[(104.14, 63.5)])
+# The converter's input stands behind a ferrite bead: VBUS_PD on the socket's side, VIN on the converter's.
+# Parts added after the EMC review have numbers from 200 on, so that no other part of the design is renumbered.
+s.add('Device:FerriteBead', 'FB3', 154.94, 63.5, '120R 3.5A', 'Inductor_SMD:L_1206_3216Metric', rot=90)
+s.K('FB3.2', 'U2.8', how='wires'); s.K('J1.A4', 'FB3.1', how='wires', via=[(66.04, 68.58), (66.04, 63.5)]); s.K('U1.8', 'J1.A4', how='wires', via=[(101.6, 63.5)]); s.K('U1.1', 'J1.A4', how='wires', via=[(104.14, 63.5)])
 s.K('J1.A5', 'U1.7', how='wires'); s.K('J1.B5', 'U1.6', how='wires')
 s.K('J1.A7', 'U1.5', how='wires'); s.K('J1.B7', 'J1.A7', how='wires')
 s.K('J1.A6', 'U1.4', how='wires', via=[(73.66, 86.36), (73.66, 83.82)]); s.K('J1.B6', 'J1.A6', how='wires')
@@ -48,15 +51,16 @@ hangcaps([(134.62, '1u', C6)], 63.5)
 s.add('Device:D_Zener', 'D1', 144.78, 67.31, 'SMAJ24A', 'Diode_SMD:D_SMA', rot=270)
 print('D1', [(p['number'], p['name'], p['x'], p['y']) for p in s.pins('D1')])
 s.hang(['D1']); s.K('D1.2', net='GND')
-ra = Rn(); s.add('Device:R', ra, 154.94, 67.31, '100k', R); rb = Rn(); s.add('Device:R', rb, 154.94, 77.47, '15k', R); s.hang([ra, rb])
-s.K(ra + '.2', rb + '.1', how='wires'); s.K(rb + '.2', net='GND'); s.K(ra + '.2', net='VIN_SENSE', via=[(154.94, 74.93), (165.1, 74.93)])
+ra = Rn(); s.add('Device:R', ra, 167.64, 67.31, '100k', R); rb = Rn(); s.add('Device:R', rb, 167.64, 77.47, '15k', R); s.hang([ra, rb])
+s.K(ra + '.2', rb + '.1', how='wires'); s.K(rb + '.2', net='GND'); s.K(ra + '.2', net='VIN_SENSE', via=[(167.64, 74.93), (175.26, 74.93)])
 flag(124.46, 58.42, 'U1.1', (124.46, 63.5))
-s.K('U2.8', net='VBUS_PD')
+s.K('FB3.1', net='VBUS_PD'); s.K('U2.8', net='VIN'); flag(213.36, 58.42, 'U2.8', (213.36, 63.5))
 pull('56k', 127, 106.68, 'CFG1', 'GND'); pull('100k', 147.32, 106.68, '+3V3', 'PD_PG')
 pull('5k1', 66.04, 121.92, 'PD_CC1', 'GND', dnp=True); pull('5k1', 81.28, 121.92, 'PD_CC2', 'GND', dnp=True)
 
 # ---------------- 5 V converter
 hangcaps([(182.88, '100n', C6), (190.5, '10u', C12), (198.12, '10u', C12)], 63.5)
+s.add('Device:C_Polarized', 'C201', 205.74, 67.31, '47u', 'Capacitor_SMD:CP_Elec_6.3x5.7'); s.hang(['C201']); s.K('C201.2', net='GND')   # its own resistance damps the bead and the ceramic capacitors
 s.K('U2.1', net='BUCK_EN', how='labels'); s.K('U2.10', net='BUCK_MODE', how='labels'); s.K('U2.2', net='BUCK_FB', how='labels')
 s.nc('U2.5'); s.K('U2.3', 'U2.9', net='GND')
 s.add('Device:L', 'L1', 269.24, 66.04, '3u3', 'Inductor_SMD:L_Changjiang_FXL0630', rot=90,
@@ -64,7 +68,11 @@ s.add('Device:L', 'L1', 269.24, 66.04, '3u3', 'Inductor_SMD:L_Changjiang_FXL0630
 s.add('Device:R', 'RS1', 345.44, 66.04, '0R01', 'hubcraft:R_Shunt_Vishay_WSL2512', rot=90)
 s.K('U2.6', 'L1.1', how='wires'); s.K('L1.2', 'RS1.1', how='wires')
 cb = Cn(); s.add('Device:C', cb, 256.54, 55.88, '100n', C6, rot=90)
-s.K('U2.7', cb + '.1', how='wires'); s.K(cb + '.2', 'U2.6', how='wires', via=[(260.35, 66.04)])
+s.add('Device:R', 'R201', 251.46, 48.26, '0R', R)      # slows the switch when more than 0 ohm
+s.K('U2.7', net='BOOT', how='labels'); s.K('R201.1', net='BOOT', how='labels'); s.K('R201.2', cb + '.1', how='wires')
+s.add('Device:R', 'R202', 302.26, 205.74, '2R2', 'Resistor_SMD:R_0603_1608Metric'); s.add('Device:C', 'C202', 302.26, 215.9, '1n', C6)   # snubber, not fitted
+s.K('R202.1', net='BUCK_SW', how='labels'); s.K('R202.2', 'C202.1', how='wires'); s.K('C202.2', net='GND')
+s.K(cb + '.2', 'U2.6', how='wires', via=[(260.35, 66.04)])
 hangcaps([(281.94, '22u', C12), (289.56, '22u', C12), (297.18, '22u', C12)], 66.04)
 rt = Rn(); s.add('Device:R', rt, 307.34, 69.85, '75k', R); rbb = Rn(); s.add('Device:R', rbb, 307.34, 80.01, '10k', R); s.hang([rt, rbb])
 s.K(rt + '.2', rbb + '.1', how='wires'); s.K(rbb + '.2', net='GND'); s.K(rt + '.2', net='BUCK_FB', via=[(307.34, 77.47), (312.42, 77.47)])
@@ -83,7 +91,7 @@ hangcaps([(370.84, '10n', C)], 104.14)
 s.cmd('tidy', show=False)
 s.K('U4.6', 'R90.1', how='wires', via=[(345.44, 104.14)])
 s.K('U4.1', net='IREF', via=[(355.6, 88.9), (355.6, 93.98), (365.76, 93.98)]); s.K('U4.2', net='GND')
-pull('147k', 198.12, 111.76, 'VBUS_PD', 'BUCK_EN'); pull('24k9', 218.44, 111.76, 'BUCK_EN', 'GND')
+pull('147k', 198.12, 111.76, 'VIN', 'BUCK_EN'); pull('24k9', 218.44, 111.76, 'BUCK_EN', 'GND')
 pull('10k', 238.76, 111.76, 'BUCK_MODE', 'GND', dnp=True); pull('100k', 259.08, 111.76, '+3V3', 'BUCK_PG')
 
 # ---------------- fallback from the upstream socket
@@ -122,15 +130,23 @@ n['f'] += 1; s.add('power:PWR_FLAG', '#FLG09', 160.02, 233.68); s.K('#FLG09.1', 
 s.cmd('text', 'Test loops, not fitted: one on each rail, four on ground', '--at', '40.64,231.14', '--size', '2', show=False)
 LOOP = 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'
 # The value is the net, so that a list of the points reads as what they measure; the loop's colour is its part
-# number in parts.py: white on the 15 V input and on 5 V before the shunt, orange on 5 V, yellow on 3.3 V, black on ground.
-LOOPS = ['VBUS_PD', '5V_RAW', '+5V', '+3V3'] + ['GND'] * 4
+# number in parts.py: white on the converter's 15 V input and on 5 V before the shunt, orange on 5 V, yellow on 3.3 V, black on ground.
+LOOPS = ['VIN', '5V_RAW', '+5V', '+3V3'] + ['GND'] * 4
 for i, net in enumerate(LOOPS):
     s.add('Connector:TestPoint', f'TP{i + 1}', 50.8 + 30.48 * i, 251.46, net, LOOP)
     s.K(f'TP{i + 1}.1', net=net, how=lab(net))
 
-# The board's mounting holes, four at the corners and one or two at every USB socket: drawn here, since they belong to
-# no circuit.
-s.cmd('text', 'Mounting holes, M3', '--at', '330.2,236.22', '--size', '2', show=False)
+# The board's mounting holes, four at the corners and one or two at every USB socket: plated and on ground, so that the
+# screws join the board's ground to the metal box beside every cable.
+s.cmd('text', 'Protection at the power socket: the CC lines stand 24 V,\\nas the sink chip does, since VBUS is beside them in the plug', '--at', '195.58,200.66', '--size', '1.6', show=False)
+for ref, x, net in (('D201', 200.66, 'PD_CC1'), ('D206', 220.98, 'PD_CC2')):
+    s.add('Device:D_Zener', ref, x, 213.36, 'PESD24VS1UL', 'Diode_SMD:D_SOD-882', rot=270)
+    s.K(ref + '.1', net=net, how='labels'); s.K(ref + '.2', net='GND')
+s.K('J1.A6', net='PD_DP'); s.K('J1.A7', net='PD_DM')
+s.add('Device:D_Zener_Dual_CommonAnode_KKA', 'D202', 259.08, 210.82, 'PESD5V0L2UM', 'Package_TO_SOT_SMD:SOT-883')
+s.K('D202.1', net='PD_DP', how='labels'); s.K('D202.2', net='PD_DM', how='labels'); s.K('D202.3', net='GND')
+s.cmd('text', 'Mounting holes, M3, on ground', '--at', '330.2,186.69', '--size', '2', show=False)
 for i in range(15):
-    s.add('Mechanical:MountingHole', f'H{i + 1}', 335.28 + 12.7 * (i % 5), 248.92 + 10.16 * (i // 5), 'M3', 'MountingHole:MountingHole_3.2mm_M3')
+    s.add('Mechanical:MountingHole_Pad', f'H{i + 1}', 335.28 + 12.7 * (i % 5), 195.58 + 12.7 * (i // 5), 'M3', 'MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom')
+    s.K(f'H{i + 1}.1', net='GND')
 s.finish()

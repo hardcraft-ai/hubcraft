@@ -96,7 +96,7 @@ s.K('J1.10', net='NRST', how='labels'); s.K('J1.4', net='SWCLK', how='labels'); 
 s.nc('J1.6', 'J1.8', 'J1.7'); s.K('J1.1', net='+3V3'); s.K('J1.3', 'J1.9', net='GND')
 s.add('Switch:SW_Push', 'SW1', 55.88, 152.4, 'RESET', 'Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A')
 s.K('SW1.2', net='NRST', how='labels'); s.K('SW1.1', net='GND'); cap('100n', 86.36, 156.21, 'NRST')
-s.add('Connector:Conn_01x03_Pin', 'J2', 96.52, 187.96, 'CONSOLE', 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', mirror='y')
+s.add('Connector:Conn_01x03_Pin', 'J2', 109.22, 187.96, 'CONSOLE', 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', mirror='y')
 r1 = Rn(); s.add('Device:R', r1, 55.88, 185.42, '330R', R, rot=90); r2 = Rn(); s.add('Device:R', r2, 83.82, 187.96, '330R', R, rot=90)
 s.K(r1 + '.1', net='CONSOLE_TX', how='labels'); s.K(r1 + '.2', 'J2.1', how='wires')
 s.K(r2 + '.1', net='CONSOLE_RX', how='labels'); s.K(r2 + '.2', 'J2.2', how='wires'); s.K('J2.3', net='GND')
@@ -114,4 +114,12 @@ for ref, val, x, nets, first in LOGIC:
           fields=[f'CH{7 - 2 * i}={first + i}' for i in range(4)] + [f'SALEAE=SALEAE D{first}-D{first + 3}'])
     for i, net in enumerate(nets): s.K(f'{ref}.{7 - 2 * i}', net=net, how='labels')
     s.K(*[f'{ref}.{p}' for p in (2, 4, 6, 8)], net='GND')
+# Parts added after the EMC review have numbers from 200 on, so that no other part of the design is renumbered.
+s.K('J2.1', net='CONSOLE_TX_H'); s.K('J2.2', net='CONSOLE_RX_H')
+for ref, x, y, a, b in (('D204', 121.92, 210.82, 'CONSOLE_RX_H', 'CONSOLE_TX_H'), ('D205', 116.84, 114.3, 'SWDIO', 'SWCLK')):
+    s.add('Device:D_Zener_Dual_CommonAnode_KKA', ref, x, y, 'PESD5V0L2UM', 'Package_TO_SOT_SMD:SOT-883')
+    s.K(ref + '.1', net=a, how='labels'); s.K(ref + '.2', net=b, how='labels'); s.K(ref + '.3', net='GND')
+def cap2(ref, val, x, y, top):
+    s.add('Device:C', ref, x, y, val, C); s.K(ref + '.1', net=top, how=lab(top)); s.K(ref + '.2', net='GND')
+cap2('C207', '100n', 106.68, 156.21, 'NRST'); cap2('C208', '100n', 241.3, 46.99, '+5V')
 s.finish()

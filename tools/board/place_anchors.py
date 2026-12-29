@@ -118,13 +118,12 @@ FIXED = {
 # Strips of the front kept free of parts, for the USB pairs. Tracks may run there; the placer keeps footprints out.
 KEEP = {
     # The pairs keep five track widths from each other (see usb_pairs.py), which is what makes these strips so wide.
-    'usb-bus':     (21.0, 41.0, 107.5, 51.2),    # ports 1 to 5 side by side, along the heads of the port columns
+    'usb-bus':     (21.0, 41.0, 107.5, 50.75),   # ports 1 to 5 side by side, along the heads of the port columns
     'usb-funnel':  (98.2, 21.4, 107.9, 41.0),    # from the seven-port hub's left side down to the bus,
     'usb-fan':     (101.6, 17.55, 107.9, 21.4),   # its upper end, right of C32
     'usb-fan-p1':  (98.2, 17.0, 101.6, 19.1),    # and port 1 passing over C32
-    'usb-up':      (111.2, 14.0, 112.8, 17.0),   # upstream: straight back from the hub chip to its socket
-    'usb-top':     (111.2, 13.7, 131.0, 14.6),   # to the four-port hub, to the right,
-    'usb-top-p6':  (111.2, 15.75, 122.0, 17.0),  # and to port 6; C34 and C35 stand between the two
+    'usb-top':     (113.1, 13.7, 131.0, 14.6),   # to the four-port hub, to the right,
+    'usb-top-p6':  (113.1, 15.75, 122.0, 17.0),  # and to port 6; C34 and C35 stand between the two
     'usb-hub4':    (130.0, 12.2, 138.2, 13.5),   # over the four-port hub's crystal
     'usb-hub4-in': (136.0, 13.5, 137.6, 18.1),   # and down into its pins
     'usb-p6':      (121.9, 17.0, 124.7, 51.5),   # port 6 down between the two hub chips

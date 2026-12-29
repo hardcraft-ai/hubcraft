@@ -11,7 +11,8 @@ Run it last, on the routed board, and fill the zones after it.
   pairs' width and nearly three times their height over the plane, so that it does not change their impedance.
 - The pours do not join the pads: each keeps its own track and via to the plane. A piece of pour that only a pad
   would hold, with no via to the plane, is an antenna, and is so left out by the filler.
-- No pour within 3.2 mm of a mounting hole's middle: no copper lies under a screw head.
+- The mounting holes are plated and on ground, with a bare land of 6.4 mm on both sides for the screw's head and the
+  spacer: the pours join these lands all round.
 - A ground via every 2.5 mm along the edge, 1 mm in from it or a little more, and one in every 7.5 mm square of the
   board that has room for it. A place where the via would stand too near other copper on any layer is left out.
 
@@ -25,7 +26,6 @@ import pcbnew
 
 X0, Y0, W, H = 70.0, 60.0, 158.0, 92.0
 FRONT, BACK = 0.6, 0.3                   # how far the pours keep from other copper
-HEAD = 3.2                               # radius kept free round a mounting hole
 VIA, DRILL, NEAR = 0.6, 0.3, 0.2
 EDGE, GRID = 2.5, 7.5
 PAIRS = 0.8                              # a via keeps this far from the USB pairs
@@ -47,7 +47,6 @@ def main(path):
         pcbnew.SaveBoard(path, b)
         os.execv(sys.executable, [sys.executable] + sys.argv)
 
-    holes = [f.GetPosition() for f in b.GetFootprints() if f.GetReference()[0] == 'H' and f.GetReference()[1:].isdigit()]
     layers = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.B_Cu]
     other = []                                        # (layers' shapes, gap) of what a via must keep from
     for t in b.GetTracks():
@@ -62,7 +61,6 @@ def main(path):
         if p.GetDrillSize().x: other.append((p.GetEffectiveHoleShape(), 0.4))
 
     def free(x, y):
-        if any(math.hypot(h.x - at(x, y).x, h.y - at(x, y).y) < MM(HEAD + VIA / 2) for h in holes): return False
         c = pcbnew.SHAPE_CIRCLE(at(x, y), MM(VIA / 2))
         return not any(s.Collide(c, MM(g)) for s, g in other)
 
@@ -105,16 +103,6 @@ def main(path):
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         for x, y in ((0.5, 0.5), (W - 0.5, 0.5), (W - 0.5, H - 0.5), (0.5, H - 0.5)): z.AppendCorner(at(x, y), -1)
         b.Add(z)
-        for i, h in enumerate(holes):
-            k = pcbnew.ZONE(b)
-            k.SetIsRuleArea(True); k.SetLayer(layer); k.SetZoneName(f'head {i + 1} {"front" if layer == pcbnew.F_Cu else "back"}')
-            k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowTracks(False); k.SetDoNotAllowVias(False); k.SetDoNotAllowPads(False)
-            k.SetDoNotAllowFootprints(False)
-            r = MM(HEAD) / math.cos(math.pi / 16)
-            for s in range(16):
-                a = math.pi * (s + 0.5) / 8
-                k.AppendCorner(pcbnew.VECTOR2I(round(h.x + r * math.cos(a)), round(h.y + r * math.sin(a))), -1)
-            b.Add(k)
     # a piece of pour held only by a pad's track gets a via of its own where there is room for one
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     down = [t.GetPosition() for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == 'GND']

@@ -104,6 +104,10 @@ The numbers are in the schematic's fields (maker's number, the assembly service'
 | Port protection | ST USBLC6-2SC6 | In the data pair of every socket, and of the upstream socket. |
 | Small transistors | 2N7002 | Discharge of a port that is off (33 mA) and the signal that the charger is there. Its datasheet guarantees the on resistance at 5 V on the gate and above; at 3.3 V only a typical curve (2 to 2.5 Ω). To be checked on the board. |
 | Diode at the charger input | Littelfuse SMAJ24A | Stands off 24 V; the converter behind it is rated 32 V absolute. |
+| Filter at the charger input | Murata BLM31PG121SN1L, 120 Ω at 100 MHz, 3.5 A; 47 µF 35 V aluminium electrolytic | The electrolytic damps the bead with the ceramic capacitors. 47 µF and not 100 µF, so that less than 100 µF stands behind the power socket. Not simulated. |
+| Diodes at the power socket's CC contacts | Nexperia PESD24VS1UL | 24 V, as the 15 V contact stands beside them in the socket. |
+| Diodes at the headers, console, SWD and other USB-C lines | Nexperia PESD5V0L2UM | Two lines in one 1.0 x 0.6 mm package. |
+| Choke on the upstream pair | Murata DLW21SN900SQ2L, not fitted | Stands over two 0 Ω links; fitted only if measurements ask for it. |
 | Bead for the hub chips' analog supply | Murata BLM18KG601SN1D, 600 Ω, 1.3 A | A 200 mA bead was the first choice; the larger hub chip's analog supply may draw about 0.4 A. |
 | Inductor of the 3.3 V converter | Sunlord MWSA0402S-2R2MT, 2.2 µH | |
 | Lights | 0603, green and red at each port through 1 kΩ, blue for status through 330 Ω | About 1 mA each. The red one's brightness is given at 20 mA only: how it looks at 1 mA is seen on the board. The blue one needs up to 3.1 V of the 3.3 V, hence its smaller resistor. |

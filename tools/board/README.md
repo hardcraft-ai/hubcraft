@@ -14,7 +14,8 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 | `check_kelvin.py` | A check, not a step: at every shunt, that each land is fed by a wide track and that nothing but the thin sense line ends on the amplifier's input pads or along the sense line. Exit code 1 if it finds such a place. Run with KiCad's Python: `check_kelvin.py hw/hubcraft.kicad_pcb`. |
 | `crystal_copper.py` | The seven-port hub's crystal with its parts and its two nets, on the front without a via, and the two analog supply capacitors between the upper USB pairs. Locked. Run with KiCad's Python, after the placer. |
 | `mcu_usb_copper.py` | The controller's own USB lines as a pair, with the crossing its pins ask for made at the vias. Locked. Run with KiCad's Python, before the router. |
-| `ground_pour.py` | Ground on the two outer layers, kept clear of the USB pairs and the screw heads, and the ground vias along the edge and over the board. Run with KiCad's Python, on the routed board; fill the zones after it. |
+| `emc_parts.py` | The parts that came after the EMC review: the input filter, the protection diodes, the reset and 5 V capacitors, the snubber and bootstrap resistor, the 0 Ω links and the choke over them, each with its own copper. Locked. Run with KiCad's Python, after `socket_copper.py`. |
+| `ground_pour.py` | Ground on the two outer layers, joined to the mounting holes and kept clear of the USB pairs, and the ground vias along the edge and over the board. Run with KiCad's Python, on the routed board; fill the zones after it. |
 | `check_pair_spacing.py` | A check, not a step: that the high-speed USB pairs keep five track widths (1.34 mm) from each other everywhere but at the hub chips' pins, and how long they are nearer there. Exit code 1 if not. Run with KiCad's Python. |
 | `supply_copper.py` | The copper of the 5 V converter that is not left to the router: the 2.5 mm track from the coil over the output capacitors to the rail shunt, the input loop over the input capacitors, vias to the planes where the current is high, the three small nets at the converter chip (its pads are too fine for the router's grid), and a loop that joins two supply pins of the controller. Locked. Run with KiCad's Python, after `sense_lines.py`. |
 | `socket_copper.py` | The copper at the two upright USB-C sockets: supply across the two contact rows, the upstream pair to its protection array, and the 15 V past the sockets. Locked. Run with KiCad's Python, after `supply_copper.py`. |
@@ -22,7 +23,8 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 The order: board from the schematic (six layers, the fab's 1.6 mm build-up with 0.21 mm between the outer layers
 and the planes next to them), `place_anchors.py`, the planes (ground on the first inner layer and 5 V on the last:
 after the outline is there, so that they cover the whole board), `groups.sh`, the classes, the placer for the parts
-that are not anchored, `usb_pairs.py`, `sense_lines.py`, `supply_copper.py`, `socket_copper.py`, `crystal_copper.py`, `mcu_usb_copper.py`, then the router for the rest, and last
+that are not anchored, `usb_pairs.py`, `sense_lines.py`, `supply_copper.py`, `socket_copper.py`,
+`emc_parts.py`, `crystal_copper.py`, `mcu_usb_copper.py`, then the router for the rest, and last
 `ground_pour.py` with the zones filled after it.
 
 The board in `hw/` was made in that order, with these steps by hand after the router: one net at the four-port hub

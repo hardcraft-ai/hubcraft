@@ -34,7 +34,7 @@ A('Device:R', 'R11', 53.34, Yr, '1k', R, rot=90)
 A('Device:LED', 'D2', 66.04, Yr, 'red', 'LED_SMD:LED_0603_1608Metric', rot=180)
 A('Device:R', 'R12', 127, Yu - 2.54, '330R', R, rot=90)
 A('Device:R', 'R13', 142.24, Yu, '330R', R, rot=90)
-A('Connector:Conn_01x03_Pin', 'J2', 160.02, Yu, 'UART', 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', mirror='y')
+A('Connector:Conn_01x03_Pin', 'J2', 170.18, Yu, 'UART', 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', mirror='y')
 print('added', round(time.time() - t0), 's')
 
 
@@ -116,6 +116,10 @@ K('R13.1', net='UART_RX'); K('R13.2', 'J2.2', how='wires')
 for p in ['C1.2', 'U1.2', 'R2.2', 'R3.2', 'C2.2', 'C5.2', 'C3.2', 'R7.2', 'Q1.2', 'R9.2', 'C4.2', 'U3.2', 'D1.1', 'D2.1', 'J2.3']:
     K(p, net='GND')
 K('J1.4', 'J1.SH', net='GND')
+# protection of the debug header's two lines; the number is given anew on every sheet by build_top.py
+A('Device:D_Zener_Dual_CommonAnode_KKA', 'D200', 215.9, Yu, 'PESD5V0L2UM', 'Package_TO_SOT_SMD:SOT-883')
+K('J2.1', net='UART_TX_H'); K('J2.2', net='UART_RX_H')
+K('D200.1', net='UART_TX_H', how='labels'); K('D200.2', net='UART_RX_H', how='labels'); K('D200.3', net='GND')
 # names for the nets a board's net classes go by: the switched supply before and behind the shunt, the pair at the socket
 K('U1.6', net='VBUS_SW'); K('J1.1', net='VBUS_OUT'); K('J1.3', net='CONN_DP'); K('J1.2', net='CONN_DM')
 print(run(['tidy', F])[1][-6:])
