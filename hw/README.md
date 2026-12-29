@@ -50,7 +50,14 @@ which is five track widths, the "5W rule" of TI's layout guides for high-speed i
 The board became 4 mm deeper for it. At the hub chips' pins, 0.5 mm apart, the pairs start 0.23 to 0.73 mm from each
 other and reach the full distance within 12 mm of the chip.
 
-What was checked on the layout with the upright sockets and the wider spacing:
+On 29 December 2026 the board was gone through for the design conditions that make it likely to pass EMC tests. Nothing was
+simulated or measured. Mended on the board: two slow lines that ran beside or between USB pairs, the crystal nets of the
+seven-port hub (now on the front without vias), the controller's USB laid as a pair, two bypass capacitors brought nearer,
+ground poured on both outer layers with vias along the edge. Still open, as they need parts or a decision: how the
+board's ground meets a metal box, an input filter, reset capacitors at the pins, ESD diodes on the lines that have none,
+places for a snubber and a common-mode choke, 5 V bypass capacitors by the chips. They stand in `pcbcraft-notes.md`.
+
+What was checked on the layout after these changes:
 
 - PCBCraft's check: 242 nets, no connection open, no clearance, edge, courtyard or hole fault. One break of a rule of our
   own: 1.5 mm of the upstream D+ runs on the back, where the class keeps the USB pairs to the front (two contact rows

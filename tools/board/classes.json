@@ -76,7 +76,7 @@
         "/MCU_USB_DP",
         "/MCU_USB_DM"
       ],
-      "why": "The controller's own USB is full speed (12 Mbit/s): the pair's width for tidiness, any layer."
+      "why": "The controller's own USB is full speed (12 Mbit/s): the pair's width for tidiness, any layer. Laid by mcu_usb_copper.py."
     },
     {
       "name": "Supply 5A",
