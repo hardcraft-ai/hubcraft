@@ -41,8 +41,8 @@ decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
 **28 December 2026:** the nine USB sockets were exchanged for upright ones, all 13.7 mm high: USB-A Shou Han
 AF 180 ZJB13.7 (LCSC C456015), USB-C HRO TYPE-C-31-D-15F (C22464486; Hong Cheng HC-TYPE-C-16P-LT01C, C48887160, is drawn
 with the same lands). Eleven M3 mounting holes were added to the four at the corners: one in front of each USB-A
-socket and one on each side of the USB-C sockets, as the upright sockets take a plug's force straight onto the board. The datasheet in `docs/`, the picture above, the price below and the reviews of 23 December are of
-the board before that. No 3D model is named in the two footprints: the makers' models are not ours to publish.
+socket and one on each side of the USB-C sockets, as the upright sockets take a plug's force straight onto the board. The
+price below and the reviews of 23 December are of the board before that. No 3D model is named in the two footprints: the makers' models are not ours to publish.
 
 The same day the USB pairs were moved apart: from 0.51 mm to at least 1.34 mm between neighbouring pairs, edge to edge,
 which is five track widths, the "5W rule" of TI's layout guides for high-speed interfaces

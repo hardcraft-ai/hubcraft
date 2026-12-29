@@ -63,7 +63,7 @@ rect(0, 0, W, H, PAPER, INK, 1.4, 2)
 holes = sorted((at(f) for r, f in parts.items() if r.startswith('H') and r[1:].isdigit()))
 for x, y in holes:
     out.append(f'<circle cx="{MX + x * S:.1f}" cy="{MY + y * S:.1f}" r="{1.6 * S:.1f}" fill="{PAPER}" stroke="{INK}" stroke-width="0.9"/>')
-    out.append(f'<circle cx="{MX + x * S:.1f}" cy="{MY + y * S:.1f}" r="{3.0 * S:.1f}" fill="none" stroke="{DIM}" stroke-width="0.5" stroke-dasharray="2 2"/>')
+    out.append(f'<circle cx="{MX + x * S:.1f}" cy="{MY + y * S:.1f}" r="{3.2 * S:.1f}" fill="none" stroke="{DIM}" stroke-width="0.5" stroke-dasharray="2 2"/>')
 
 # chips, by value
 for ref, f in sorted(parts.items()):
@@ -124,7 +124,7 @@ for ref, f in sorted(parts.items()):
     if ref.startswith('TP'):
         x, y = at(f)
         out.append(f'<circle cx="{MX + x * S:.1f}" cy="{MY + y * S:.1f}" r="4.4" fill="{PAPER}" stroke="{RUST}" stroke-width="0.9" stroke-dasharray="3 2"/>')
-        text(x, y, ref, 8.5, RUST, 'start', dx=6.5, dy=3)
+        text(x, y, ref, 8.5, RUST, 'middle', dy=-7) if ref == 'TP7' else text(x, y, ref, 8.5, RUST, 'start', dx=6.5, dy=3)
 
 # dimensions
 ax, ay = MX, MY

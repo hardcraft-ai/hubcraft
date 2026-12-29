@@ -65,7 +65,7 @@
 
 <!-- ───────────────────────────── 1 ───────────────────────────── -->
 <section class="page">
-  <div class="top"><span class="mark"><i></i>HARDCRAFT</span><span>DATASHEET · ISSUE 0.2 · 23 DECEMBER 2026</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+  <div class="top"><span class="mark"><i></i>HARDCRAFT</span><span>DATASHEET · ISSUE 0.3 · 29 DECEMBER 2026</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
 
   <h1>HubCraft</h1>
   <p class="sub">A seven-port USB 2.0 hub for the test bench, with a power switch and a current meter in every port.</p>
@@ -77,8 +77,8 @@
 
   <div class="hero">
     <figure class="photo">
-      <img src="../img/board-rev-a.png" alt="The board of revision A: seven USB-A sockets along the front edge, two USB-C sockets at the rear, the controller and the two hub chips between them">
-      <figcaption>The board of revision A as it is laid out: a drawing made from the design files, not a photograph.</figcaption>
+      <img src="../img/board-rev-a-3d.png" alt="The board of revision A: seven upright USB-A sockets along the front, two upright USB-C sockets at the rear, the controller and the two hub chips between them">
+      <figcaption>The board of revision A as it is laid out: rendered from the design files, not a photograph. The pin headers are drawn, though they are not fitted; the test loops are not drawn.</figcaption>
     </figure>
     <div class="keys">
       <div><b>7 ports</b><span>each switched and measured</span></div>
@@ -86,7 +86,7 @@
       <div><b>0.4 mA</b><span>step of the port current meter</span></div>
       <div><b>1 kHz</b><span>current profile, planned</span></div>
       <div><b>5 A</b><span>5 V rail from a USB-C charger</span></div>
-      <div><b>158 × 88 mm</b><span>one six-layer board</span></div>
+      <div><b>158 × 92 mm</b><span>one six-layer board</span></div>
     </div>
   </div>
 
@@ -119,11 +119,11 @@
           TestCraft test suites.</li>
       </ul>
       <p class="small">The measuring, the commands and the test keywords are the firmware's and the host library's work.
-        Neither has been started: the last page says what exists.</p>
+        Neither has been started: page 6 says what exists.</p>
     </div>
   </div>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 1 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 1 / 7</span></div>
 </section>
 
 <!-- ───────────────────────────── 2 ───────────────────────────── -->
@@ -187,7 +187,7 @@
         <rect x="8" y="254" width="118" height="46" rx="4" fill="#e3f1e8" stroke="#176f41" stroke-width="1.3"/>
         <text x="67" y="274" text-anchor="middle" font-weight="700" fill="#176f41">USB-C power</text><text x="67" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">J1 · power only</text>
         <rect x="176" y="254" width="130" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
-        <text x="241" y="274" text-anchor="middle" font-weight="600">PD sink + converter</text><text x="241" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">asks 15 V · gives 5 V, 5 A</text>
+        <text x="241" y="274" text-anchor="middle" font-weight="600">PD sink + converter</text><text x="241" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">15 V, filtered · gives 5 V, 5 A</text>
         <rect x="356" y="254" width="130" height="46" rx="4" fill="#fff" stroke="#2a241b"/>
         <text x="421" y="274" text-anchor="middle" font-weight="600">Rail shunt + amplifier</text><text x="421" y="289" text-anchor="middle" font-size="9.5" fill="#6a6050">0.01 Ω · total current</text>
         <rect x="8" y="150" width="118" height="42" rx="4" fill="#fff" stroke="#2a241b"/>
@@ -232,7 +232,7 @@
         about 0.1 V so that a current of zero is inside the converter's range; the controller measures that level too,
         and reads each port's zero while the port is off.</p>
       <h3>The supply</h3>
-      <p>A charger on the power socket is asked for 15 V, and a converter makes the 5 V rail from it. Without a charger
+      <p>A charger on the power socket is asked for 15 V, and behind an input filter a converter makes the 5 V rail from it. Without a charger
         the rail comes from the upstream cable through a current-limited switch, and the budget is small. The controller
         and the hub chips run from a 3.3 V converter of their own.</p>
     </div>
@@ -295,7 +295,7 @@
     <figcaption>The supply side of one port. The data pair runs from the hub chip to the socket through a protection array at the socket.</figcaption>
   </figure>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 2 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 2 / 7</span></div>
 </section>
 
 <!-- ───────────────────────────── 3 ───────────────────────────── -->
@@ -316,8 +316,8 @@
     <tr><td>Upstream</td><td class="v">USB-C socket, device port</td><td><span class="src calc">CALC</span> 5.1 kΩ pull-downs on both CC pins.</td></tr>
     <tr><td>Downstream</td><td class="v">7 × USB-A, numbered 1 to 7</td><td><span class="src layout">LAYOUT</span> Left to right, seen from the front edge.</td></tr>
     <tr><td>Hubs between host and device</td><td class="v">1 for ports 1 to 6, 2 for port 7</td><td><span class="src calc">CALC</span> The controller is also behind 2.</td></tr>
-    <tr><td>Data pairs on the board</td><td class="v">Sized for 90 Ω, front layer, no vias</td><td><span class="src layout">LAYOUT</span> A pair's two tracks differ by up to 2.3 mm.</td></tr>
-    <tr><td>Hub's serial number</td><td class="v">The controller's unique ID</td><td><span class="src plan">PLAN</span> Written to the hub chip at start-up.</td></tr>
+    <tr><td>Data pairs on the board</td><td class="v">Sized for 90 Ω, on the front, no vias</td><td><span class="src layout">LAYOUT</span> Upstream D+: 1.5 mm on the back. Tracks of a pair differ by up to 2.9 mm.</td></tr>
+    <tr><td>Between neighbouring pairs</td><td class="v">1.34 mm or more, edge to edge</td><td><span class="src layout">LAYOUT</span> Five track widths; closer at the hub chips' pins.</td></tr>
   </table>
 
   <h3>Each port</h3>
@@ -328,8 +328,7 @@
     <tr><td>Fault flag</td><td class="v">To the hub chip and to the controller</td><td><span class="src calc">CALC</span> The hub chip reports overcurrent to the host.</td></tr>
     <tr><td>Shunt</td><td class="v">0.04 Ω, 1 %, 75 ppm/°C</td><td><span class="src maker">MAKER</span> 44 mV dropped at 1.1 A.</td></tr>
     <tr><td>Capacitance at the port</td><td class="v">100 µF + 0.1 µF</td><td><span class="src calc">CALC</span> Nominal values.</td></tr>
-    <tr><td>Discharge when off</td><td class="v">150 Ω to ground, 33 mA at 5 V</td><td><span class="src calc">CALC</span> Switched by the controller.</td></tr>
-    <tr><td>Protection</td><td class="v">Diode array on the data pair</td><td><span class="src maker">MAKER</span> USBLC6-2, at the socket.</td></tr>
+    <tr><td>Protection</td><td class="v">Diodes on the data pair and the console</td><td><span class="src maker">MAKER</span> USBLC6-2 at the socket, PESD5V0L2UM at the header.</td></tr>
   </table>
 
   <h3>Measurement</h3>
@@ -349,6 +348,7 @@
   <table class="t3">
     <tr><th>Property</th><th>Design value</th><th>Note</th></tr>
     <tr><td>Power input</td><td class="v">USB-C, power delivery, asks for 15 V</td><td><span class="src maker">MAKER</span> The controller can ask for another voltage.</td></tr>
+    <tr><td>Input filter</td><td class="v">Bead 120 Ω at 100 MHz, 47 µF behind it</td><td><span class="src maker">MAKER</span> Bead rated 3.5 A. Not simulated.</td></tr>
     <tr><td>Charger for the full rail</td><td class="v">15 V at 3 A (45 W)</td><td><span class="src calc">CALC</span> 25.5 W at the rail, before losses.</td></tr>
     <tr><td>5 V rail</td><td class="v">5.1 V, 5 A</td><td><span class="src maker">MAKER</span> <span class="src calc">CALC</span> Shared by the ports and the hub itself.</td></tr>
     <tr><td>All ports at once</td><td class="v">Not all at their limit: 7 × 1.1 A &gt; 5 A</td><td><span class="src plan">PLAN</span> The controller is to hold the ports to the budget.</td></tr>
@@ -357,25 +357,25 @@
     <tr><td>Logic supply</td><td class="v">3.3 V from its own converter</td><td><span class="src maker">MAKER</span> About 0.6 A for the two hub chips at most.</td></tr>
   </table>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 3 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 3 / 7</span></div>
 </section>
 
 <!-- ───────────────────────────── 4 ───────────────────────────── -->
 <section class="page">
   <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>THE BOARD AND ITS CONNECTORS</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
 
-  <h2><small>THE BOARD</small>158 × 88 mm, everything on the front</h2>
+  <h2><small>THE BOARD</small>158 × 92 mm, everything on the front</h2>
   <figure>
-    <img src="board-outline.svg" alt="Drawing of the board from above: USB-A sockets J5 to J17 along the front edge at 20 mm pitch, USB-C sockets J1 and J2 at the rear edge, console headers J6 to J18 behind the ports, mounting holes in the corners">
+    <img style="display:block;width:86%;margin:0 auto" src="board-outline.svg" alt="Drawing of the board from above: USB-A sockets J5 to J17 along the front edge at 20 mm pitch, USB-C sockets J1 and J2 at the rear, console headers J6 to J18 behind the ports, fifteen mounting holes in two rows">
     <figcaption>Seen from above, drawn from the board file. Solid: fitted. Dashed: places for a header or a test loop, not fitted
-      by the assembly house. Dots: lights. Four holes for M3 screws (3.2 mm), 4 mm from the edges: a 150 × 80 mm pattern.</figcaption>
+      by the assembly house. Dots: lights. Fifteen plated holes for M3 screws (3.2 mm) on ground, in two rows 3.5 and 88.4 mm from the rear edge: the corners (150 × 84.9 mm), one before each USB-A socket, one on each side of the USB-C sockets.</figcaption>
   </figure>
 
   <table class="t3">
     <tr><th>Connector</th><th>What it is</th><th>Note</th></tr>
-    <tr><td><b>J5, J7, J9, J11, J13, J15, J17</b></td><td>Ports 1 to 7, USB-A sockets</td><td>20 mm apart; the first 14.5 mm from the left edge.</td></tr>
-    <tr><td><b>J2</b></td><td>Upstream, USB-C</td><td>To the host. Its 5 V is the fallback supply.</td></tr>
-    <tr><td><b>J1</b></td><td>Power, USB-C</td><td>To a charger. Its data pins go to the power delivery sink only.</td></tr>
+    <tr><td><b>J5, J7, J9, J11, J13, J15, J17</b></td><td>Ports 1 to 7, USB-A sockets</td><td>Upright, 20 mm apart; pin 1 of the first 14.5 mm from the left edge.</td></tr>
+    <tr><td><b>J2</b></td><td>Upstream, USB-C</td><td>Upright. To the host. Its 5 V is the fallback supply.</td></tr>
+    <tr><td><b>J1</b></td><td>Power, USB-C</td><td>Upright. To a charger. Its data pins go to the power delivery sink only.</td></tr>
     <tr><td><b>J6, J8, J10, J12, J14, J16, J18</b></td><td>Console headers of ports 1 to 7</td><td>1 × 3 pins, 2.54 mm. Not fitted. Behind each port.</td></tr>
     <tr><td><b>J4</b></td><td>The controller's own console</td><td>1 × 3 pins, 2.54 mm. Not fitted.</td></tr>
     <tr><td><b>J3</b></td><td>Debug connector</td><td>2 × 5 pins, 1.27 mm, keyed: the usual Arm serial wire debug pinout.</td></tr>
@@ -389,7 +389,7 @@
       <h3>Test loops</h3>
       <table>
         <tr><th>Loop</th><th>On</th></tr>
-        <tr><td>TP1</td><td>Input from the power socket (15 V with a charger)</td></tr>
+        <tr><td>TP1</td><td>The converter's input, behind the filter (15 V with a charger)</td></tr>
         <tr><td>TP2, TP3</td><td>5 V before and after the rail shunt</td></tr>
         <tr><td>TP4</td><td>3.3 V</td></tr>
         <tr><td>TP5 to TP8</td><td>Ground, one near each corner</td></tr>
@@ -407,7 +407,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 4 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 4 / 7</span></div>
 </section>
 
 <!-- ───────────────────────────── 5 ───────────────────────────── -->
@@ -424,7 +424,7 @@
         <tr><td>2</td><td>RX: from the board under test to the controller</td></tr>
         <tr><td>3</td><td>Ground</td></tr>
       </table>
-      <p class="small">3.3 V levels, 330 Ω in series with each line. One of the controller's UARTs for each port; J4 is the
+      <p class="small">3.3 V levels, 330 Ω in series with each line and a protection diode at the header. One of the controller's UARTs for each port; J4 is the
         controller's own console.</p>
 
       <h3>Debug connector J3</h3>
@@ -486,41 +486,25 @@
     </div>
   </div>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 5 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 5 / 7</span></div>
 </section>
 
 <!-- ───────────────────────────── 6 ───────────────────────────── -->
 <section class="page">
-  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>MANUFACTURE AND STATE</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>STATE AND LIMITS</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
 
-  <h2><small>STATE, 23 DECEMBER 2026</small>What exists and what does not</h2>
+  <h2><small>STATE, 29 DECEMBER 2026</small>What exists and what does not</h2>
   <table class="t3">
     <tr><th>Part</th><th>State</th><th>What was checked</th></tr>
-    <tr><td>Schematic</td><td class="v">Drawn: 331 parts on eleven sheets</td><td>KiCad's electrical check finds no errors.</td></tr>
-    <tr><td>Board layout</td><td class="v">A first layout, every connection routed</td><td>The design rule checks find nothing unconnected, and the board agrees with the schematic.</td></tr>
-    <tr><td>Layout review</td><td class="v">Done once, by an AI reviewer that took no part in the design: six faults, corrected</td><td>Among them: on four ports the supply current shared a piece of the meter's sense line, which would have made those meters read high. A script in the repository now checks this at every shunt. No person has reviewed the layout.</td></tr>
-    <tr><td>Boards</td><td class="v">None made, none ordered</td><td>A price was asked from one fab. Nothing was ordered.</td></tr>
+    <tr><td>Schematic</td><td class="v">Drawn: 354 parts and 15 mounting holes on eleven sheets</td><td>KiCad's electrical check finds no errors.</td></tr>
+    <tr><td>Board layout</td><td class="v">Every connection routed</td><td>The design rule checks find nothing unconnected, and the board agrees with the schematic. One break of a layer rule of the design's own stands: 1.5 mm of the upstream D+ on the back.</td></tr>
+    <tr><td>Layout review</td><td class="v">Done once, on 23 December, by an AI reviewer that took no part in the design: six faults, corrected</td><td>Among them: on four ports the supply current shared a piece of the meter's sense line, which would have made those meters read high. A script in the repository now checks this at every shunt. The board has changed since: upright sockets, wider spacing of the USB pairs, the parts of the next line. No person has reviewed the layout.</td></tr>
+    <tr><td>EMC</td><td class="v">Gone through against design conditions; 27 parts added</td><td>Input filter, protection diodes, capacitors at resets and from 5 V to ground; places for a snubber and a common-mode choke. Nothing simulated or measured.</td></tr>
+    <tr><td>Boards</td><td class="v">None made, none ordered</td><td>A price was asked from one fab for the board as it was on 23 December.</td></tr>
     <tr><td>Firmware, host library, test keywords</td><td class="v">Not started</td><td></td></tr>
   </table>
 
   <div class="cols" style="margin-top:3mm">
-    <div>
-      <h2><small>MANUFACTURE</small>The board as designed</h2>
-      <table>
-        <tr><td>Size</td><td class="v">158 × 88 mm</td></tr>
-        <tr><td>Layers</td><td class="v">6: signals, ground, two signal layers, 5 V, signals</td></tr>
-        <tr><td>Thickness</td><td class="v">1.6 mm nominal</td></tr>
-        <tr><td>Parts</td><td class="v">306 fitted, 59 kinds, all on the front</td></tr>
-        <tr><td>Not fitted</td><td class="v">21: headers, test loops, three option resistors</td></tr>
-        <tr><td>Smallest pitch</td><td class="v">0.5 mm</td></tr>
-        <tr><td>Mounting</td><td class="v">4 × M3, 150 × 80 mm pattern</td></tr>
-        <tr><td>Sockets past the edge</td><td class="v">USB-A about 1.5 mm, USB-C about 0.5 mm</td></tr>
-        <tr><td>Height, enclosure</td><td class="v">Not determined; no enclosure designed</td></tr>
-        <tr><td>Design files</td><td class="v">KiCad 10; the schematic is drawn by scripts in the repository</td></tr>
-      </table>
-      <p class="small">Parts were chosen from what a board assembly service stocks. Gerbers, drill files, bill of materials
-        and placement list are generated from the KiCad project; a trial run of them went through.</p>
-    </div>
     <div>
       <h2><small>LIMITS</small>Known limits of revision A</h2>
       <ul>
@@ -531,8 +515,12 @@
         <li>Changing between the charger and the upstream cable's supply while the hub runs is not designed to be
           seamless and has not been tried: expect the hub to restart.</li>
         <li>The meter reads to about a milliampere, not below.</li>
+        <li>A metal box is joined to the board's ground only through metal standoffs and screws; the sockets do not touch
+          the lid.</li>
       </ul>
-      <h3>Not known until measured</h3>
+    </div>
+    <div>
+      <h2><small>OPEN</small>Not known until measured</h2>
       <ul>
         <li>Accuracy, noise and drift of the meters.</li>
         <li>Switching times, and how the rail takes a load step.</li>
@@ -542,6 +530,29 @@
       </ul>
     </div>
   </div>
+
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 6 / 7</span></div>
+</section>
+
+<!-- ───────────────────────────── 7 ───────────────────────────── -->
+<section class="page">
+  <div class="top"><span class="mark"><i></i>HARDCRAFT · HUBCRAFT REV A</span><span>MANUFACTURE AND SMALL PRINT</span><span class="badge">PRELIMINARY DESIGN DATA</span></div>
+
+      <h2><small>MANUFACTURE</small>The board as designed</h2>
+      <table>
+        <tr><td>Size</td><td class="v">158 × 92 mm</td></tr>
+        <tr><td>Layers</td><td class="v">6: signals, ground, two signal layers, 5 V, signals</td></tr>
+        <tr><td>Thickness</td><td class="v">1.6 mm nominal</td></tr>
+        <tr><td>Parts</td><td class="v">330 fitted, 65 kinds, all on the front</td></tr>
+        <tr><td>Not fitted</td><td class="v">24: headers, test loops, three option resistors, snubber (2), choke</td></tr>
+        <tr><td>Smallest pitch</td><td class="v">0.39 mm at the 5 V converter; else 0.5 mm</td></tr>
+        <tr><td>Mounting</td><td class="v">15 × M3, plated, on ground</td></tr>
+        <tr><td>Sockets</td><td class="v">Upright, all nine open 13.7 mm above the board</td></tr>
+        <tr><td>Enclosure</td><td class="v">Meant for a metal box; none designed</td></tr>
+        <tr><td>Design files</td><td class="v">KiCad 10; the schematic is drawn by scripts in the repository</td></tr>
+      </table>
+      <p class="small">Parts were chosen from what a board assembly service stocks. Gerbers, drill files, bill of materials
+        and placement list are generated from the KiCad project; a trial run of them went through.</p>
 
   <h2 style="margin-top:4mm"><small>THE SMALL PRINT</small>Licences and names</h2>
   <p>HubCraft is an open design, not a product on sale: build it from the files at
@@ -555,9 +566,10 @@
     <tr><td style="width:14%">0.1</td><td>23 December 2026. First issue, from the design files of revision A in the branch <span class="m">wip/schematic</span>.
       Made by <span class="m">tools/datasheet/</span> from <span class="m">docs/datasheet/hubcraft-rev-a.html</span>.</td></tr>
     <tr><td>0.2</td><td>23 December 2026. The six faults of the layout review are corrected on the board; the state table, the board picture and the board drawing follow it. No design value changed.</td></tr>
+    <tr><td>0.3</td><td>29 December 2026. All USB sockets upright, 15 mounting holes on ground, board 92 mm deep, USB pairs further apart, and the parts added after the EMC review.</td></tr>
   </table>
 
-  <div class="foot"><span>HubCraft revision A · datasheet issue 0.2 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 6 / 6</span></div>
+  <div class="foot"><span>HubCraft revision A · datasheet issue 0.3 · preliminary design data, nothing measured</span><span>hardcraft.ai/hubcraft · 7 / 7</span></div>
 </section>
 
 </body>
