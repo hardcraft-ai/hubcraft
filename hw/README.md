@@ -39,8 +39,9 @@ decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
 
 **30 December 2026:** the nine upright USB sockets were changed again, to two whose makers' drawings number the contacts and
 give the land pattern: USB-A Molex 105057-0001 (LCSC C586225, 1.5 A a contact) and USB-C G-Switch GT-USB-7051A (C2843970,
-5 A, 24 V), with KiCad's own footprints. Both are 10.5 mm high. The board became 2 mm deeper (158 x 94 mm). The review, the EMC
-pass, the price and the datasheet are of the board before this change; what follows from here to the checks is its history.
+5 A, 24 V), with KiCad's own footprints. Both are 10.5 mm high. The board became 2 mm deeper (158 x 94 mm). The EMC
+conditions were gone through again on this board and the datasheet (issue 0.5) is of it; the review and the price are of the
+board before. What follows from here to the checks is its history.
 Vias have to be ordered epoxy filled and capped: three of them touch the ends of USB-C contact pads.
 
 **28 December 2026:** the nine USB sockets were exchanged for upright ones, all 13.7 mm high: USB-A Shou Han
