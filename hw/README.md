@@ -119,7 +119,8 @@ not been measured.
 
 What is not done and not known:
 
-- No board has been ordered, and no person has reviewed the layout. An AI reviewer that took no part in the design
+- No board has been ordered. A second person went through the board in December 2026: their wish for more mounting
+  holes was carried out, and they had no further remarks (told to the project, no written answers). Before that an AI reviewer that took no part in the design
   read the board file on 23 December 2026 (commit 43ed2e8) and named six faults. The first two were checked again
   from the board file before anything was changed; the others were taken on the reviewer's word and a look at the
   copper. What was done about each, by hand on the routed board:

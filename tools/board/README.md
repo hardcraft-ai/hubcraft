@@ -76,4 +76,4 @@ layers the same placement routes in full with about 650 (the ground vias of `gro
 - The pair between the two hub chips would have to cross itself to reach its pins: it is swapped at port 7 of the
   seven-port chip instead, which the controller tells the chip when it configures it.
 
-Status: see `hw/README.md`. The layout is a first one, reviewed once by an AI reviewer and by no person; no board has been made.
+Status: see `hw/README.md`. The layout is a first one, reviewed once by an AI reviewer and once by a person; no board has been made.
