@@ -5,7 +5,7 @@ The board of revision A is laid out with PCBCraft (Hardcraft's board layout tool
 
 | File | What it holds |
 |---|---|
-| `place_anchors.py` | The outline (158 x 92 mm), where the 27 parts of a port stand (one pattern, seven times at 20 mm pitch), where the chips, sockets and holes of the rear half stand, where the two logic analyser headers and eight test loops stand, and the strips kept free of parts for the USB pairs. Run with KiCad's Python. |
+| `place_anchors.py` | The outline (158 x 94 mm), where the 27 parts of a port stand (one pattern, seven times at 20 mm pitch), where the chips, sockets and holes of the rear half stand, where the two logic analyser headers and eight test loops stand, and the strips kept free of parts for the USB pairs. Run with KiCad's Python. |
 | `groups.sh` | Which parts of the rear half are placed together (a converter with its inductor and capacitors, a hub chip with its crystal and bypass capacitors …), written into the schematic as fields. |
 | `classes.json` | The net classes: track widths by current, the USB pairs at 90 Ω, what the analog lines keep away from. Each class says why. |
 | `usb_pairs.py` | The centre line of every USB pair from a hub chip to its socket; the two tracks are drawn either side of it and locked. Run with KiCad's Python. |
@@ -55,9 +55,9 @@ layers the same placement routes in full with about 650 (the ground vias of `gro
 - Seven USB-A sockets stand upright along the front, 20 mm apart, 7.5 mm from the board's edge to the body. Behind each socket its
   column: protection array, discharge, shunt and amplifier, 100 µF, power switch, debug header; the two lights beside
   the socket.
-- All nine USB sockets open upwards at the same height, 13.7 mm above the board, for one lid with nine openings. Until
+- All nine USB sockets open upwards at the same height, 10.5 mm above the board, for one lid with nine openings. Until
   28 December 2026 they lay on the board with their mouths at its edges. The USB-A sockets were exchanged on the routed
-  board: their contact holes are the same, and no track at the ports moved.
+  board on 28 December, and all nine again on 30 December 2026.
 - Along the rear edge the charger socket (left, with the converters), the console header, the upstream socket.
 - The 5 V converter is placed by hand: the input capacitors above the chip across its input and ground strips, the
   smallest nearest; the coil below it under the switching strip; the three output capacitors in a row after the
@@ -66,8 +66,8 @@ layers the same placement routes in full with about 650 (the ground vias of `gro
 - The seven-port hub chip stands so that ports 1 to 5 leave its left side in the order of the sockets and run to them
   side by side without crossing; the upstream pair goes straight back to its socket, the pair to the four-port hub
   and port 6 leave to the right. The four-port hub feeds socket 7 and the controller.
-- The USB pairs are on the front over the ground plane and do not change layer (but for 1.5 mm of D+ at the upstream
-  socket, whose contact B6 cannot be reached on the front). From the rear edge to the sockets
+- The USB pairs are on the front over the ground plane and do not change layer (but for 4.6 mm of D- at the upstream
+  socket, whose contact A7 cannot be reached on the front). From the rear edge to the sockets
   they form a wall on the front: what crosses it (the controller's lines to the ports) does so on the back.
 - Neighbouring pairs stand 2.05 mm apart, centre to centre, so that 1.34 mm (five track widths) is free between them. At
   the seven-port chip they leave the pins at 0.5 mm pitch and turn off one after the other at 45 degrees. On the routed

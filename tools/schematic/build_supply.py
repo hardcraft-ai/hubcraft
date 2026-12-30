@@ -24,8 +24,8 @@ def pwr(name, x, y, pin, vx):
     n['f'] += 1; f = '#PWR09%d' % n['f']; s.add('power:' + name, f, x, y); s.K(pin, f + '.1', how='wires', via=[(vx[0], vx[1])])
 
 # ---------------- power socket and PD sink
-s.add('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 45.72, 83.82, 'USB-C power', 'hubcraft:USB_C_Receptacle_HRO_TYPE-C-31-D-15_Vertical',
-      fields=['MPN=TYPE-C-31-D-15F', 'LCSC=C22464486', 'Datasheet=https://datasheet.lcsc.com/datasheet/pdf/7ff89d7c4e2c29635e603405f0d7cc7a.pdf'])
+s.add('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 45.72, 83.82, 'USB-C power', 'Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x',
+      fields=['MPN=GT-USB-7051A', 'LCSC=C2843970', 'Datasheet=https://datasheet.lcsc.com/datasheet/pdf/6f6e8af39754b37a34134efb833fd0f3.pdf'])
 s.add('Interface_USB:CH224K', 'U1', 101.6, 78.74, 'CH224A', 'Package_SO:SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm',
       fields=['MPN=CH224A', 'LCSC=C42459160', 'Datasheet=https://www.wch-ic.com/downloads/CH224DS1_PDF.html'])
 s.add('hubcraft:TPS56637', 'U2', 236.22, 71.12, 'TPS56637', 'hubcraft:VQFN-HR-10_3x3mm_TI_RPA0010A',

@@ -7,16 +7,16 @@
 # SCHEMATIC.json is what `pcbcraft schematic hubcraft.kicad_sch --json` prints: it says which parts are on which
 # port sheet, in the order the port's build script added them.
 #
-# The board: 158 x 92 mm, six layers. The seven USB-A sockets stand upright along the front (y = 92) at 20 mm pitch, the two
-# USB-C sockets upright along the rear (y = 0); all nine mouths are 13.7 mm above the board. Each port has a column 20 mm wide behind its socket, and every column is the same.
+# The board: 158 x 94 mm, six layers. The seven USB-A sockets stand upright along the front (y = 94) at 20 mm pitch, the two
+# USB-C sockets upright along the rear (y = 0); all nine mouths are 10.5 mm above the board. Each port has a column 20 mm wide behind its socket, and every column is the same.
 import sys, json
 import pcbnew
 
-W, H = 158.0, 92.0
+W, H = 158.0, 94.0
 X0, Y0 = 70.0, 60.0                      # where the board's corner stands on the page
 PITCH = 20.0
 CX = [18.0 + PITCH * i for i in range(7)]   # the middle of each socket
-ROW = 80.51                              # the sockets' contact row; the body reaches from 1.5 mm behind it to 4.0 in front
+ROW = 85.01                              # the sockets' contact row; the body stands behind it
 
 # One port's column: (index in the sheet's part list, what it is, x from the socket's middle, y, turn).
 # The pair from the hub comes down the lane at x = +4.2 .. +6.4, which is kept free of parts.
@@ -56,8 +56,8 @@ FIXED = {
     # Mounting holes, M3, in two rows. The upright sockets press a plug's force straight onto the board, so there is a
     # hole in front of every USB-A socket and one on each side of the USB-C ones. Nothing stands or runs on the outer
     # layers under a screw head of 6 mm. Right of J2 the nearest free place is 20 mm away, past the fallback switch.
-    'H1': (4.0, 3.5, 0), 'H2': (W - 4.0, 3.5, 0), 'H3': (4.0, 88.4, 0), 'H4': (W - 4.0, 88.4, 0),
-    **{f'H{5 + i}': (x, 88.4, 0) for i, x in enumerate(CX)},
+    'H1': (4.0, 3.5, 0), 'H2': (W - 4.0, 3.5, 0), 'H3': (4.0, 90.4, 0), 'H4': (W - 4.0, 90.4, 0),
+    **{f'H{5 + i}': (x, 90.4, 0) for i, x in enumerate(CX)},
     'H12': (32.2, 3.5, 0), 'H13': (53.0, 3.5, 0), 'H14': (100.0, 3.5, 0), 'H15': (132.6, 3.5, 0),
     # The seven-port hub's ports 1 to 5 leave its left side and run to sockets 1 to 5 nested, none crossing another;
     # its top side carries, from the left, the crystal, the upstream pair (straight back to its socket), the pair to
@@ -65,10 +65,10 @@ FIXED = {
     # socket 7. So the pairs form a wall from the rear edge to the sockets; what crosses it does so on the back.
     'U7': (113.0, 22.0, 0),
     'U8': (136.0, 22.0, 0),
-    'J2': (112.3, 4.55, 0),       # USB-C upstream, straight behind the hub chip's upstream pins; 15 V and 5 V pass between its legs
+    'J2': (112.3, 3.65, 0),       # USB-C upstream, straight behind the hub chip's upstream pins; 15 V and 5 V pass between its legs
     'U9': (77.0, 18.0, 0),        # controller, near the middle of the seven columns it serves
     'J4': (72.0, 3.5, 90),        # console header along the rear edge
-    'J1': (42.0, 4.55, 0),        # USB-C power: the supply takes the rear left
+    'J1': (42.0, 3.65, 0),        # USB-C power: the supply takes the rear left
     'J3': (12.0, 14.0, 0),        # SWD
     'SW1': (12.0, 25.0, 0),       # reset
     'U3': (112.0, 11.6, 270),     # upstream protection, right behind its socket

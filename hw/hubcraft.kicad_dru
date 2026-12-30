@@ -59,3 +59,8 @@
 	(condition "A.NetClass == 'USB FS'")
 	(constraint track_width (opt 0.2680mm)))
 # pcbcraft: end
+
+# The peg holes of the USB-C sockets are not a board edge: 0.25 mm to copper, more than the fab asks (0.2 mm).
+(rule "socket pegs"
+	(condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('J1') || A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('J2')")
+	(constraint edge_clearance (min 0.25mm)))

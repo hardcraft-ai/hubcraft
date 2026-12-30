@@ -16,8 +16,7 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 - `USB2517` and its footprint: the land pattern the maker draws (lands 0.28 x 0.69 mm, centre land with 0.3 mm vias).
 - `TPS56637` and its footprint: ten terminals of unequal shape, three of them bars across the package, no thermal pad.
 - Footprints drawn to the makers' own land patterns, where KiCad's generic footprint of the package differs from
-  them: SC70-6, SOT-23, SOT-23-5 and TSSOP-16 as TI draws them, the 36-pin QFN of USB2514B, HRO's upright
-  USB-C receptacle TYPE-C-31-D-15, Shou Han's upright USB-A receptacle AF 180 ZJB13.7, Vishay's WSL1206 and WSL2512 current sense resistors, Murata's BLM18 ferrite bead and Samtec's
+  them: SC70-6, SOT-23, SOT-23-5 and TSSOP-16 as TI draws them, the 36-pin QFN of USB2514B, Vishay's WSL1206 and WSL2512 current sense resistors, Murata's BLM18 ferrite bead and Samtec's
   FTSH-105 debug header. Each says in its description which drawing it follows. Their origins are those of KiCad's
   own footprints, so that KiCad's 3D models can be used with them; that has not been looked at in the 3D view yet.
 - Where KiCad's footprint was kept although the maker's pattern is not identical: the protection diode (inside the
@@ -33,10 +32,16 @@ Licensed under CERN-OHL-S-2.0 (see `LICENSE` in this directory).
 
 ![The board of revision A, front copper and parts](../docs/img/board-rev-a.png)
 
-`hubcraft.kicad_pcb` is a first layout of revision A: 158 x 92 mm, six copper layers (the fab's 1.6 mm build-up
+`hubcraft.kicad_pcb` is a first layout of revision A: 158 x 94 mm, six copper layers (the fab's 1.6 mm build-up
 JLC06161H-7628: front, ground plane, two signal layers, 5 V plane, back), 369 parts with the 15 mounting holes, all on the front. How it is
 arranged and which parts of it were decided by hand is in [../tools/board/README.md](../tools/board/README.md); the
 decisions and open points tied to parts and nets are in `pcbcraft-notes.md`.
+
+**30 December 2026:** the nine upright USB sockets were changed again, to two whose makers' drawings number the contacts and
+give the land pattern: USB-A Molex 105057-0001 (LCSC C586225, 1.5 A a contact) and USB-C G-Switch GT-USB-7051A (C2843970,
+5 A, 24 V), with KiCad's own footprints. Both are 10.5 mm high. The board became 2 mm deeper (158 x 94 mm). The review, the EMC
+pass, the price and the datasheet are of the board before this change; what follows from here to the checks is its history.
+Vias have to be ordered epoxy filled and capped: three of them touch the ends of USB-C contact pads.
 
 **28 December 2026:** the nine USB sockets were exchanged for upright ones, all 13.7 mm high: USB-A Shou Han
 AF 180 ZJB13.7 (LCSC C456015), USB-C HRO TYPE-C-31-D-15F (C22464486; Hong Cheng HC-TYPE-C-16P-LT01C, C48887160, is drawn
@@ -77,11 +82,11 @@ What was checked on the layout after these changes:
 
 - PCBCraft's check: 247 nets, no connection open, no clearance, edge or hole fault. It names FL1 three times, for standing
   over R203 and R204, which is meant. One break of a rule of our
-  own: 1.5 mm of the upstream D+ runs on the back, where the class keeps the USB pairs to the front (two contact rows
-  with D+ and D- crosswise cannot be joined on one layer).
+  own: 4.6 mm of the upstream D- runs on the back, where the class keeps the USB pairs to the front (two contact rows
+  with D+ and D- crosswise cannot be joined on one layer). It also names the three vias at USB-C pads.
 - KiCad 10.0.8's design rule check: nothing unconnected, the board agrees with the schematic, the same one break of the
   layer rule. Warnings: 10 places where an analog line runs nearer than the 1 mm wished to a USB pair or the switching
-  node, 3 track pieces of 0.1 mm, 29 places where silkscreen meets silkscreen or bare copper. Seven parts have no name
+  node, 6 track pieces of 0.1 mm, 46 places where silkscreen meets silkscreen or bare copper. Seven parts have no name
   printed, for want of room: C16, C48, D202, D204, R108, R114, R121. The 8 hole errors of the earlier USB-C footprint are gone.
 - `tools/board/check_kelvin.py`: at all eight shunts each land is fed by a track of 0.6 mm or wider, and nothing
   but the 0.2 mm sense line ends on the amplifier's input pads or along the sense line. (On the layout before the

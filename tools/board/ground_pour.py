@@ -24,7 +24,7 @@ import sys
 
 import pcbnew
 
-X0, Y0, W, H = 70.0, 60.0, 158.0, 92.0
+X0, Y0, W, H = 70.0, 60.0, 158.0, 94.0
 FRONT, BACK = 0.6, 0.3                   # how far the pours keep from other copper
 VIA, DRILL, NEAR = 0.6, 0.3, 0.2
 EDGE, GRID = 2.5, 7.5
@@ -59,6 +59,10 @@ def main(path):
         for l in (pcbnew.F_Cu, pcbnew.B_Cu):
             if p.IsOnLayer(l): other.append((p.GetEffectiveShape(l), NEAR))
         if p.GetDrillSize().x: other.append((p.GetEffectiveHoleShape(), 0.4))
+
+    for f in b.GetFootprints():                       # where a footprint allows no via (the USB-C sockets' shell tabs)
+        for z in f.Zones():
+            if z.GetIsRuleArea() and z.GetDoNotAllowVias(): other.append((z.Outline(), 0.0))
 
     def free(x, y):
         c = pcbnew.SHAPE_CIRCLE(at(x, y), MM(VIA / 2))
