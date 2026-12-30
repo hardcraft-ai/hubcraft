@@ -5861,6 +5861,15 @@
 				(hide yes)
 			)
 		)
+		(property "JLCPCB Rotation Offset" "270"
+			(at 83.82 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "PCBCraft Group" "upstream"
 			(at 83.82 83.82 0)
 			(effects

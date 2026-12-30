@@ -14,7 +14,9 @@ BUY = {
     ('2N7002', 'Package_TO_SOT_SMD:SOT-23'): ['MPN=2N7002', 'LCSC=C8545'],
     ('SMAJ24A', 'Diode_SMD:D_SMA'): ['MPN=SMAJ24A', 'LCSC=C148222'],
     ('USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6'): ['MPN=USBLC6-2SC6', 'LCSC=C7519',
-                                                    'Datasheet=https://www.st.com/resource/en/datasheet/usblc6-2.pdf'],
+                                                    'Datasheet=https://www.st.com/resource/en/datasheet/usblc6-2.pdf',
+                                                    # JLCPCB's library draws it a quarter turn from the board's
+                                                    'JLCPCB Rotation Offset=270'],
     ('600R 1.3A', 'hubcraft:L_0603_Murata_BLM18'): ['MPN=BLM18KG601SN1D', 'LCSC=C85833'],
     ('2u2', 'Inductor_SMD:L_Sunlord_MWSA0402S'): ['MPN=MWSA0402S-2R2MT', 'LCSC=C408335'],
     ('RESET', 'Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A'): ['MPN=TS-1187A-B-A-B', 'LCSC=C318884'],
